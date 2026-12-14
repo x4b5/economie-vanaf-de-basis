@@ -1,0 +1,77 @@
+<!-- ======================= 15 ======================= -->
+<section class="view chapter" data-view="mining" data-part="3" data-title="Mining en proof of work" data-vraag="Wie mag de volgende bladzijde schrijven, als er geen baas is?" hidden>
+  <header class="ch-head"><p class="kicker"></p><h1>Mining en proof of work</h1>
+    <p class="lede">Bij bitcoin mag de volgende bladzijde van het kasboek alleen geschreven worden door wie eerst een zware rekenpuzzel oplost. Dat maakt knoeien onbetaalbaar, beslist wie gelijk heeft, en brengt nieuwe munten in omloop. Het kost alleen wel heel veel stroom.</p></header>
+
+  <div class="block probleem"><h2>Voor welk probleem is dit de oplossing?</h2>
+    <p>Er zijn twee open eindjes. In hoofdstuk 13 waren de kopieën van het kasboek het oneens over wie Ana's munt kreeg, en niemand mocht beslissen. In hoofdstuk 14 kon een valsspeler een oud blok veranderen en daarna alle hashes in een oogwenk opnieuw uitrekenen. Hoe kies je zonder baas één versie, en hoe maak je knoeien zo duur dat het niet loont?</p></div>
+
+  <h2>Het idee: een blok moet moeite kosten</h2>
+  <p>Bitcoin voegt een regel toe: een blok telt alleen als zijn hash begint met een flink aantal nullen. Je kunt een hash niet sturen; je kunt alleen gokken. Daarom staat er in elk blok een extra getal, de <b>nonce</b>. Je probeert nonce 0, dan 1, dan 2, en zo verder, en rekent telkens de hash uit, tot je toevallig een hash vindt die met genoeg nullen begint.</p>
+  <p>Dat zoeken heet <span class="mark">mining</span>, en het bewijs dat je die moeite hebt gedaan heet <span class="mark">proof of work</span>. Het mooie is de ongelijkheid: het vinden van de goede nonce kost miljarden pogingen, maar controleren of hij klopt kost er één. Iedereen kan dus in een tel nagaan dat er echt gewerkt is.</p>
+
+  <figure class="lab">
+    <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>Zoek de nonce</h2></div>
+    <div class="lab-body">
+      <div class="hash-uit" id="mn-blok"></div>
+      <label class="ctl" for="mn-d"><span>Moeilijkheid: de hash moet beginnen met <output id="mn-d-out">3</output> nullen</span>
+        <input type="range" id="mn-d" min="1" max="6" step="1" value="3"></label>
+      <div class="row"><button class="btn primair" type="button" id="mn-start">Zoek de nonce</button><button class="btn" type="button" id="mn-check" disabled>Controleer het blok</button></div>
+      <div class="hash-uit" id="mn-uit" aria-live="off"></div>
+      <div class="melding" id="mn-msg" aria-live="polite"></div>
+    </div>
+    <p class="opdracht"><b>Opdracht.</b> Zoek een nonce bij 3 nullen, daarna bij 4 en 5. Hoeveel pogingen kost het ongeveer? Hoe groeit dat per extra nul? Klik ook op «Controleer het blok»: hoeveel werk is controleren?</p>
+    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Elke extra nul maakt het zoeken ongeveer zestien keer zo zwaar, want elk teken van de hash kan zestien waarden hebben. Drie nullen kost gemiddeld zo'n 4.000 pogingen, vier nullen 65.000, vijf nullen een miljoen. Soms heb je geluk en soms pech, want het blijft gokken. Controleren kost altijd precies één hash.</p></details>
+    <figcaption>Je browser rekent hier echte SHA-256-hashes uit, een paar honderdduizend per seconde. De computers van bitcoin samen doen er duizenden biljoenen keren meer, en de echte puzzel heeft ongeveer twintig nullen.</figcaption>
+  </figure>
+
+  <h2>Een loterij met loten van stroom</h2>
+  <p>Over de hele wereld zoeken gespecialiseerde computers tegelijk naar de volgende nonce. Wie als eerste een goede vindt, stuurt zijn blok rond, en de rest controleert het en bouwt erop verder. De winnaar krijgt een beloning: een aantal nieuwe bitcoins plus de transactiekosten van de betalingen in het blok. Zo komen nieuwe munten in omloop, net zoals bij een goudmijn; vandaar de naam mining.</p>
+  <p>De moeilijkheid past zich elke twee weken aan, zodat er gemiddeld elke tien minuten een blok wordt gevonden, hoeveel computers er ook meedoen. De beloning per blok halveert ongeveer elke vier jaar. Sinds april 2024 is die 3,125 bitcoin. Daardoor komen er nooit meer dan 21 miljoen bitcoins.</p>
+
+  <aside class="block analogie"><h2>Vergelijk het met</h2>
+    <p>Een loterij waarin je meer loten krijgt naarmate je meer rekenkracht inzet. Elke poging is een lot. Wie veel computers heeft, wint vaker, maar niemand weet vooraf wie de volgende trekking wint. En wie wil valsspelen, moet net zoveel loten kopen als alle anderen samen.</p></aside>
+
+  <h2>De langste ketting wint</h2>
+  <p>Nu kan het meningsverschil uit hoofdstuk 13 worden opgelost. De regel is: volg altijd de ketting waarin het meeste werk zit, in de praktijk de langste. Als twee groepen computers het oneens zijn, bouwen ze elk op hun eigen versie verder. Binnen een paar blokken is de ene ketting langer, en iedereen stapt daarop over. De betaling in de andere ketting vervalt. Daarom wachten winkels vaak tot er een stuk of zes blokken bovenop een betaling liggen, ongeveer een uur.</p>
+  <p>En de valsspeler uit hoofdstuk 14? Die moet het blok dat hij veranderde opnieuw minen, en alle blokken erna ook. Ondertussen bouwt de rest van de wereld gewoon door. Hij moet dus sneller rekenen dan alle eerlijke computers samen. Met minder dan de helft van de rekenkracht raakt hij steeds verder achter.</p>
+
+  <figure class="lab">
+    <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>De race van de valsspeler</h2></div>
+    <div class="lab-body">
+      <div id="rc-plot"></div>
+      <div class="cols">
+        <div class="ctls">
+          <label class="ctl" for="rc-q"><span>Rekenkracht van de valsspeler: <output id="rc-q-out">30%</output></span>
+            <input type="range" id="rc-q" min="5" max="60" step="5" value="30"></label>
+          <label class="ctl" for="rc-z"><span>Blokken achterstand: <output id="rc-z-out">6</output></span>
+            <input type="range" id="rc-z" min="1" max="10" step="1" value="6"></label>
+        </div>
+        <div class="readout"><span class="groot" id="rc-kans">–</span><span id="rc-kans2"></span></div>
+      </div>
+      <div class="row"><button class="btn primair" type="button" id="rc-start">Start de race</button></div>
+      <div class="melding" id="rc-msg" aria-live="polite"></div>
+    </div>
+    <p class="opdracht"><b>Opdracht.</b> De valsspeler heeft een betaling teruggedraaid in een blok waar al 6 blokken bovenop liggen. Hij moet de eerlijke ketting inhalen. Start de race een paar keer met 30% rekenkracht. Zet hem daarna op 45% en op 55%. Wat gebeurt er rond de helft?</p>
+    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Met 30% haalt hij het bijna nooit: de kans is ongeveer 3 op de 1.000. Met 45% wordt het een gok van ongeveer een op de vier. Boven de 50% wint hij altijd, het duurt alleen even. Dat heet een <b>51%-aanval</b>. Bij bitcoin is daarvoor zoveel rekenkracht en stroom nodig dat het vrijwel onbetaalbaar is; bij kleine munten met weinig miners is het wel eens gebeurd.</p></details>
+    <figcaption>Elk nieuw blok gaat naar de valsspeler met een kans gelijk aan zijn deel van de rekenkracht, en anders naar de eerlijke ketting. Hij wint als zijn ketting langer wordt. Hij geeft op als hij 12 blokken extra achterraakt, of na 150 blokken. Heeft hij de helft of meer, dan gaat de race veel langer door.</figcaption>
+  </figure>
+
+  <h2>De prijs: stroom</h2>
+  <p>Al dat rekenen kost elektriciteit. Volgens schattingen verbruikt het bitcoinnetwerk ongeveer evenveel stroom als een middelgroot Europees land. Dat is geen bijwerking, maar precies de bedoeling: de kosten zijn wat knoeien onbetaalbaar maakt. Of die beveiliging dat waard is, is een van de grote discussies rond bitcoin.</p>
+  <p>Daarom gebruiken veel nieuwere munten een andere methode: <b>proof of stake</b>. Daarbij wordt niet gerekend, maar zetten deelnemers hun eigen munten als onderpand in. Wie valsspeelt, raakt dat onderpand kwijt. Ethereum, de op een na grootste cryptomunt, stapte in 2022 over op proof of stake en verbruikt sindsdien een fractie van de stroom.</p>
+
+  <details class="formule"><summary>De formule erachter</summary><div class="f-body">
+    <p>Elk teken van de hash is een van zestien waarden. De kans dat een hash met <i>k</i> nullen begint, is 1 op 16<sup><i>k</i></sup>. Gemiddeld heb je dus 16<sup><i>k</i></sup> pogingen nodig.</p>
+    <p>Heeft de valsspeler een deel <i>q</i> van de rekenkracht en de eerlijke rest <i>p</i> = 1 − <i>q</i>, en ligt hij <i>z</i> blokken achter, dan is zijn kans om ooit een langere ketting te hebben:</p>
+    <p class="mono">kans = (q / p)^(z + 1) als q &lt; p, en anders 1</p>
+    <p>Met q = 0,3 en z = 6: (0,3 / 0,7)⁷ ≈ 0,003. Dit is dezelfde wiskunde als die van een gokker die tegen een casino speelt.</p>
+  </div></details>
+
+  <div class="block onthoud"><h2>Dit weet je nu</h2><ul>
+    <li>Proof of work: een blok telt pas als je door gokken een nonce vindt waarbij de hash met genoeg nullen begint. Vinden is zwaar, controleren is makkelijk.</li>
+    <li>Wie als eerste een blok vindt, krijgt nieuwe munten. Zo komen bitcoins in omloop, tot een maximum van 21 miljoen.</li>
+    <li>Iedereen volgt de ketting met het meeste werk. Zo worden alle kopieën het eens.</li>
+    <li>Knoeien vraagt meer dan de helft van alle rekenkracht. Die beveiliging kost veel stroom; proof of stake is een zuinigere andere methode.</li></ul></div>
+  <div class="quiz" data-quiz="mining"></div>
+</section>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Economie vanaf de basis</title>
+<meta name="description" content="Leer hoe geld, prijzen, banken, aandelen en crypto werken, vanaf nul. Eenentwintig hoofdstukken met interactieve labs en toetsvragen, in het Nederlands. Uitleg, geen beleggingsadvies.">
+<meta name="theme-color" content="#17213b">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:title" content="Economie vanaf de basis">
+<meta property="og:description" content="Van ruilhandel tot indexfonds en blockchain. Met labs waar je zelf aan de knoppen draait.">
+<meta property="og:url" content="https://x4b5.github.io/economie-vanaf-de-basis/">
+<meta property="og:image" content="https://x4b5.github.io/economie-vanaf-de-basis/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="Nederlandstalige leersite over economie, beleggen en crypto, in eenentwintig hoofdstukken: wat geld is, vraag en aanbod, inflatie, rente, hoe banken geld scheppen, crises, aandelen, koersvorming, risico, rente-op-rente, spreiden, blockchain, mining, box 3, pensioen en hypotheek. Elk hoofdstuk begint met het probleem dat het idee oplost, geeft een vergelijking uit het dagelijks leven en heeft een interactief lab en een korte toets. Uitleg, geen beleggingsadvies.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="overslaan" href="#main" id="overslaan">Naar de inhoud</a>
+<div class="shell">
+  <aside class="rail" id="rail">
+    <div class="rail-top">
+      <a class="brand" href="#start">
+        <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="6" class="f-ink"/><ellipse cx="17" cy="23" rx="9" ry="3.6" class="f-marker"/><rect x="8" y="17" width="18" height="6" class="f-marker"/><ellipse cx="17" cy="17" rx="9" ry="3.6" class="f-paper"/><rect x="8" y="11" width="18" height="6" class="f-paper"/><ellipse cx="17" cy="11" rx="9" ry="3.6" class="f-marker"/><path d="M8 17 a9 3.6 0 0 0 18 0 M8 23 a9 3.6 0 0 0 18 0" fill="none" class="s-ink" stroke-width="1.2"/></svg>
+        <span class="brand-name">Economie<br>vanaf de basis</span>
+      </a>
+      <button class="btn nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Leerpad en zoeken">Leerpad <svg class="zoek-ico" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="6.5" cy="6.5" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 10l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="voortgang" id="voortgang">
+      <span id="voortgang-tekst">0 van 21 hoofdstukken afgerond</span>
+      <div class="voortgang-bar"><span id="voortgang-bar"></span></div>
+      <button class="wis" id="voortgang-wis" type="button" hidden>Voortgang wissen</button>
+    </div>
+    <div class="zoek" role="search">
+      <label class="zoek-l" for="zoek-in">Zoek in de site</label>
+      <input type="search" id="zoek-in" aria-keyshortcuts="/" placeholder="bijvoorbeeld inflatie" autocomplete="off" spellcheck="false">
+      <ul class="zoek-uit" id="zoek-uit" aria-live="polite"></ul>
+    </div>
+    <nav class="nav" id="nav" aria-label="Leerpad"></nav>
+  </aside>
+
+  <main id="main" tabindex="-1">
+
+<!-- ======================= START ======================= -->
+<noscript><p class="melding fout" style="margin:16px">Deze site heeft JavaScript nodig voor de hoofdstukken, de labs en de toetsen. Zet JavaScript aan om verder te lezen.</p></noscript>
+<section class="view" data-view="start">
+  <div class="hero">
+    <div class="hero-tekst">
+      <p class="kicker">Eenentwintig hoofdstukken · geen voorkennis nodig</p>
+      <h1>Geld is een <em>afspraak</em> die iedereen nakomt.</h1>
+      <p class="lede">Vanuit dat ene idee bouw je hier stap voor stap op. Van ruilhandel en prijzen tot rente, banken, aandelen, crypto en je eigen pensioen.</p>
+      <div class="row"><a class="btn primair" href="#geld" id="start-knop">Begin bij hoofdstuk 1</a></div>
+    </div>
+    <div class="hero-viz">
+      <div id="hero-viz"></div>
+      <p>Eén munt gaat de kring rond. Elke stap is een ruil: de munt gaat de ene kant op, het product de andere. Zonder munt moest elke ruil precies passen. Waarom dat zo lastig is, lees je in hoofdstuk 1.</p>
+    </div>
+  </div>
+
+  <h2>Zo is elk hoofdstuk opgebouwd</h2>
+  <ol class="recept">
+    <li><span class="stap">stap 1</span><b>Het probleem</b>Voor welk probleem is dit de oplossing? Wat ging er mis zonder?</li>
+    <li><span class="stap">stap 2</span><b>Het idee</b>Hoe het werkt, in gewone taal en zonder formules.</li>
+    <li><span class="stap">stap 3</span><b>De vergelijking</b>Een beeld uit het dagelijks leven om het aan op te hangen.</li>
+    <li><span class="stap">stap 4</span><b>Zelf proberen</b>Een klein model waar je zelf aan de knoppen draait.</li>
+    <li><span class="stap">stap 5</span><b>In je eigen woorden</b>Schrijf de kern zelf op en vergelijk. Zo blijft het hangen.</li>
+    <li><span class="stap">stap 6</span><b>De toets</b>Een paar vragen. Alles goed? Dan is het hoofdstuk afgerond.</li>
+  </ol>
+  <p>Wie de rekensom wil zien, klapt per hoofdstuk het blok <b>De formule erachter</b> open. Je kunt alles volgen zonder dat te doen.</p>
+  <p>Vaktermen die al eerder voorkwamen of later uitgelegd worden, zijn <span class="term-voorbeeld">gestippeld onderstreept</span>. Klik erop voor een korte uitleg en een link naar het hoofdstuk waar ze thuishoren.</p>
+  <div class="block let-op"><h2>Uitleg, geen advies</h2>
+    <p>Deze site legt uit hoe geld, beleggen en crypto werken. Hij zegt niet wat jij met je geld moet doen. De bedragen en koersen in de labs zijn verzonnen voorbeelden, geen voorspellingen. Regels voor belasting en pensioen veranderen; waar ze genoemd worden, staat erbij van wanneer ze zijn.</p></div>
+
+  <h2>Het leerpad</h2>
+  <div class="route" id="route"></div>
+</section>
+
+<!-- HOOFDSTUKKEN -->
+
+  </main>
+</div>
+<script src="quiz.js"></script>
+<script src="core.js"></script>
+<script src="viz-geld.js"></script>
+<script src="viz-beleggen.js"></script>
+<script src="viz-crypto.js"></script>
+<script src="viz-praktijk.js"></script>
+<script>ECO.start();</script>
+</body>
+</html>

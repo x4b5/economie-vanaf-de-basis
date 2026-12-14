@@ -1,0 +1,67 @@
+<!-- ======================= 12 ======================= -->
+<section class="view chapter" data-view="gedrag" data-part="2" data-title="Kosten en gedrag" data-vraag="Waarom houdt de ene belegger meer over dan de andere?" hidden>
+  <header class="ch-head"><p class="kicker"></p><h1>Kosten en gedrag</h1>
+    <p class="lede">Twee mensen beleggen in dezelfde markt, even lang, met hetzelfde bedrag. Toch houdt de een veel meer over. Het verschil zit vaak niet in slimme keuzes, maar in twee saaie dingen: hoeveel kosten je betaalt, en of je blijft zitten als het eng wordt.</p></header>
+
+  <div class="block probleem"><h2>Voor welk probleem is dit de oplossing?</h2>
+    <p>Een fonds rekent 1,5 procent kosten per jaar. Dat klinkt als bijna niets. Een ander fonds rekent 0,2 procent. Maakt dat uit? En als de beurs in een paar maanden een derde daalt, is het dan niet verstandig om te verkopen voordat het nog erger wordt? Je intuïtie zegt bij allebei iets anders dan de rekensom.</p></div>
+
+  <h2>Kosten: een lek in de emmer</h2>
+  <p>Een beleggingsfonds rekent elk jaar <span class="mark">lopende kosten</span>: een percentage van alles wat je erin hebt zitten. Daar betaalt het fonds de beheerders, de administratie en de handel van. Je ziet die kosten nooit als een rekening; ze worden ongemerkt van je rendement afgehaald.</p>
+  <p>Het verraderlijke is dat kosten ook rente-op-rente werken (hoofdstuk 10), maar dan tegen je. Elke euro die je dit jaar aan kosten betaalt, groeit de komende dertig jaar niet meer mee. Een verschil van een procent per jaar lijkt klein, maar na dertig jaar kost het een flink deel van je eindbedrag.</p>
+
+  <aside class="block analogie"><h2>Vergelijk het met</h2>
+    <p>Een emmer met een klein lek. Per dag merk je er niets van: een paar druppels. Maar je laat de emmer dertig jaar staan, en het lek loopt elke dag. Aan het eind is een kwart van het water weg, zonder dat er ooit een moment was waarop je het zag gebeuren.</p></aside>
+
+  <h2>Slimmer zijn dan de markt?</h2>
+  <p>Een <b>actief fonds</b> heeft beheerders die proberen de beste aandelen uit te kiezen en op het goede moment te kopen en te verkopen. Een indexfonds (hoofdstuk 11) koopt gewoon alles. Actieve fondsen zijn duurder, want die beheerders moeten betaald worden. Doen ze het daardoor beter?</p>
+  <p>Meestal niet. Metingen in Amerika en Europa laten steeds hetzelfde zien: over een periode van tien tot twintig jaar doet de grote meerderheid van de actieve fondsen het na kosten slechter dan de index die ze proberen te verslaan. Dat is logisch als je erover nadenkt. Alle beleggers samen <i>zijn</i> de markt. Gemiddeld krijgen ze dus het rendement van de markt, en na aftrek van kosten iets minder. Wie veel kosten betaalt, begint met een achterstand.</p>
+
+  <figure class="lab">
+    <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>De kostenvreter en de paniekknop</h2></div>
+    <div class="lab-body">
+      <div class="seg" id="gd-modus" role="group" aria-label="Welk experiment"><button type="button" data-v="kosten" aria-pressed="true">Kosten</button><button type="button" data-v="paniek" aria-pressed="false">Paniek</button></div>
+      <div class="lab-groep" id="gd-kosten">
+        <div id="gd-k-plot"></div>
+        <div class="legenda"><span><i class="stip goed"></i>zonder kosten</span><span><i class="stip b"></i>met kosten</span><span><i class="stip" style="background:var(--loss);opacity:.35"></i>weggelekt aan kosten</span></div>
+        <div class="cols">
+          <div class="ctls">
+            <label class="ctl" for="gd-k"><span>Kosten per jaar: <output id="gd-k-out">1,5%</output></span>
+              <input type="range" id="gd-k" min="0" max="2.5" step="0.1" value="1.5"></label>
+          </div>
+          <div class="readout"><span class="groot" id="gd-k-uit">–</span><span id="gd-k-uit2"></span></div>
+        </div>
+      </div>
+      <div class="lab-groep" id="gd-paniek" hidden>
+        <div id="gd-p-plot"></div>
+        <div class="legenda"><span><i class="stip" style="background:var(--muted)"></i>blijven zitten</span><span><i class="stip"></i>jij</span></div>
+        <div class="row"><button class="btn primair" type="button" id="gd-start">Start</button><button class="btn" type="button" id="gd-knop" disabled>Verkoop alles</button></div>
+        <div class="melding" id="gd-msg" aria-live="polite"></div>
+      </div>
+    </div>
+    <p class="opdracht"><b>Opdracht.</b> Je legt dertig jaar lang € 200 per maand in, met 6% rendement per jaar vóór kosten. Hoeveel lekt er weg bij 1,5% kosten? En bij 0,2%? Kies daarna «Paniek» en druk op Start. Je hebt € 10.000 belegd en ziet de koers per maand. Verkoop als het je te spannend wordt, en koop weer in als je denkt dat het veilig is. Houd je meer over dan wie gewoon bleef zitten?</p>
+    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Bij 1,5% kosten lekt bijna € 48.000 weg: een kwart van wat je zonder kosten had gehad. Bij 0,2% is het ruim € 7.000. In het paniekspel verkopen de meeste mensen ergens in de daling en kopen ze pas weer in als de koers al een flink stuk hersteld is. Dan heb je het verlies wel genomen, maar het herstel deels gemist. Wie bleef zitten, zag de helft van de top tijdelijk verdwijnen, maar eindigt meestal hoger.</p></details>
+    <figcaption>Kosten: een rekenvoorbeeld met elk jaar hetzelfde rendement. Paniek: een verzonnen koersverloop van vijftien jaar met één grote crisis, zoals er in het verleden een paar waren. Verkocht geld staat stil, zonder rente.</figcaption>
+  </figure>
+
+  <h2>Gedrag: je eigen grootste risico</h2>
+  <p>Mensen zijn niet gemaakt om rustig te blijven als hun geld verdwijnt. Onderzoek naar gedrag laat zien dat een verlies ongeveer twee keer zo zwaar voelt als een even grote winst. Als de beurs hard daalt, voelt verkopen als de veilige keuze. Maar dan zet je het verlies vast. En wanneer stap je weer in? Meestal pas als het weer goed voelt, en dan is de koers vaak al een eind gestegen. De beste dagen op de beurs liggen bovendien vaak vlak na de slechtste.</p>
+  <p>Het omgekeerde gebeurt ook. Als iedereen om je heen verdient aan iets wat hard stijgt, wil je erbij horen. Dan koop je precies op het moment dat het duur is. Dat heet <b>kuddegedrag</b>, en je komt het in deel 3 bij crypto weer tegen.</p>
+  <p>Daarom zeggen veel beleggers: maak vooraf een plan, en houd je eraan. Beleg alleen geld dat je de komende jaren niet nodig hebt (hoofdstuk 17), leg elke maand een vast bedrag in, wat de koers ook doet, en kijk niet elke dag. Saai werkt.</p>
+
+  <div class="block let-op"><h2>Let op</h2>
+    <p>Dit is uitleg over hoe kosten en gedrag werken, geen advies over wat jij moet kopen. Kosten van fondsen staan in een verplicht informatiedocument dat elk fonds moet publiceren. Daar vind je de lopende kosten per jaar, maar let ook op kosten van de bank of het platform waar je belegt: die komen er nog bij.</p></div>
+
+  <details class="formule"><summary>De formule erachter</summary><div class="f-body">
+    <p>Kosten <i>k</i> per jaar verlagen je rendement <i>r</i> ongeveer tot <i>r − k</i>. Over <i>n</i> jaar wordt een bedrag dus:</p>
+    <p class="mono">eindbedrag ≈ B × (1 + r − k)ⁿ</p>
+    <p>Het deel dat weglekt, is ongeveer 1 − ((1 + r − k) / (1 + r))ⁿ. Bij 6% rendement, 1,5% kosten en 30 jaar: 1 − (1,045 / 1,06)³⁰ ≈ 35% van een eenmalige inleg. Bij een maandelijkse inleg is het minder, ongeveer een kwart, omdat het geld dat je later inlegt korter lekt.</p>
+  </div></details>
+
+  <div class="block onthoud"><h2>Dit weet je nu</h2><ul>
+    <li>Lopende kosten worden elk jaar van je hele vermogen afgehaald. Door rente-op-rente lopen ze op lange termijn hoog op.</li>
+    <li>De meeste actieve fondsen doen het na kosten op lange termijn slechter dan hun index.</li>
+    <li>Een verlies voelt zwaarder dan een even grote winst. Daardoor verkopen mensen vaak in paniek en kopen ze te laat weer in.</li>
+    <li>Een vast plan, een vaste inleg en niet elke dag kijken beschermen je tegen je eigen gedrag.</li></ul></div>
+  <div class="quiz" data-quiz="gedrag"></div>
+</section>

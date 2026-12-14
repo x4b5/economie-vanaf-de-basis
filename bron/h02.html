@@ -1,0 +1,63 @@
+<!-- ======================= 2 ======================= -->
+<section class="view chapter" data-view="prijzen" data-part="1" data-title="Prijzen: vraag en aanbod" data-vraag="Wie bepaalt wat iets kost?" hidden>
+  <header class="ch-head"><p class="kicker"></p><h1>Prijzen: vraag en aanbod</h1>
+    <p class="lede">Niemand stelt de prijs van een ijsje vast, en toch is er bijna altijd ijs te koop. De prijs ontstaat vanzelf, uit wat kopers willen en verkopers kunnen.</p></header>
+
+  <div class="block probleem"><h2>Voor welk probleem is dit de oplossing?</h2>
+    <p>In de supermarkt liggen tienduizenden producten. Er is geen kantoor dat uitrekent hoeveel brood Nederland morgen nodig heeft, en hoeveel het mag kosten. Toch liggen de schappen vol en zijn ze zelden leeg.</p>
+    <p>Stel dat iemand de prijzen wél zou vaststellen. Te laag, en het ijs is om tien uur ’s ochtends op: wie later komt, staat voor een lege vriezer. Te hoog, en de verkoper blijft met bakken ijs zitten die smelten. Hoe kom je op een prijs waarbij precies zoveel gekocht als verkocht wordt, zonder dat iemand alles weet?</p></div>
+
+  <h2>Het idee</h2>
+  <p>Kijk naar twee groepen tegelijk. <b>Kopers</b>: hoe goedkoper het ijsje, hoe meer mensen er een willen. Dat is de <b>vraag</b>. <b>Verkopers</b>: hoe duurder het ijsje, hoe meer ze willen maken, want dan loont het om langer open te blijven of een extra kar neer te zetten. Dat is het <b>aanbod</b>.</p>
+  <p>Teken je die twee als lijnen, dan kruisen ze in één punt. Bij die prijs willen kopers precies zoveel kopen als verkopers willen verkopen. Dat heet de <span class="mark">evenwichtsprijs</span>. Is de prijs lager, dan is er een tekort: verkopers zien de rijen en vragen meer. Is hij hoger, dan blijft er ijs over: verkopers gaan in de aanbieding. Zo schuift de prijs vanzelf naar het kruispunt.</p>
+  <figure class="lab" style="box-shadow:none">
+    <div class="lab-body">
+      <!-- DIAGRAM-kruis -->
+    </div>
+    <figcaption>De prijs staat verticaal, de hoeveelheid horizontaal. Zo tekenen economen het altijd. Waar de lijnen kruisen, is iedereen die tegen die prijs wil kopen of verkopen aan de beurt.</figcaption>
+  </figure>
+  <p>De prijs is daarmee een <b>signaal</b>. Een hoge prijs zegt tegen kopers: wees zuinig. Tegen makers zegt hij: maak er meer van, het loont. Zonder dat iemand het overzicht heeft, stuurt de prijs miljoenen mensen tegelijk.</p>
+
+  <aside class="block analogie"><h2>Vergelijk het met</h2>
+    <p>De vismarkt aan het eind van de dag. Om vier uur ligt er nog een bak schol, en morgen is die niet meer te verkopen. De visboer roept een lagere prijs, en nog een lagere, tot er iemand toehapt. ’s Ochtends, als er weinig vis is en veel klanten, gebeurt het omgekeerde. Niemand rekent het uit; de prijs zakt en stijgt tot de bak leeg is.</p></aside>
+
+  <figure class="lab">
+    <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>De ijsjesmarkt</h2></div>
+    <div class="lab-body">
+      <div class="row">
+        <div class="seg" id="vr-weer" role="group" aria-label="Het weer"><button type="button" data-v="0" aria-pressed="true">Gewone dag</button><button type="button" data-v="1" aria-pressed="false">Hittegolf</button></div>
+        <div class="seg" id="vr-melk" role="group" aria-label="Prijs van melk"><button type="button" data-v="0" aria-pressed="true">Melk gewoon</button><button type="button" data-v="1" aria-pressed="false">Melk duurder</button></div>
+      </div>
+      <div id="vr-plot"></div>
+      <div class="legenda"><span><i class="stip"></i>vraag: kopers</span><span><i class="stip b"></i>aanbod: verkopers</span></div>
+      <div class="cols">
+        <label class="ctl" for="vr-p"><span>Prijs van een ijsje: <output id="vr-p-out">€ 1,00</output></span>
+          <input type="range" id="vr-p" min="0.5" max="4.5" step="0.1" value="1"></label>
+        <div class="readout"><span class="groot" id="vr-uit">–</span><span id="vr-uit2"></span>
+          <div class="row"><button class="btn primair" type="button" id="vr-zoek">Laat de markt de prijs zoeken</button></div></div>
+      </div>
+    </div>
+    <p class="opdracht"><b>Opdracht.</b> Zet de prijs op € 1,00. Hoe groot is het tekort? Laat daarna de markt de prijs zoeken. Kies dan «Hittegolf»: wat gebeurt er met de prijs en met het aantal verkochte ijsjes? En wat als ook de melk duurder wordt?</p>
+    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Bij € 1,00 willen 700 mensen een ijsje, maar verkopers maken er maar 300: een tekort van 400. De markt schuift de prijs omhoog naar ongeveer € 1,57, waar 530 ijsjes gekocht en verkocht worden. Bij een hittegolf schuift de vraaglijn naar rechts: de prijs stijgt naar ongeveer € 2,43 en er worden méér ijsjes verkocht, zo’n 870. Duurdere melk schuift de aanbodlijn naar links: de prijs stijgt nog verder, naar € 3,00, maar er worden minder ijsjes verkocht dan bij de hittegolf alleen.</p></details>
+    <figcaption>Een verzonnen markt met rechte lijnen. Echte vraag- en aanbodlijnen zijn kromme lijnen die niemand precies kent, maar het kruispunt werkt hetzelfde.</figcaption>
+  </figure>
+
+  <h2>Als de prijs niet mag bewegen</h2>
+  <p>Soms zet de overheid een prijs vast, meestal met een goede reden. Een maximale huurprijs beschermt huurders. Maar de markt reageert daar wel op: onder de evenwichtsprijs willen meer mensen huren dan er woningen worden aangeboden. Er ontstaan wachtlijsten. Een vaste prijs schaft de schaarste niet af, hij verplaatst haar: van de portemonnee naar de wachtrij.</p>
+  <p>En een markt werkt niet altijd goed. Als er maar één verkoper is (een <b>monopolie</b>), kan die de prijs hoger houden dan nodig. En de prijs vertelt niet altijd alles: de vervuiling van een fabriek zit niet in de prijs van het product, tenzij de overheid er belasting op heft. Economen noemen dat een extern effect.</p>
+
+  <details class="formule"><summary>De formule erachter</summary><div class="f-body">
+    <p>In het lab zijn de lijnen recht. Op een gewone dag met gewone melk:</p>
+    <p class="mono">vraag = 1000 − 300 × prijs<br>aanbod = −100 + 400 × prijs</p>
+    <p>Evenwicht betekent vraag = aanbod: 1000 − 300p = −100 + 400p. Dan is 1100 = 700p, dus p ≈ € 1,57. Vul die prijs in en je krijgt aan beide kanten ongeveer 530 ijsjes.</p>
+    <p>Een hittegolf maakt van de 1000 een 1600: bij elke prijs willen 600 mensen meer een ijsje. Duurdere melk maakt van de −100 een −500: bij elke prijs maken verkopers er 400 minder.</p>
+  </div></details>
+
+  <div class="block onthoud"><h2>Dit weet je nu</h2><ul>
+    <li>Vraag: hoe lager de prijs, hoe meer mensen willen kopen. Aanbod: hoe hoger de prijs, hoe meer verkopers willen leveren.</li>
+    <li>De evenwichtsprijs ligt waar vraag en aanbod even groot zijn. Daarbuiten is er een tekort of een overschot, en dat duwt de prijs terug.</li>
+    <li>Meer vraag (een hittegolf) geeft een hogere prijs en meer verkoop. Minder aanbod (duurdere melk) geeft een hogere prijs en minder verkoop.</li>
+    <li>Een prijs die niet mag bewegen, schaft schaarste niet af: dan ontstaan wachtrijen of overschotten.</li></ul></div>
+  <div class="quiz" data-quiz="prijzen"></div>
+</section>
+

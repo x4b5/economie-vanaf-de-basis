@@ -1,0 +1,73 @@
+<!-- ======================= 6 ======================= -->
+<section class="view chapter" data-view="crises" data-part="1" data-title="Waarom crises ontstaan" data-vraag="Waarom gaat het steeds opnieuw mis?" hidden>
+  <header class="ch-head"><p class="kicker"></p><h1>Waarom crises ontstaan</h1>
+    <p class="lede">1929, 1987, 2000, 2008. Om de zoveel jaar lijkt een gezonde economie ineens vast te lopen. Het patroon is bijna altijd hetzelfde: prijzen die te hard stijgen, te veel geleend geld, en dan een kettingreactie.</p></header>
+
+  <div class="block probleem"><h2>Voor welk probleem is dit de oplossing?</h2>
+    <p>Gisteren leek alles in orde. Huizen werden meer waard, bedrijven maakten winst, banken leenden ruim uit. Vandaag dalen de prijzen, gaan bedrijven failliet en durven banken elkaar geen geld meer te lenen. Er is geen oorlog, geen ramp, geen misoogst. Hoe kan een economie dan zo snel omslaan? En als je begrijpt hoe het gebeurt: kun je de schade kleiner maken?</p></div>
+
+  <h2>Het idee</h2>
+  <p>Bijna elke financiële crisis heeft drie ingrediënten.</p>
+  <ul>
+    <li><b>Een zeepbel.</b> Iets stijgt in prijs, en mensen kopen het omdat het stijgt. Daardoor stijgt het verder. Op een gegeven moment betaalt iedereen meer dan het ding waard is, in de hoop dat een ander er nog meer voor betaalt. Het oudste bekende voorbeeld komt uit Nederland: de tulpenmanie van 1637, al zijn historici het oneens over hoe gek het echt was.</li>
+    <li><b>Een hefboom.</b> Wie met geleend geld koopt, vergroot zijn winst als de prijs stijgt, maar ook zijn verlies als hij daalt. Met 10 procent eigen geld is een daling van 10 procent genoeg om alles kwijt te zijn.</li>
+    <li><b>Een kettingreactie.</b> Wie met geleend geld kocht en verlies lijdt, moet verkopen. Dat duwt de prijs verder omlaag, waardoor de volgende moet verkopen. Banken die verlies lijden, lenen minder uit en vertrouwen elkaar niet meer. Klanten gaan twijfelen: een bankrun, zoals in hoofdstuk 5.</li>
+  </ul>
+
+  <aside class="block analogie"><h2>Vergelijk het met</h2>
+    <p>Een hefboom. Met een lange stok til je een steen op die je met je handen nooit zou kunnen optillen: een kleine duw geeft een grote beweging. Maar dat werkt beide kanten op. Schiet de steen terug, dan krijg je de klap ook met die kracht. Geleend geld is zo’n stok.</p></aside>
+
+  <figure class="lab">
+    <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>Een huis met geleend geld</h2></div>
+    <div class="lab-body">
+      <div id="hef-plot"></div>
+      <div class="legenda"><span><i class="stip" style="background:var(--marker);border:1px solid var(--ink)"></i>jouw eigen geld in het huis</span><span><i class="stip" style="background:var(--accent-soft);border:1px solid var(--ink)"></i>lening</span></div>
+      <div class="cols">
+        <div class="ctls">
+          <label class="ctl" for="hef-e"><span>Eigen geld bij de aankoop: <output id="hef-e-out">20%</output></span>
+            <input type="range" id="hef-e" min="5" max="100" step="5" value="20"></label>
+          <label class="ctl" for="hef-p"><span>Verandering van de huizenprijs: <output id="hef-p-out">0%</output></span>
+            <input type="range" id="hef-p" min="-30" max="30" step="5" value="0"></label>
+        </div>
+        <div class="readout"><span class="groot" id="hef-uit">–</span><span id="hef-uit2"></span></div>
+      </div>
+    </div>
+    <p class="opdracht"><b>Opdracht.</b> Je koopt een huis van € 300.000. Zet de prijsverandering op +10% en kijk wat er met je eigen geld gebeurt. Doe hetzelfde met −10%. Zet dan het eigen geld op 10% en herhaal het.</p>
+    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Met 20% eigen geld wordt een prijsstijging van 10% een winst van 50% op je eigen geld, en een daling van 10% een verlies van 50%. Met 10% eigen geld is het +100% of −100%: bij een daling van 10% ben je alles kwijt. Daalt de prijs nog verder, dan sta je «onder water»: het huis is minder waard dan de lening.</p></details>
+    <figcaption>Rente, kosten en aflossing laten we weg; het gaat om het hefboomeffect. Hoeveel geleend geld je mag gebruiken, is aan regels gebonden; daarover gaat hoofdstuk 20.</figcaption>
+  </figure>
+
+  <figure class="lab">
+    <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>De kettingreactie</h2></div>
+    <div class="lab-body">
+      <div class="seg" id="ket-niv" role="group" aria-label="Hoeveel geleend geld in de markt"><button type="button" data-v="0" aria-pressed="true">Weinig geleend geld</button><button type="button" data-v="1" aria-pressed="false">Gemiddeld</button><button type="button" data-v="2" aria-pressed="false">Veel geleend geld</button></div>
+      <div id="ket-plot"></div>
+      <div class="cols">
+        <div class="readout"><span class="groot" id="ket-uit">–</span><span id="ket-uit2"></span></div>
+        <div class="row"><button class="btn primair" type="button" id="ket-start">Laat de prijs 5% zakken</button></div>
+      </div>
+    </div>
+    <p class="opdracht"><b>Opdracht.</b> Twintig beleggers kochten hetzelfde, elk met een deel eigen geld en de rest geleend. Wie de helft van zijn eigen geld kwijt is, moet van de bank verkopen, en elke gedwongen verkoop duwt de prijs nog wat omlaag. Laat de prijs 5% zakken bij elk van de drie niveaus. Hoe ver zakt de prijs uiteindelijk?</p>
+    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Met weinig geleend geld blijft het bij die 5%: niemand hoeft te verkopen. Gemiddeld moeten een paar beleggers verkopen, de prijs zakt wat verder en de reactie dooft uit. Met veel geleend geld trekt elke verkoop de volgende mee, tot iedereen heeft moeten verkopen. Dezelfde kleine schok geeft dan een drie keer zo grote daling.</p></details>
+    <figcaption>Elk staafje is een belegger: hoe lager, hoe minder eigen geld. Een verzonnen markt; het gaat om het patroon, niet om de getallen.</figcaption>
+  </figure>
+
+  <h2>2008: alle drie tegelijk</h2>
+  <p>De kredietcrisis van 2008 had alle ingrediënten. In de Verenigde Staten kregen veel mensen een hypotheek die ze eigenlijk niet konden betalen. Dat leek geen probleem, want huizen werden steeds meer waard: de zeepbel. Banken bundelden die hypotheken tot beleggingsproducten en verkochten ze over de hele wereld, ook aan Nederlandse banken. Veel banken hadden zelf heel weinig eigen vermogen: een enorme hefboom. Toen de huizenprijzen daalden, kwamen de verliezen overal tegelijk boven. In september 2008 ging de Amerikaanse bank Lehman Brothers failliet, en daarna vertrouwde geen bank de andere meer.</p>
+  <p>In Nederland moest de overheid ingrijpen. Ze stak miljarden in ING, nam ABN AMRO en het Nederlandse deel van Fortis over, en in 2013 ook SNS Reaal. Zonder die steun waren spaarders en bedrijven hun rekeningen misschien kwijt geweest.</p>
+  <p>De lessen sindsdien: banken moeten veel grotere buffers aanhouden, toezichthouders testen elk jaar of banken een zware crisis zouden overleven, en centrale banken staan klaar om in paniek geld te lenen aan gezonde banken. Crises verdwijnen er niet door. Ze worden wel kleiner.</p>
+
+  <details class="formule"><summary>De formule erachter</summary><div class="f-body">
+    <p>Koop je met een deel eigen geld <i>e</i> en verandert de prijs met <i>p</i>, dan verandert je eigen geld met:</p>
+    <p class="mono">verandering eigen geld = p / e</p>
+    <p>Met 20% eigen geld en een prijsdaling van 10%: −10% / 20% = −50%. Met 10% eigen geld: −10% / 10% = −100%. Daarom heet 1 / e de hefboom: met 10% eigen geld is de hefboom 10.</p>
+  </div></details>
+
+  <div class="block onthoud"><h2>Dit weet je nu</h2><ul>
+    <li>Bijna elke crisis heeft drie ingrediënten: een zeepbel, een hefboom van geleend geld en een kettingreactie.</li>
+    <li>Een hefboom vergroot winst én verlies: met 10% eigen geld kost een prijsdaling van 10% al je eigen geld.</li>
+    <li>Gedwongen verkopen duwen de prijs verder omlaag en dwingen de volgende tot verkopen.</li>
+    <li>Na 2008 moeten banken grotere buffers hebben en worden ze jaarlijks doorgelicht. Crises worden daardoor kleiner, niet onmogelijk.</li></ul></div>
+  <div class="quiz" data-quiz="crises"></div>
+</section>
+

@@ -1,0 +1,68 @@
+# Economie vanaf de basis
+
+**Bekijk de site: https://x4b5.github.io/economie-vanaf-de-basis/**
+
+Nederlandstalige leersite over geld, beleggen en crypto, in eenentwintig interactieve hoofdstukken:
+van ruilhandel en inflatie tot indexfondsen, blockchain, box 3 en de hypotheek. Geen voorkennis nodig.
+
+De site legt uit hoe het werkt. Het is **geen beleggingsadvies** en hij zegt nergens wat jij met je geld moet doen.
+
+Elk hoofdstuk heeft dezelfde opbouw. Het begint met het probleem waarvoor het idee de oplossing is. Daarna komen het idee in gewone taal,
+een vergelijking uit het dagelijks leven, een interactief lab met een opdracht (en een uitklapbaar antwoord) en een korte toets.
+Wie de rekensom wil zien, klapt het blok *De formule erachter* open.
+
+## Wat je zelf kunt proberen
+
+| Deel | Labs |
+|---|---|
+| 1 · Geld en economie | een dag op de ruilmarkt, vraag en aanbod op de ijsjesmarkt, wat je € 100 later nog waard is, je eigen inflatie, zelf centrale bank zijn, de balans van een bank die geld schept, een gerucht dat een bank run wordt, een huis met geleend geld en een kettingreactie in de crisis |
+| 2 · Aandelen en beleggen | lenen of aandelen verkopen, een orderboek waarin de koers ontstaat, duizend beleggingsjaren in één klik, de sneeuwbal van rente-op-rente, 500 aandelen tegenover een indexfonds, wat kosten en paniekverkoop je kosten |
+| 3 · Crypto en blockchain | een kasboek bij één bank tegenover een netwerk, een echte hashmachine (SHA-256), een ketting van blokken die je kunt vervalsen, zelf een nonce zoeken, een 51%-race, rode vlaggen van oplichting herkennen |
+| 4 · Nederlandse praktijk | sparen of beleggen per tijdshorizon, je box 3-belasting uitrekenen, hoeveel werkenden één AOW'er dragen, annuïteit tegenover lineair aflossen |
+
+Het slothoofdstuk zet alles op één kaart. Je koppelt er problemen aan hun oplossing en ziet hoe de hoofdstukken op elkaar ingrijpen.
+Verder ontkracht het acht veelgehoorde mythes, zet het sparen, beleggen en crypto naast elkaar en zet het alle samenvattingen op een rij als spiekbriefje.
+Je vindt er ook bronnen om verder te leren, een woordenlijst en een herhaaltoets waarin vragen die je eerder fout had vaker terugkomen.
+
+Bedragen en regels over belasting, pensioen en hypotheek gelden **bij het schrijven (december 2026)**. Ze veranderen
+regelmatig. Controleer actuele cijfers altijd bij de Belastingdienst, Rijksoverheid of je pensioenfonds.
+
+Alle rekenmodellen draaien in de browser: er wordt niets naar een server gestuurd.
+De voortgang van de toetsen wordt alleen in de browser zelf bewaard.
+
+Je kunt de site op je telefoon of computer installeren als app. Na één bezoek werkt hij ook zonder internet.
+
+## Lokaal bekijken
+
+Het is een statische site. Open `index.html` in een browser, of start een lokale server:
+
+```bash
+python3 -m http.server 8000
+```
+
+## Publiceren via GitHub Pages
+
+Kies Settings → Pages → *Deploy from a branch* → `main` en map `/ (root)`. Door het bestand `.nojekyll` serveert
+GitHub de bestanden ongewijzigd.
+
+## Bestanden
+
+| Bestand | Inhoud |
+|---|---|
+| `index.html` | Alle hoofdstukken, samengesteld uit `bron/` |
+| `style.css` | Vormgeving, licht en donker thema, telefoon en print |
+| `core.js` | Navigatie, voortgang, toetsen en de uitleg bij vaktermen |
+| `quiz.js` | De toetsvragen |
+| `viz-geld.js`, `viz-beleggen.js`, `viz-crypto.js`, `viz-praktijk.js` | De labs van deel 1 tot en met 4 |
+| `sw.js`, `manifest.webmanifest` | Offline gebruik en installeren als app |
+| `favicon.svg`, `icon-*.png`, `og.png` | Pictogrammen en deelafbeelding |
+
+## De tekst aanpassen
+
+De hoofdstukken staan los in `bron/h01.html` tot en met `bron/h21.html`, de omlijsting in `bron/basis.html`.
+De vaste diagrammen worden gemaakt door de scripts in `bron/gen/` en komen in `bron/diagram/` terecht.
+Na een wijziging bouw je `index.html` opnieuw:
+
+```bash
+python3 bron/bouw.py
+```

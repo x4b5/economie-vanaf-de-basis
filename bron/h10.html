@@ -1,0 +1,56 @@
+<!-- ======================= 10 ======================= -->
+<section class="view chapter" data-view="rente-op-rente" data-part="2" data-title="Rente-op-rente" data-vraag="Hoe groeit een klein bedrag uit tot een groot bedrag?" hidden>
+  <header class="ch-head"><p class="kicker"></p><h1>Rente-op-rente</h1>
+    <p class="lede">Als je opbrengst zelf ook weer opbrengt, groeit je geld niet in een rechte lijn, maar in een bocht die steeds steiler wordt. Daardoor is tijd de belangrijkste knop die je hebt.</p></header>
+
+  <div class="block probleem"><h2>Voor welk probleem is dit de oplossing?</h2>
+    <p>Je zet elke maand € 100 opzij, veertig jaar lang. Dan heb je € 48.000 ingelegd. Maar hoeveel heb je aan het eind? En waarom zegt iedereen dat je beter jong kunt beginnen, ook met kleine bedragen? Tien jaar eerder beginnen klinkt als tien jaar meer inleggen, niet als een groot verschil.</p></div>
+
+  <h2>Het idee</h2>
+  <p>Leg € 1.000 weg tegen 7 procent per jaar. Na een jaar heb je € 1.070. Het tweede jaar krijg je 7 procent over € 1.070, dus € 74,90 in plaats van € 70. Je krijgt rendement over je rendement: <span class="mark">rente-op-rente</span>. Elk jaar is de stapel waarover je rendement krijgt groter, dus wordt ook de stap groter.</p>
+  <p>In de eerste jaren merk je daar weinig van. Na tien jaar is € 1.000 ongeveer € 1.970 geworden. Maar na twintig jaar is het € 3.870, en na veertig jaar bijna € 15.000. De laatste tien jaar leveren meer op dan de eerste dertig samen. Dat is de reden waarom tijd zo belangrijk is: het grootste deel van de groei komt aan het eind, en dat eind haal je alleen als je vroeg begint.</p>
+  <p>Hetzelfde werkt omgekeerd bij schulden. Een creditcardschuld waarop je 14 procent rente betaalt en niets aflost, verdubbelt in ongeveer vijf jaar.</p>
+
+  <aside class="block analogie"><h2>Vergelijk het met</h2>
+    <p>Een sneeuwbal die van een berg rolt. In het begin is hij klein en pakt hij per meter maar een beetje sneeuw. Maar hoe groter hij wordt, hoe meer sneeuw hij per meter meeneemt. Onderaan de berg is hij vooral groot omdat hij lang heeft gerold.</p></aside>
+
+  <figure class="lab">
+    <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>De sneeuwbalmachine</h2></div>
+    <div class="lab-body">
+      <div class="seg" id="rr2-modus" role="group" aria-label="Wat je wilt zien"><button type="button" data-v="een" aria-pressed="true">Eén spaarder</button><button type="button" data-v="twee" aria-pressed="false">Anna en Bob</button></div>
+      <div id="sb-plot"></div>
+      <div class="legenda" id="sb-leg"></div>
+      <div class="cols">
+        <div class="ctls">
+          <label class="ctl" for="sb-m"><span>Elke maand inleggen: <output id="sb-m-out">€ 100</output></span>
+            <input type="range" id="sb-m" min="25" max="500" step="25" value="100"></label>
+          <label class="ctl" for="sb-r"><span>Rendement per jaar: <output id="sb-r-out">5%</output></span>
+            <input type="range" id="sb-r" min="0" max="10" step="0.5" value="5"></label>
+          <label class="ctl" for="sb-j" id="sb-j-l"><span>Aantal jaren: <output id="sb-j-out">40</output></span>
+            <input type="range" id="sb-j" min="5" max="45" step="1" value="40"></label>
+        </div>
+        <div class="readout"><span class="groot" id="sb-uit">–</span><span id="sb-uit2"></span></div>
+      </div>
+    </div>
+    <p class="opdracht"><b>Opdracht.</b> Hoeveel heb je na 40 jaar met € 100 per maand en 5% rendement? Hoeveel daarvan is groei? Kies daarna «Anna en Bob». Anna legt van haar 25e tot haar 35e € 100 per maand in en stopt dan. Bob begint op zijn 35e en gaat door tot zijn 65e. Wie heeft er op hun 65e meer?</p>
+    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Na 40 jaar heb je ruim € 150.000, terwijl je € 48.000 inlegde: twee derde is groei. Anna legt € 12.000 in, Bob € 36.000. Bij 5% rendement heeft Bob op zijn 65e meer. Maar zet het rendement op 7%: dan heeft Anna meer, met een derde van de inleg. Haar geld had tien jaar langer om te rollen.</p></details>
+    <figcaption>Een rekenvoorbeeld met elk jaar hetzelfde rendement, zonder kosten, belasting of inflatie. In werkelijkheid schommelt het rendement elk jaar (hoofdstuk 9), en de rente-op-rente werkt dan nog steeds.</figcaption>
+  </figure>
+
+  <details class="formule"><summary>De formule erachter</summary><div class="f-body">
+    <p>Een bedrag <i>B</i> dat <i>n</i> jaar groeit met rendement <i>r</i> per jaar:</p>
+    <p class="mono">eindbedrag = B × (1 + r)ⁿ</p>
+    <p>€ 1.000 tegen 7% gedurende 40 jaar: 1.000 × 1,07⁴⁰ ≈ € 14.974.</p>
+    <p>Leg je elke maand een bedrag <i>M</i> in, met maandrendement <i>m</i> (ongeveer r / 12) en <i>k</i> maanden:</p>
+    <p class="mono">eindbedrag = M × ((1 + m)ᵏ − 1) / m</p>
+    <p>De regel van 72 uit hoofdstuk 3 werkt hier ook: bij 7% verdubbelt je geld in ongeveer 72 / 7 ≈ 10 jaar. Na 40 jaar is het dus ongeveer vier keer verdubbeld: 2 × 2 × 2 × 2 = 16 keer zoveel.</p>
+  </div></details>
+
+  <div class="block onthoud"><h2>Dit weet je nu</h2><ul>
+    <li>Rente-op-rente: je krijgt rendement over je eerdere rendement, waardoor de groei steeds sneller gaat.</li>
+    <li>Het grootste deel van de groei komt aan het eind. Daarom is tijd de belangrijkste knop.</li>
+    <li>Wie vroeg begint met een klein bedrag, kan meer overhouden dan wie laat begint met een groot bedrag.</li>
+    <li>Rente-op-rente werkt ook bij schulden: een schuld met hoge rente groeit snel.</li></ul></div>
+  <div class="quiz" data-quiz="rente-op-rente"></div>
+</section>
+

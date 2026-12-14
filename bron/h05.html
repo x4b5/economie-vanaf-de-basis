@@ -1,0 +1,66 @@
+<!-- ======================= 5 ======================= -->
+<section class="view chapter" data-view="banken" data-part="1" data-title="Hoe banken geld maken" data-vraag="Waar komt nieuw geld vandaan?" hidden>
+  <header class="ch-head"><p class="kicker"></p><h1>Hoe banken geld maken</h1>
+    <p class="lede">Het meeste geld wordt niet gedrukt, maar getypt. Elke keer dat een bank een lening geeft, ontstaat er nieuw geld. Dat klinkt als toverij, en het heeft dan ook grenzen nodig.</p></header>
+
+  <div class="block probleem"><h2>Voor welk probleem is dit de oplossing?</h2>
+    <p>Een economie groeit: er komen mensen bij, bedrijven maken meer, huizen worden gebouwd. Er is dus ook meer geld nodig om al die ruilen mee te doen. Maar in hoofdstuk 1 zag je dat maar ongeveer een tiende van al het geld munten en biljetten zijn. Waar komt de rest vandaan? En als iedereen zijn spaargeld bij de bank heeft staan, wat gebeurt er dan als iedereen het tegelijk terug wil?</p></div>
+
+  <h2>Het idee</h2>
+  <p>Veel mensen denken dat een bank het spaargeld van de een uitleent aan de ander. Zo werkt het niet helemaal. Als je een hypotheek van € 200.000 krijgt, haalt de bank dat geld niet uit een kluis. Ze zet <span class="mark">€ 200.000 op je rekening</span> en noteert tegelijk dat jij haar € 200.000 schuldig bent. Dat saldo is nieuw geld: je kunt er de verkoper van het huis mee betalen, en die heeft het dan op zijn rekening.</p>
+  <p>Een bank houdt twee lijstjes bij, een <b>balans</b>. Links staat wat de bank bezit of tegoed heeft: de leningen die ze heeft uitgegeven, en wat geld bij de centrale bank. Rechts staat wat ze schuldig is: het geld op de rekeningen van klanten, want dat mogen die altijd opvragen. Daaronder staat het <b>eigen vermogen</b>: het geld van de eigenaars van de bank. Dat is de buffer die verliezen opvangt.</p>
+  <p>Lost iemand een lening af, dan gebeurt het omgekeerde: het geld verdwijnt weer van de balans. Geld ontstaat dus bij lenen en verdwijnt bij aflossen.</p>
+  <p>Kan een bank dan eindeloos geld maken? Nee. Ze heeft mensen nodig die willen lenen en het kunnen terugbetalen. Ze moet rente betalen aan de centrale bank als ze daar geld leent; daarom werkt de knop uit hoofdstuk 4 ook hier. En de toezichthouder eist een minimale buffer: het eigen vermogen moet groot genoeg zijn ten opzichte van de leningen. In Nederland houdt De Nederlandsche Bank toezicht, voor de grootste banken samen met de ECB.</p>
+
+  <figure class="lab">
+    <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>De balans van een bank</h2></div>
+    <div class="lab-body">
+      <div id="bal-plot"></div>
+      <div class="row">
+        <button class="btn primair" type="button" id="bal-leen">Geef een hypotheek van € 200.000</button>
+        <button class="btn" type="button" id="bal-los">Een klant lost € 200.000 af</button>
+        <button class="btn" type="button" id="bal-verlies">Een lening wordt niet terugbetaald</button>
+      </div>
+      <div class="cols">
+        <div class="readout"><span class="groot" id="bal-geld">–</span><span>op rekeningen van klanten: geld dat de bank zelf maakte</span></div>
+        <div class="readout"><span class="groot" id="bal-buffer">–</span><span>buffer: eigen vermogen gedeeld door de leningen (de toezichthouder eist hier minstens 8%)</span></div>
+      </div>
+      <div class="melding" id="bal-msg" aria-live="polite"></div>
+    </div>
+    <p class="opdracht"><b>Opdracht.</b> Geef een paar hypotheken. Wat gebeurt er met beide kanten van de balans? Hoeveel kun je er geven voor de buffer te klein wordt? Laat daarna een lening niet terugbetalen: wie draait voor het verlies op?</p>
+    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Elke hypotheek maakt beide kanten even veel groter: links een lening, rechts een tegoed op een rekening. Dat tegoed is nieuw geld. Na vier hypotheken zou de volgende de buffer onder de 8% duwen, en dan mag de bank niet verder lenen. Een lening die niet wordt terugbetaald, verdwijnt links, maar de tegoeden rechts blijven staan: het verlies gaat van het eigen vermogen af. Daarom eist de toezichthouder een buffer.</p></details>
+    <figcaption>Een verzonnen, heel kleine bank. Echte banken hebben duizenden miljarden op hun balans, maar de boekhouding werkt precies zo.</figcaption>
+  </figure>
+
+  <aside class="block analogie"><h2>Vergelijk het met</h2>
+    <p>Een garderobe die de jassen die er hangen uitleent. Iedereen heeft een bonnetje en kan zijn jas altijd ophalen. Omdat nooit iedereen tegelijk komt, kan de garderobe een deel uitlenen. Dat gaat goed, tot het gerucht rondgaat dat er jassen kwijt zijn. Dan wil iedereen tegelijk zijn jas, en dan zijn ze er niet allemaal.</p></aside>
+
+  <h2>De bankrun</h2>
+  <p>Daar zit de zwakke plek. Klanten mogen hun geld elk moment opvragen, maar de bank heeft het grootste deel uitgeleend voor dertig jaar. Normaal is dat geen probleem: er komt ongeveer evenveel binnen als eruit gaat. Maar als klanten gaan twijfelen, halen ze hun geld weg. Anderen zien dat en doen hetzelfde. Zo’n <b>bankrun</b> kan een gezonde bank omvergooien, alleen door angst. In 2009 ging de DSB Bank in Nederland zo ten onder, in 2023 Silicon Valley Bank in de Verenigde Staten, binnen twee dagen.</p>
+  <p>De oplossing is een belofte die de angst wegneemt: het <span class="mark">depositogarantiestelsel</span>. Gaat een bank failliet, dan krijg je je tegoed tot € 100.000 per persoon per bank terug. Dat geld komt uit een fonds waar alle banken aan meebetalen. Wie dat weet, heeft geen reden om te gaan rennen.</p>
+
+  <figure class="lab">
+    <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>Een gerucht</h2></div>
+    <div class="lab-body">
+      <div class="seg" id="run-gar" role="group" aria-label="Depositogarantie"><button type="button" data-v="0" aria-pressed="true">Zonder garantie</button><button type="button" data-v="1" aria-pressed="false">Met depositogarantie</button></div>
+      <div id="run-plot"></div>
+      <div class="legenda"><span><i class="stip"></i>klant met geld op de bank</span><span><i class="stip loss"></i>klant haalt zijn geld weg</span></div>
+      <div class="cols">
+        <div class="readout"><span class="groot" id="run-uit">–</span><span id="run-uit2"></span></div>
+        <div class="row"><button class="btn primair" type="button" id="run-start">Laat het gerucht rondgaan</button></div>
+      </div>
+      <div class="melding" id="run-msg" aria-live="polite"></div>
+    </div>
+    <p class="opdracht"><b>Opdracht.</b> De bank heeft 15% van het spaargeld direct beschikbaar. Er gaat een gerucht rond dat ze in de problemen zit. Laat het gerucht rondgaan, eerst zonder en dan met depositogarantie. Wat is het verschil?</p>
+    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Zonder garantie trekt elke klant die zijn geld weghaalt er een paar mee. Binnen een paar dagen willen meer klanten hun geld dan de bank heeft: ze valt om, ook al waren haar leningen prima. Met garantie haalt maar een enkeling zijn geld weg. De rest weet dat zijn tegoed veilig is, en het gerucht dooft uit.</p></details>
+    <figcaption>Honderd verzonnen klanten. Elke dag haalt een klant zijn geld weg met een kans die groter wordt naarmate hij meer anderen ziet gaan.</figcaption>
+  </figure>
+
+  <div class="block onthoud"><h2>Dit weet je nu</h2><ul>
+    <li>Een bank maakt nieuw geld als ze een lening geeft: ze zet het bedrag op een rekening en noteert de schuld. Bij aflossen verdwijnt het weer.</li>
+    <li>Grenzen: er moeten leners zijn, de rente van de centrale bank telt mee, en de toezichthouder eist een buffer van eigen vermogen.</li>
+    <li>Verliezen op leningen gaan eerst van het eigen vermogen af.</li>
+    <li>Een bankrun ontstaat uit angst. Het depositogarantiestelsel (tot € 100.000 per persoon per bank) haalt die angst weg.</li></ul></div>
+  <div class="quiz" data-quiz="banken"></div>
+</section>
+

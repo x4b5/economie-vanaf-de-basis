@@ -668,7 +668,7 @@ details.spiek-hfst[open] summary::after { transform: rotate(180deg); }
 .ob-rij.laat .bar { background: color-mix(in srgb, var(--b) 55%, var(--surface)); }
 .ob-rij.bod .bar { background: color-mix(in srgb, var(--a) 45%, var(--surface)); }
 .ob-rij .p { text-align: right; font-weight: 600; }
-.ob-rij.laat .p { color: var(--b); } .ob-rij.bod .p { color: var(--a); }
+.ob-rij.laat .p { color: color-mix(in srgb, var(--b) 75%, var(--ink)); } .ob-rij.bod .p { color: var(--a); }
 .ob-rij.nieuw { animation: ob-flits 1.2s ease-out; }
 @keyframes ob-flits { from { background: var(--marker); } to { background: transparent; } }
 .ob-mid { padding: 6px 10px; border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); background: var(--paper); font-family: var(--body); font-size: 0.85rem; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
@@ -713,3 +713,4 @@ details.spiek-hfst[open] summary::after { transform: rotate(180deg); }
 @media (max-width: 700px) { .vlaggen { grid-template-columns: 1fr; } }
 .vlag .knoppen .btn:disabled { opacity: 0.55; }
 .vlag .knoppen .btn[aria-pressed="true"] { opacity: 1; background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

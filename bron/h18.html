@@ -1,0 +1,75 @@
+<!-- ======================= 18 ======================= -->
+<section class="view chapter" data-view="box3" data-part="4" data-title="Belasting op vermogen: box 3" data-vraag="Hoeveel belasting betaal je over je spaargeld en beleggingen?" hidden>
+  <header class="ch-head"><p class="kicker"></p><h1>Belasting op vermogen: box 3</h1>
+    <p class="lede">Over spaargeld en beleggingen boven een vrijgesteld bedrag betaal je belasting in box 3. De belastingdienst kijkt daarbij niet naar wat je echt verdiende, maar naar wat je volgens een vaste aanname verdiend zou kunnen hebben. Dat wringt, en daarom staat dit systeem op het punt van veranderen.</p></header>
+
+  <div class="block probleem"><h2>Voor welk probleem is dit de oplossing?</h2>
+    <p>De overheid wil belasting heffen over inkomen uit vermogen, net als over inkomen uit werk. Maar hoe meet je dat? Koersen gaan op en neer, en het is veel werk om voor elke belegging bij te houden wat hij opleverde. De oplossing was jarenlang: neem gewoon aan wat iemand verdiend heeft. Dat is makkelijk te berekenen, maar soms erg oneerlijk.</p></div>
+
+  <h2>Drie boxen</h2>
+  <p>De Nederlandse inkomstenbelasting verdeelt je inkomen over drie <b>boxen</b>, elk met eigen regels. Box 1 gaat over inkomen uit werk en je eigen huis. Box 2 gaat over inkomen uit een groot aandelenbelang in een eigen bedrijf. <span class="mark">Box 3</span> gaat over sparen en beleggen: spaargeld, aandelen, obligaties, crypto, een tweede huis.</p>
+
+  <h2>Een verzonnen rendement</h2>
+  <p>In box 3 kijkt de belastingdienst naar wat je op 1 januari bezit. Over het deel boven het <b>heffingsvrij vermogen</b> betaal je belasting. Maar niet over wat je werkelijk verdiende: de belastingdienst rekent met een vast percentage per soort bezit, het <span class="mark">forfaitair rendement</span>. Voor spaargeld is dat percentage laag, voor beleggingen hoog. Daarover betaal je dan 36 procent belasting.</p>
+
+  <div class="block let-op"><h2>De cijfers voor 2026</h2>
+    <p>Bij het schrijven (december 2026) gelden voor belastingjaar 2026 deze bedragen:</p>
+    <ul>
+      <li>Heffingsvrij vermogen: € 59.357 per persoon (€ 118.714 voor fiscale partners samen).</li>
+      <li>Forfaitair rendement op spaargeld: 1,28% (voorlopig; het definitieve percentage volgt na afloop van het jaar).</li>
+      <li>Forfaitair rendement op beleggingen en andere bezittingen, zoals crypto: 6,00%.</li>
+      <li>Forfaitair rendement op schulden, dat je mag aftrekken: 2,70%.</li>
+      <li>Tarief: 36%.</li>
+    </ul>
+    <p>Deze bedragen veranderen bijna elk jaar. Kijk voor je eigen aangifte altijd op de site van de belastingdienst.</p></div>
+
+  <aside class="block analogie"><h2>Vergelijk het met</h2>
+    <p>Een kantine die niet bijhoudt wat je pakt, maar iedereen met een dienblad laat afrekenen alsof er een broodje, soep en een toetje op lag. Wie elke dag uitgebreid luncht, heeft er voordeel van. Wie alleen een kop koffie haalt, betaalt veel te veel.</p></aside>
+
+  <figure class="lab">
+    <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>Fictief tegen werkelijk</h2></div>
+    <div class="lab-body">
+      <div class="seg" id="b3-partner" role="group" aria-label="Alleen of met fiscale partner"><button type="button" data-v="1" aria-pressed="true">Alleen</button><button type="button" data-v="2" aria-pressed="false">Met fiscale partner</button></div>
+      <div id="b3-plot"></div>
+      <div class="cols">
+        <div class="ctls">
+          <label class="ctl" for="b3-s"><span>Spaargeld op 1 januari: <output id="b3-s-out"></output></span>
+            <input type="range" id="b3-s" min="0" max="200000" step="5000" value="40000"></label>
+          <label class="ctl" for="b3-b"><span>Beleggingen op 1 januari: <output id="b3-b-out"></output></span>
+            <input type="range" id="b3-b" min="0" max="300000" step="5000" value="60000"></label>
+          <label class="ctl" for="b3-rs"><span>Echte spaarrente: <output id="b3-rs-out"></output></span>
+            <input type="range" id="b3-rs" min="0" max="4" step="0.25" value="1.5"></label>
+          <label class="ctl" for="b3-rb"><span>Echt rendement op je beleggingen dat jaar: <output id="b3-rb-out"></output></span>
+            <input type="range" id="b3-rb" min="-30" max="30" step="1" value="7"></label>
+        </div>
+        <div class="readout"><span class="groot" id="b3-uit">–</span><span id="b3-uit2"></span></div>
+      </div>
+      <div class="melding" id="b3-msg" aria-live="polite"></div>
+    </div>
+    <p class="opdracht"><b>Opdracht.</b> Hoeveel belasting betaal je met € 40.000 spaargeld en € 60.000 beleggingen? Zet het echte rendement op je beleggingen daarna op −10%: een slecht beursjaar. Betaal je dan nog belasting? Probeer ook iemand met alleen € 150.000 spaargeld tegen 1,5% rente.</p>
+    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Met € 40.000 spaargeld en € 60.000 beleggingen betaal je ongeveer € 600 belasting. In een jaar met −10% op je beleggingen verlies je geld, maar betaal je in deze berekening precies evenveel belasting: het fictieve rendement verandert niet. Met alleen spaargeld tegen 1,5% verdien je juist iets meer dan het fictieve rendement van 1,28%, en betaal je relatief weinig.</p></details>
+    <figcaption>Een vereenvoudigde berekening met de cijfers van belastingjaar 2026, zonder schulden, groene beleggingen of andere bijzonderheden. Bij een partner nemen we aan dat al het vermogen gezamenlijk is. Geen belastingadvies.</figcaption>
+  </figure>
+
+  <h2>Naar de rechter</h2>
+  <p>Jarenlang ging de belastingdienst uit van een rendement dat veel spaarders nooit haalden. In december 2021 oordeelde de Hoge Raad, de hoogste belastingrechter, dat dit in strijd was met het recht op eigendom: het «kerstarrest». In 2024 volgden nieuwe uitspraken. Sindsdien mag je aantonen dat je werkelijke rendement lager was dan het fictieve; dan betaal je belasting over dat lagere werkelijke rendement. Dat heet de <b>tegenbewijsregeling</b>. Let op: koersstijgingen die je niet hebt verkocht, tellen dan ook mee als rendement.</p>
+
+  <h2>Op weg naar belasting over het echte rendement</h2>
+  <p>Het kabinet wil overstappen op belasting over het <span class="mark">werkelijk rendement</span>: rente, dividend, huur en koersstijgingen, ook als je niet verkoopt, en koersdalingen als verlies. De Tweede Kamer nam de wet daarvoor in februari 2026 aan, en in november 2026 een aanpassing ervan. Bij het schrijven, in december 2026, moet de Eerste Kamer nog stemmen, en de startdatum schuift: niet eerder dan 2028. Tot die tijd blijft het systeem met het fictieve rendement en de tegenbewijsregeling bestaan. Hoe de details uitvallen, zoals een eventueel vrijgesteld bedrag, kan nog veranderen.</p>
+  <p>Het idee erachter is eerlijker: wie meer verdient, betaalt meer, en wie verlies lijdt, betaalt niets. Maar het heeft ook nadelen. Je betaalt belasting over koerswinst die je nog niet hebt verkocht, dus je moet soms geld vrijmaken om belasting te betalen. En wie in een goed jaar belasting betaalt en daarna verlies lijdt, krijgt dat geld niet altijd direct terug.</p>
+
+  <details class="formule"><summary>De formule erachter</summary><div class="f-body">
+    <p>De berekening voor 2026, vereenvoudigd zonder schulden:</p>
+    <p class="mono">fictief rendement = 1,28% × spaargeld + 6,00% × beleggingen</p>
+    <p class="mono">rendementspercentage = fictief rendement / (spaargeld + beleggingen)</p>
+    <p class="mono">belasting = 36% × rendementspercentage × (vermogen − heffingsvrij vermogen)</p>
+    <p>Voorbeeld: € 40.000 spaargeld en € 60.000 beleggingen. Fictief rendement: € 512 + € 3.600 = € 4.112, dat is 4,11% van € 100.000. Boven het heffingsvrij vermogen ligt € 40.643. Belasting: 36% × 4,11% × € 40.643 ≈ € 602.</p>
+  </div></details>
+
+  <div class="block onthoud"><h2>Dit weet je nu</h2><ul>
+    <li>Box 3 is de belasting over sparen en beleggen. Je betaalt alleen over het deel boven het heffingsvrij vermogen.</li>
+    <li>Nu rekent de belastingdienst met een fictief rendement per soort bezit, niet met wat je echt verdiende.</li>
+    <li>Na uitspraken van de Hoge Raad mag je aantonen dat je werkelijke rendement lager was.</li>
+    <li>Er ligt een wet om over te stappen op belasting over het werkelijke rendement. Bij het schrijven (december 2026) is die nog niet definitief, en de start ligt niet eerder dan 2028.</li></ul></div>
+  <div class="quiz" data-quiz="box3"></div>
+</section>

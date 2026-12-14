@@ -323,10 +323,11 @@
         const hgt = bedrag * sch;
         if (hgt <= 0) return y0;
         svg('rect', { x, y: y0 - hgt, width: w, height: hgt, style: 'fill:' + kleur, stroke: 'var(--ink)', 'stroke-width': 1.5 }, s);
+        const tk = kleur === 'var(--marker)' ? 'fill:var(--on-marker);' : '';
         if (hgt > 30) {
-          svg('text', { x: x + w / 2, y: y0 - hgt / 2 - 2, 'text-anchor': 'middle', class: 'lbl', text: naam }, s);
-          svg('text', { x: x + w / 2, y: y0 - hgt / 2 + 14, 'text-anchor': 'middle', text: euro(bedrag * 1000) }, s);
-        } else svg('text', { x: x + w / 2, y: y0 - hgt / 2 + 4, 'text-anchor': 'middle', style: 'font-size:11px', text: naam + ' ' + euro(bedrag * 1000) }, s);
+          svg('text', { x: x + w / 2, y: y0 - hgt / 2 - 2, 'text-anchor': 'middle', class: 'lbl', style: tk, text: naam }, s);
+          svg('text', { x: x + w / 2, y: y0 - hgt / 2 + 14, 'text-anchor': 'middle', style: tk, text: euro(bedrag * 1000) }, s);
+        } else svg('text', { x: x + w / 2, y: y0 - hgt / 2 + 4, 'text-anchor': 'middle', style: tk + 'font-size:11px', text: naam + ' ' + euro(bedrag * 1000) }, s);
         return y0 - hgt;
       };
       const [[xa, wa], [xb, wb]] = kol;
@@ -470,7 +471,7 @@
     svg('text', { x: 20, y: 206, class: 'axl', text: 'prijsdaling' }, s);
     svg('rect', { x: 20, y: 214, width: W - 40, height: 22, rx: 4, class: 'f-surface s-ink', 'stroke-width': 1.5 }, s);
     const balk = svg('rect', { x: 20, y: 214, height: 22, rx: 4, class: 'f-loss' }, s);
-    [0, 10, 20, 30].forEach(v => { svg('text', { x: 20 + v / 30 * (W - 40), y: 254, 'text-anchor': v ? (v === 30 ? 'end' : 'middle') : 'start', class: 'axl', text: '−' + v + '%' }, s); });
+    [0, 10, 20, 30].forEach(v => { svg('text', { x: 20 + v / 30 * (W - 40), y: 254, 'text-anchor': v ? (v === 30 ? 'end' : 'middle') : 'start', class: 'axl', text: (v ? '−' : '') + v + '%' }, s); });
     const lo = svg('text', { 'text-anchor': 'middle', class: 'axl' }, s), hi = svg('text', { 'text-anchor': 'middle', class: 'axl' }, s);
     function teken() {
       const e = eigen();

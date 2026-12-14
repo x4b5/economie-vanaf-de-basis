@@ -1,0 +1,74 @@
+<!-- ======================= 3 ======================= -->
+<section class="view chapter" data-view="inflatie" data-part="1" data-title="Inflatie: waarom alles duurder wordt" data-vraag="Waarom wordt alles steeds duurder?" hidden>
+  <header class="ch-head"><p class="kicker"></p><h1>Inflatie: waarom alles duurder wordt</h1>
+    <p class="lede">Je opa betaalde vroeger een paar gulden voor iets waar jij nu tientallen euro’s voor neertelt. Prijzen stijgen bijna altijd een beetje. Soms heel snel. Wat betekent dat voor het geld dat je hebt?</p></header>
+
+  <div class="block probleem"><h2>Voor welk probleem is dit de oplossing?</h2>
+    <p>In hoofdstuk 1 zag je dat geld ook een <b>oppotmiddel</b> is: je verkoopt vandaag en koopt later. Dat werkt alleen als je later nog evenveel kunt kopen. Maar dat is zelden zo. Een brood kostte twintig jaar geleden een flink stuk minder dan nu. Wie toen € 100 in een la legde, kan daar nu een stuk minder voor kopen.</p>
+    <p>Je hebt dus twee vragen. Hoe meet je hoeveel duurder ‘alles’ wordt, als het ene product duurder wordt en het andere goedkoper? En wat kun je doen om je geld niet langzaam te zien krimpen?</p></div>
+
+  <h2>Het idee</h2>
+  <p>Neem een vaste <b>boodschappenmand</b>: een lijst met wat een gemiddeld huishouden in een jaar koopt, van brood en huur tot stroom en een bioscoopkaartje. Kijk elke maand wat die hele mand kost. Stijgt de mand in een jaar van € 1.000 naar € 1.030, dan is de <span class="mark">inflatie</span> 3 procent. In Nederland doet het CBS dat, met de consumentenprijsindex (CPI).</p>
+  <p>Inflatie is geen prijsstijging van één product, maar van het geheel. Als alleen tomaten duurder worden door een slechte oogst, is dat vraag en aanbod uit hoofdstuk 2. Als bijna alles tegelijk duurder wordt, is dat inflatie. De andere kant van dezelfde munt: je geld wordt minder waard. Wat je met een bedrag kunt kopen, heet je <b>koopkracht</b>.</p>
+  <p>Waar komt het vandaan? Meestal uit een van drie bronnen:</p>
+  <ul>
+    <li><b>Te veel vraag.</b> Mensen en bedrijven willen meer kopen dan er gemaakt kan worden, bijvoorbeeld omdat lenen heel goedkoop is. Dan schuift de vraaglijn naar rechts, bij bijna alle producten tegelijk.</li>
+    <li><b>Duurdere grondstoffen.</b> Als energie veel duurder wordt, wordt alles duurder wat met energie gemaakt of vervoerd wordt. Zo ging het in 2022: de inflatie in Nederland kwam dat jaar uit op 10 procent, de hoogste in tientallen jaren.</li>
+    <li><b>Verwachtingen.</b> Verwacht iedereen hogere prijzen, dan vragen werknemers hogere lonen en verhogen bedrijven alvast hun prijzen. Dan wordt de verwachting vanzelf werkelijkheid.</li>
+  </ul>
+
+  <aside class="block analogie"><h2>Vergelijk het met</h2>
+    <p>Een fietsband die heel langzaam leegloopt. Per dag merk je niets. Na een week fiets je wat zwaarder, na een maand fiets je op de velg. Twee procent inflatie voelt in één jaar als niets. Na dertig jaar kun je van hetzelfde bedrag nog maar ruim de helft kopen.</p></aside>
+
+  <figure class="lab">
+    <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>Wat is je € 100 later nog waard?</h2></div>
+    <div class="lab-body">
+      <div id="inf-plot"></div>
+      <div class="legenda"><span><i class="stip loss"></i>in een la: koopkracht</span><span><i class="stip"></i>op een spaarrekening: koopkracht</span><span><i class="stip open"></i>stippellijn: bedrag op de rekening</span></div>
+      <div class="cols">
+        <div class="ctls">
+          <label class="ctl" for="inf-i"><span>Inflatie per jaar: <output id="inf-i-out">2%</output></span>
+            <input type="range" id="inf-i" min="0" max="10" step="0.5" value="2"></label>
+          <label class="ctl" for="inf-r"><span>Rente op de spaarrekening: <output id="inf-r-out">1,5%</output></span>
+            <input type="range" id="inf-r" min="0" max="6" step="0.25" value="1.5"></label>
+        </div>
+        <div class="readout"><span class="groot" id="inf-uit">–</span><span id="inf-uit2"></span></div>
+      </div>
+    </div>
+    <p class="opdracht"><b>Opdracht.</b> Hoeveel is € 100 uit de la na 30 jaar nog waard bij 2% inflatie? Zet de spaarrente daarna op 2%: wat gebeurt er met de blauwe lijn? En wat als de inflatie een paar jaar lang 10% is, zoals in 2022?</p>
+    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Bij 2% inflatie koop je met € 100 na 30 jaar nog wat nu € 55 kost. Is de spaarrente even hoog als de inflatie, dan blijft de blauwe lijn vlak op € 100: het bedrag groeit, maar je kunt er precies evenveel mee kopen als nu. Pas wat harder groeit dan de inflatie, wint koopkracht. Bij 10% inflatie halveert je koopkracht in ruim zeven jaar.</p></details>
+    <figcaption>Koopkracht gemeten in prijzen van nu. Wat de rode lijn zegt: met het geld uit de la kun je dan nog kopen wat vandaag zoveel kost. De bedragen zijn rekenvoorbeelden; echte inflatie en rente veranderen elk jaar.</figcaption>
+  </figure>
+
+  <h2>Waarom niet gewoon nul procent?</h2>
+  <p>De Europese Centrale Bank streeft naar ongeveer <b>2 procent</b> inflatie, niet naar nul. Dat lijkt vreemd: waarom zou je willen dat geld minder waard wordt? Omdat het omgekeerde, <b>deflatie</b>, gevaarlijker is. Als prijzen dalen, stellen mensen aankopen uit: volgend jaar is het goedkoper. Bedrijven verkopen minder, ontslaan mensen, die kopen weer minder. Een beetje inflatie houdt afstand van die afgrond. En het maakt aanpassingen makkelijker: een loon dat een jaar gelijk blijft, daalt dan een beetje in koopkracht, zonder dat iemand het loon hoeft te verlagen.</p>
+  <p>Heel hoge inflatie is het andere uiterste. In Duitsland in 1923 en in Zimbabwe rond 2008 verdubbelden prijzen soms binnen dagen. Mensen gaven hun loon direct uit voor het weer minder waard was, en ruilden weer spullen. Geld verloor zijn functie als oppotmiddel en daarna als rekeneenheid.</p>
+
+  <figure class="lab">
+    <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>Jouw eigen inflatie</h2></div>
+    <div class="lab-body">
+      <p class="peil">Rechts: hoeveel duurder elke post werd, in een verzonnen jaar met dure energie. Schuif hoe jij je geld verdeelt.</p>
+      <div class="mand" id="mand"></div>
+      <div class="readout"><span class="groot" id="mand-uit">–</span><span id="mand-uit2"></span></div>
+    </div>
+    <p class="opdracht"><b>Opdracht.</b> Verdeel je uitgaven met de schuifjes. Wie huurt met een vaste huur en weinig energie gebruikt, en wie in een slecht geïsoleerd huis woont: hoeveel verschilt hun inflatie?</p>
+    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Het CBS-cijfer is een gemiddelde over alle huishoudens. Je eigen inflatie hangt af van waar jij je geld aan uitgeeft. Gaat een groot deel naar energie, dan kan jouw inflatie twee keer zo hoog zijn als het gemiddelde. Geef je weinig uit aan energie, dan merk je van zo’n jaar veel minder.</p></details>
+    <figcaption>De inflatie is een gewogen gemiddelde: elke prijsstijging telt mee naar het deel van je uitgaven dat eraan opgaat.</figcaption>
+  </figure>
+
+  <details class="formule"><summary>De formule erachter</summary><div class="f-body">
+    <p>Na <i>n</i> jaar inflatie <i>i</i> is een bedrag in koopkracht van nu nog waard:</p>
+    <p class="mono">koopkracht = bedrag / (1 + i)ⁿ</p>
+    <p>Bij 2% en 30 jaar: 100 / 1,02³⁰ = 100 / 1,81 ≈ € 55.</p>
+    <p>Krijg je rente <i>r</i>, dan groeit je bedrag met (1 + r)ⁿ. Wat telt, is de <b>reële rente</b>: ongeveer rente min inflatie. Bij 1,5% rente en 2% inflatie is die −0,5%: je bedrag groeit, maar je koopkracht krimpt.</p>
+    <p>Een handige vuistregel is de <b>regel van 72</b>: deel 72 door het percentage, dan weet je ongeveer na hoeveel jaar iets verdubbelt of halveert. Bij 2% inflatie halveert je koopkracht in ongeveer 36 jaar; bij 6% in ongeveer 12 jaar.</p>
+  </div></details>
+
+  <div class="block onthoud"><h2>Dit weet je nu</h2><ul>
+    <li>Inflatie is de stijging van de prijs van een vaste mand met alles wat een huishouden koopt. In Nederland meet het CBS dat.</li>
+    <li>Inflatie betekent dat je geld minder koopkracht heeft. Alleen wat harder groeit dan de inflatie, houdt zijn waarde.</li>
+    <li>Oorzaken: te veel vraag, duurdere grondstoffen en verwachtingen die zichzelf waarmaken.</li>
+    <li>De ECB wil ongeveer 2% inflatie: dalende prijzen en heel snel stijgende prijzen zijn allebei schadelijk.</li></ul></div>
+  <div class="quiz" data-quiz="inflatie"></div>
+</section>
+
