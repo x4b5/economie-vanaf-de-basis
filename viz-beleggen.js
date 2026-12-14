@@ -1,0 +1,4 @@
+/* Labs */
+(function () {
+  'use strict';
+})();

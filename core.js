@@ -1,0 +1,880 @@
+/* Kern: hulpfuncties, navigatie op de hash, voortgang en toetsen. */
+(function () {
+  'use strict';
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const NS = 'http://www.w3.org/2000/svg';
+
+  function svg(tag, attrs, parent) {
+    const e = document.createElementNS(NS, tag);
+    if (attrs) for (const k in attrs) { if (k === 'text') e.textContent = attrs[k]; else e.setAttribute(k, attrs[k]); }
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function h(tag, attrs, kids) {
+    const e = document.createElement(tag);
+    if (attrs) for (const k in attrs) {
+      if (k === 'text') e.textContent = attrs[k];
+      else if (k === 'html') e.innerHTML = attrs[k];
+      else e.setAttribute(k, attrs[k]);
+    }
+    if (kids) kids.forEach(c => c && e.appendChild(c));
+    return e;
+  }
+  function rng(seed) {
+    return function () {
+      seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+      let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  const nl = (x, d) => Number(x).toLocaleString('nl-NL', { minimumFractionDigits: d == null ? 1 : d, maximumFractionDigits: d == null ? 1 : d });
+  const euro = x => (Math.round(x) < 0 ? '−' : '') + '€ ' + Math.abs(Math.round(x)).toLocaleString('nl-NL');
+  const cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const reduced = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* assenstelsel voor grafieken */
+  function plot(root, o) {
+    const m = Object.assign({ l: 54, r: 14, t: 12, b: 42 }, o.m || {});
+    const s = svg('svg', { viewBox: '0 0 ' + o.W + ' ' + o.H, class: 'plot', role: 'img', 'aria-label': o.label || '' }, root);
+    const sx = x => m.l + (x - o.xmin) / (o.xmax - o.xmin) * (o.W - m.l - m.r);
+    const sy = y => o.H - m.b - (y - o.ymin) / (o.ymax - o.ymin) * (o.H - m.t - m.b);
+    (o.xt || []).forEach(t => {
+      svg('line', { x1: sx(t), x2: sx(t), y1: m.t, y2: o.H - m.b, class: 'gr' }, s);
+      svg('text', { x: sx(t), y: o.H - m.b + 15, 'text-anchor': 'middle', text: o.fx ? o.fx(t) : t }, s);
+    });
+    (o.yt || []).forEach(t => {
+      svg('line', { x1: m.l, x2: o.W - m.r, y1: sy(t), y2: sy(t), class: 'gr' }, s);
+      svg('text', { x: m.l - 7, y: sy(t) + 4, 'text-anchor': 'end', text: o.fy ? o.fy(t) : t }, s);
+    });
+    svg('path', { d: 'M' + m.l + ' ' + m.t + ' V' + (o.H - m.b) + ' H' + (o.W - m.r), class: 'ax f-none' }, s);
+    if (o.xl) svg('text', { x: (m.l + o.W - m.r) / 2, y: o.H - 6, 'text-anchor': 'middle', class: 'axl', text: o.xl }, s);
+    if (o.yl) { const my = (m.t + o.H - m.b) / 2; svg('text', { x: 12, y: my, class: 'axl', 'text-anchor': 'middle', transform: 'rotate(-90 12 ' + my + ')', text: o.yl }, s); }
+    return { s, sx, sy, m };
+  }
+
+  /* ------- voortgang ------- */
+  const KEY = 'economie-vanaf-de-basis-v1';
+  let state = { quiz: {} };
+  try { const raw = JSON.parse(localStorage.getItem(KEY)); if (raw && raw.quiz) state = raw; } catch (e) { /* geen opslag beschikbaar */ }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* idem */ } };
+  const klaar = v => { const qs = (window.QUIZ || {})[v] || []; return qs.length > 0 && qs.every((q, i) => state.quiz[v + ':' + i]); };
+
+  /* ------- labs ------- */
+  const labs = {};      // view -> [initfuncties]
+  const actief = {};    // view -> [{redraw, stop}]
+  function lab(view, fn) { (labs[view] = labs[view] || []).push(fn); }
+
+  /* ------- opbouw ------- */
+  const DELEN = {
+    1: ['Geld en economie', 'Wat is geld eigenlijk, wie bepaalt prijzen, en waarom gaat het soms flink mis?'],
+    2: ['Aandelen en beleggen', 'Wat koop je als je een aandeel koopt, en waarom levert het op lange termijn meestal meer op dan sparen, met meer risico?'],
+    3: ['Crypto en blockchain', 'Kun je geld maken zonder bank? Welk probleem lost een blockchain op, en wat zijn de risico’s?'],
+    4: ['De Nederlandse praktijk', 'Hoe werkt het hier: sparen of beleggen, belasting in box 3, pensioen en een hypotheek.']
+  };
+  let hoofdstukken = [];
+  let views = {};
+
+  /* kleine lijniconen voor de hoofdstukkaarten op de startpagina (24 × 24, lijn in currentColor) */
+  const ICOON = {
+    'geld': '<ellipse cx="12" cy="6.5" rx="7" ry="3"/><path d="M5 6.5 v5 c0 1.7 3.1 3 7 3 s7-1.3 7-3 v-5"/><path d="M5 11.5 v5 c0 1.7 3.1 3 7 3 s7-1.3 7-3 v-5"/>',
+    'prijzen': '<path d="M3 4 Q10 14 21 20"/><path d="M3 20 Q12 12 21 4"/><circle cx="11.7" cy="12.2" r="1.9" fill="currentColor"/>',
+    'inflatie': '<path d="M3 20 L9 14 L13 17 L20 8"/><path d="M15 8 H20 V13"/>',
+    'rente': '<circle cx="7" cy="7" r="2.6"/><circle cx="17" cy="17" r="2.6"/><path d="M19 5 L5 19"/>',
+    'banken': '<path d="M3 9 L12 4 L21 9 Z"/><path d="M5.5 11 V18 M10 11 V18 M14 11 V18 M18.5 11 V18 M3 20.5 H21"/>',
+    'crises': '<path d="M2 6 L7 9 L10 7 L15 18 L18 15 L22 19"/>',
+    'aandeel': '<path d="M11 4 A8.5 8.5 0 1 0 19.5 12.5 H11 Z"/><path d="M14 2 A8 8 0 0 1 22 10 H14 Z" fill="currentColor"/>',
+    'koers': '<path d="M7 3 V21 M17 3 V21"/><rect x="5" y="7" width="4" height="9" rx="0.5" style="fill:var(--surface)"/><rect x="15" y="10" width="4" height="6" rx="0.5" fill="currentColor"/>',
+    'risico': '<path d="M2 20 C7 20 8 5 12 5 S17 20 22 20"/><path d="M12 5 V20" opacity=".55"/>',
+    'rente-op-rente': '<path d="M4 20 V17 M8.5 20 V15 M13 20 V11.5 M17.5 20 V7" stroke-width="2.8"/><path d="M3 12 Q13 11 21 3"/>',
+    'spreiden': '<circle cx="6" cy="8" r="2.3"/><circle cx="12" cy="8" r="2.3"/><circle cx="18" cy="8" r="2.3"/><circle cx="9" cy="14" r="2.3"/><circle cx="15" cy="14" r="2.3"/><path d="M3 19 H21"/>',
+    'gedrag': '<path d="M5 3 H19 M5 21 H19"/><path d="M7 3 C7 9 17 9 17 12 S7 15 7 21 M17 3 C17 9 7 9 7 12 S17 15 17 21"/>',
+    'digitaal-geld': '<rect x="3" y="7" width="11" height="14" rx="2"/><rect x="10" y="3" width="11" height="14" rx="2" style="fill:var(--surface)"/>',
+    'blockchain': '<rect x="1.5" y="8" width="6" height="8" rx="1"/><rect x="9" y="8" width="6" height="8" rx="1"/><rect x="16.5" y="8" width="6" height="8" rx="1"/><path d="M7.5 12 H9 M15 12 H16.5"/>',
+    'mining': '<path d="M9.5 3 L7.5 21 M16.5 3 L14.5 21 M4 8.5 H21 M3 15.5 H20"/>',
+    'crypto-risico': '<circle cx="7.5" cy="12" r="4.5"/><path d="M12 12 H22 M18.5 12 V16 M22 12 V15"/>',
+    'sparen-beleggen': '<path d="M12 21 V12 L6 5 M12 12 L18 5"/><path d="M3.5 6 L6 4.5 L7 7.5 M16.5 7.5 L18 4.5 L20.5 6"/>',
+    'box3': '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8 H16 M8 12 H16 M8 16 H12"/>',
+    'pensioen': '<circle cx="12" cy="15" r="4.5"/><path d="M2 19.5 H22 M12 4 V7 M4.5 8 L6.5 10 M19.5 8 L17.5 10"/>',
+    'lenen': '<path d="M3 11 L12 4 L21 11"/><path d="M5.5 9.5 V20 H18.5 V9.5"/><path d="M10 20 V14.5 H14 V20"/>',
+    'overzicht': '<path d="M4 19 C8 4, 15 21, 20 5"/><circle cx="4" cy="19" r="2" fill="currentColor"/><circle cx="20" cy="5" r="2" fill="currentColor"/>'
+  };
+  const icoon = id => ICOON[id] ? h('span', { class: 'k-icoon', 'aria-hidden': 'true', html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + ICOON[id] + '</svg>' }) : null;
+  function bouwNav() {
+    const nav = $('#nav'), route = $('#route');
+    nav.textContent = ''; route.textContent = '';
+    Object.keys(DELEN).map(Number).forEach(d => {
+      const lijst = hoofdstukken.filter(c => c.deel === d);
+      const ol = h('ol');
+      const kaarten = h('div', { class: 'kaarten' });
+      lijst.forEach(c => {
+        const af = klaar(c.id);
+        ol.appendChild(h('li', null, [h('a', { href: '#' + c.id, 'data-nav': c.id }, [
+          h('span', { class: 'nr', text: String(c.nr).padStart(2, '0') }), h('span', { text: c.titel }),
+          h('span', { class: 'vink', text: af ? '✓' : '', 'aria-label': af ? 'afgerond' : '' })])]));
+        kaarten.appendChild(h('a', { class: 'kaart', href: '#' + c.id }, [
+          h('span', { class: 'k-top' }, [h('span', { text: 'Hoofdstuk ' + c.nr }), h('span', { class: af ? 'k-klaar' : '', text: af ? '✓ afgerond' : '' })]),
+          h('span', { class: 'k-vraag', text: c.vraag }), h('span', { class: 'k-titel', text: c.titel }), icoon(c.id)]));
+      });
+      nav.appendChild(h('div', { class: 'nav-part' }, [h('h2', { text: 'Deel ' + d + ' · ' + DELEN[d][0] }), ol]));
+      route.appendChild(h('div', { class: 'route-deel' }, [
+        h('h3', null, [h('span', { text: 'Deel ' + d }), document.createTextNode(DELEN[d][0])]), h('p', { text: DELEN[d][1] + ' Samen ' + duur(hoofdstukken.filter(c => c.deel === d).reduce((t, c) => t + (c.min || 0), 0)) + '.' }), kaarten]));
+    });
+    const n = hoofdstukken.filter(c => klaar(c.id)).length;
+    $('#voortgang-tekst').textContent = n + ' van ' + hoofdstukken.length + ' hoofdstukken afgerond';
+    $('#voortgang-bar').style.width = (n / hoofdstukken.length * 100) + '%';
+    $('#voortgang-wis').hidden = Object.keys(state.quiz).length === 0 && Object.keys(state.eigen || {}).length === 0;
+    zetStartKnop();
+    markeerNav();
+  }
+  // de startknop gaat naar het laatst bezochte hoofdstuk, of anders naar het eerste dat nog niet af is
+  function zetStartKnop() {
+    const n = hoofdstukken.filter(c => klaar(c.id)).length;
+    const laatst = hoofdstukken.find(c => c.id === state.laatst);
+    const doel = laatst && !klaar(laatst.id) ? laatst : hoofdstukken.find(c => !klaar(c.id));
+    const knop = $('#start-knop');
+    if (doel && (n > 0 || laatst)) { knop.href = '#' + doel.id; knop.textContent = 'Ga verder bij hoofdstuk ' + doel.nr; }
+    else { knop.href = '#' + hoofdstukken[0].id; knop.textContent = 'Begin bij hoofdstuk 1'; }
+  }
+  function markeerNav() {
+    const v = huidige();
+    $$('[data-nav]').forEach(a => { if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    opDezePagina(v);
+  }
+
+  /* kleine inhoudsopgave onder het actieve hoofdstuk in de navigatie, die meeloopt met het lezen */
+  let kopjes = [];
+  function opDezePagina(v) {
+    $$('.op-pagina').forEach(x => x.parentNode.removeChild(x));
+    kopjes = [];
+    const link = $('[data-nav="' + v + '"]');
+    if (!link) return;
+    const doelen = $$(':scope > h2, :scope > figure.lab > .lab-head > h2, :scope > .quiz', views[v]).map(k =>
+      k.classList.contains('quiz') ? { el: k, tekst: 'Toets jezelf' }
+        : k.closest('.lab-head') ? { el: k.closest('figure'), tekst: k.textContent, lab: true } : { el: k, tekst: k.textContent });
+    if (doelen.length < 2) return;
+    const ul = h('ul', { class: 'op-pagina', 'aria-label': 'Op deze pagina' });
+    doelen.forEach(d => {
+      const knop = h('button', { type: 'button', class: d.lab ? 'is-lab' : '' }, [d.lab ? h('span', { class: 'lab-mini', text: 'lab' }) : null, document.createTextNode(d.tekst)]);
+      knop.addEventListener('click', () => {
+        d.el.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
+        const kop = d.el.tagName === 'H2' ? d.el : $('h2', d.el);
+        if (kop) { kop.setAttribute('tabindex', '-1'); kop.focus({ preventScroll: true }); }
+        $('#rail').classList.remove('open');
+        $('#nav-toggle').setAttribute('aria-expanded', 'false');
+      });
+      d.knop = knop;
+      ul.appendChild(h('li', null, [knop]));
+    });
+    link.parentNode.appendChild(ul);
+    // houd het actieve hoofdstuk zichtbaar in de (los scrollende) navigatiekolom
+    const rail = $('#rail'), r = link.getBoundingClientRect(), rr = rail.getBoundingClientRect();
+    if (rail.scrollHeight > rail.clientHeight && (r.top < rr.top || r.bottom + ul.offsetHeight > rr.bottom)) rail.scrollTop += r.top - rr.top - rr.height / 3;
+    kopjes = doelen;
+    volgKopje();
+  }
+  function volgKopje() {
+    if (!kopjes.length) return;
+    let actief = kopjes[0];
+    kopjes.forEach(d => { if (d.el.getBoundingClientRect().top < 140) actief = d; });
+    kopjes.forEach(d => { if (d === actief) d.knop.setAttribute('aria-current', 'location'); else d.knop.removeAttribute('aria-current'); });
+  }
+  const huidige = () => { const v = location.hash.slice(1); return views[v] ? v : 'start'; };
+
+  function bouwQuiz(el) {
+    const v = el.getAttribute('data-quiz');
+    const qs = window.QUIZ[v] || [];
+    el.textContent = '';
+    el.appendChild(h('h2', { text: 'Toets jezelf' }));
+    const slot = h('div');
+    qs.forEach((q, i) => {
+      const fb = h('p', { class: 'q-fb', 'aria-live': 'polite' });
+      const opts = h('div', { class: 'q-opts' });
+      // vaste, maar per vraag andere volgorde: de plek van het goede antwoord verraadt niets
+      let zaad = 7; for (const ch of v + ':' + i) zaad = (zaad * 31 + ch.charCodeAt(0)) % 2147483647;
+      const r = rng(zaad + 1), volgorde = q.a.map((t, j) => j);
+      for (let k = volgorde.length - 1; k > 0; k--) { const m = Math.floor(r() * (k + 1)); const t = volgorde[k]; volgorde[k] = volgorde[m]; volgorde[m] = t; }
+      const knoppen = [];
+      volgorde.forEach(j => {
+        const t = q.a[j];
+        const b = h('button', { class: 'opt', type: 'button', text: t });
+        b.dataset.j = j;
+        b.addEventListener('click', () => {
+          if (j === q.c) { goed(); state.quiz[v + ':' + i] = true; save(); bouwNav(); eind(); }
+          else { state.zwak = state.zwak || {}; state.zwak[v + ':' + i] = Math.min(3, (state.zwak[v + ':' + i] || 0) + 1); save(); b.classList.add('fout'); b.disabled = true; fb.className = 'q-fb fout'; fb.textContent = 'Nog niet. Kijk nog eens naar de uitleg hierboven en probeer een ander antwoord.'; }
+        });
+        opts.appendChild(b); knoppen.push(b);
+      });
+      function goed() {
+        knoppen.forEach(b => { b.disabled = true; if (+b.dataset.j === q.c) b.classList.add('goed'); });
+        fb.className = 'q-fb goed'; fb.textContent = q.why;
+      }
+      el.appendChild(h('div', { class: 'q' }, [h('p', { class: 'q-t' }, [h('span', { class: 'q-n', text: (i + 1) + '.' }), h('span', { text: q.q })]), opts, fb]));
+      if (state.quiz[v + ':' + i]) goed();
+    });
+    el.appendChild(slot);
+    function eind() {
+      slot.textContent = '';
+      if (klaar(v)) {
+        const idx = hoofdstukken.findIndex(c => c.id === v), nx = hoofdstukken[idx + 1];
+        slot.appendChild(h('p', { class: 'klaar', text: nx ? 'Hoofdstuk afgerond. Je bent klaar voor hoofdstuk ' + nx.nr + '.' : 'Hoofdstuk afgerond. Je hebt het hele leerpad doorlopen.' }));
+      }
+    }
+    eind();
+  }
+
+  /* ------- herhaaltoets: tien willekeurige vragen uit alle hoofdstukken ------- */
+  /* De rode draad: per hoofdstuk het probleem (data-vraag) en de oplossing in één zin. */
+  const OPLOSSING = {
+    'geld': 'Geld: één ding dat iedereen aanneemt, zodat je niet meer hoeft te zoeken naar iemand die precies ruilt wat jij zoekt.',
+    'prijzen': 'Vraag en aanbod: de prijs schuift tot er evenveel gekocht als verkocht wordt.',
+    'inflatie': 'Meet de stijging met een vaste boodschappenmand. Alleen wat harder groeit dan de inflatie, houdt zijn koopkracht.',
+    'rente': 'De centrale bank stuurt met de rente: hoger remt lenen en uitgeven af, lager zet het aan.',
+    'banken': 'Banken scheppen geld door leningen te geven; buffers, toezicht en het depositogarantiestelsel houden dat veilig.',
+    'crises': 'Minder geleend geld en grotere buffers: dan wordt een prijsdaling geen kettingreactie.',
+    'aandeel': 'Verkoop een stukje van het bedrijf: een aandeel geeft recht op een deel van de winst, zonder vaste aflossing.',
+    'koers': 'Zet alle kopers en verkopers in één orderboek; de koers is de prijs waarvoor de laatste ruil plaatsvond.',
+    'risico': 'Een hoger verwacht rendement is de beloning voor risico: een grotere kans op een slechte uitkomst.',
+    'rente-op-rente': 'Rente-op-rente: laat de opbrengst meegroeien, zodat de groei zelf ook groeit. Tijd is de grootste knop.',
+    'spreiden': 'Spreiden: verdeel je geld over heel veel bedrijven, bijvoorbeeld met een indexfonds, zodat één tegenvaller weinig uitmaakt.',
+    'gedrag': 'Houd de kosten laag en blijf zitten: kosten en paniekverkopen kosten op lange termijn het meest.',
+    'digitaal-geld': 'Eén kasboek dat bijhoudt wie wat heeft. Zonder bank moet iedereen dat kasboek samen bijhouden.',
+    'blockchain': 'Een blockchain: bladzijden van het kasboek, aan elkaar geketend met hashes, zodat elke vervalsing opvalt.',
+    'mining': 'Proof of work: wie als eerste een zware rekenpuzzel oplost, mag de volgende bladzijde schrijven.',
+    'crypto-risico': 'Een munt die je zelf met een geheime sleutel beheert. De koers schommelt hard en er is geen vangnet.',
+    'sparen-beleggen': 'Eerst een buffer op de spaarrekening. Geld dat je jarenlang niet nodig hebt, kan beleggen: de horizon beslist.',
+    'box3': 'Box 3 belast een vast verondersteld rendement op je vermogen boven een vrijstelling. Een stelsel met het werkelijke rendement is in de maak.',
+    'pensioen': 'Drie pijlers: AOW van de overheid, pensioen via je werk en wat je zelf opzij zet.',
+    'lenen': 'Lenen: nu kopen en in termijnen terugbetalen, met rente als prijs. Bij een hypotheek is het huis het onderpand.'
+  };
+  const KORT = {
+    'geld': 'Geld als ruilmiddel', 'prijzen': 'Vraag en aanbod', 'inflatie': 'Een vaste boodschappenmand', 'rente': 'Rente als thermostaat',
+    'banken': 'Geld scheppen met leningen', 'crises': 'Minder hefboom, meer buffer', 'aandeel': 'Een stukje bedrijf', 'koers': 'Het orderboek',
+    'risico': 'Rendement als beloning voor risico', 'rente-op-rente': 'Rente-op-rente', 'spreiden': 'Spreiden en indexfondsen', 'gedrag': 'Lage kosten, blijven zitten',
+    'digitaal-geld': 'Eén gedeeld kasboek', 'blockchain': 'Een keten van hashes', 'mining': 'Proof of work', 'crypto-risico': 'Een munt met een eigen sleutel',
+    'sparen-beleggen': 'Eerst een buffer, dan de horizon', 'box3': 'Belasting op een verondersteld rendement', 'pensioen': 'Drie pijlers', 'lenen': 'Lenen met rente en onderpand'
+  };
+  // het beeld uit «Vergelijk het met», kort, als geheugensteun in het spiekbriefje
+  const BEELD = {
+    'geld': 'festivalmuntjes: niemand wil ze om zichzelf, maar iedereen op het terrein neemt ze aan',
+    'prijzen': 'de vismarkt aan het eind van de dag: de prijs zakt tot de bak leeg is',
+    'inflatie': 'een zachte fietsband: per dag merk je niets, na een maand fiets je op de velg',
+    'rente': 'de thermostaat in een oud huis: je draait nu, het wordt pas over een tijdje warmer',
+    'banken': 'een garderobe die jassen uitleent: het gaat goed zolang niet iedereen tegelijk zijn jas komt halen',
+    'crises': 'een hefboom: een kleine duw geeft een grote beweging, beide kanten op',
+    'aandeel': 'een pizza in punten: wie een punt heeft, eet mee van wat de pizzeria verdient',
+    'koers': 'een veiling waar bieders en aanbieders tegelijk roepen',
+    'risico': 'een vaste baan of een eigen zaak: gemiddeld meer, maar soms veel minder',
+    'rente-op-rente': 'een sneeuwbal die van de berg rolt: hoe groter hij is, hoe meer sneeuw hij meeneemt',
+    'spreiden': 'niet al je eieren in één mand',
+    'gedrag': 'een emmer met een klein lek: per dag niets, na dertig jaar een kwart emmer',
+    'digitaal-geld': 'een foto doorsturen: daarna heb jij hem nog steeds',
+    'blockchain': 'een schrift waarvan iedereen een kopie heeft en elke bladzijde naar de vorige verwijst',
+    'mining': 'een loterij waarin je meer loten krijgt naarmate je meer rekenkracht inzet',
+    'crypto-risico': 'contant geld in een kluis waarvan alleen jij de code kent',
+    'sparen-beleggen': 'een paraplu en een boomgaard: de buffer voor nu, het beleggen voor later',
+    'box3': 'belasting op de oogst die je had kúnnen hebben, niet op wat er echt groeide',
+    'pensioen': 'een kruk met drie poten',
+    'lenen': 'nu al in het huis wonen en het in stukjes afbetalen, plus huur voor het geleende geld'
+  };
+
+  /* spiekbriefje: alle «Dit weet je nu»-lijsten per hoofdstuk, opgehaald uit de hoofdstukken zelf */
+  function spiekbriefje() {
+    const box = $('#spiek');
+    if (!box) return;
+    const items = [];
+    hoofdstukken.forEach(c => {
+      const ul = $('.onthoud ul', c.el);
+      if (!ul || c.id === 'overzicht') return;
+      const det = h('details', { class: 'spiek-hfst' }, [
+        h('summary', {}, [h('span', { class: 'nr', text: c.nr }), document.createTextNode(c.titel)]),
+        h('p', { class: 'spiek-vraag' }, [h('span', { class: 'k-l', text: 'Het probleem' }), document.createTextNode(c.vraag)]),
+        BEELD[c.id] ? h('p', { class: 'spiek-beeld' }, [h('span', { class: 'k-l', text: 'Het beeld' }), document.createTextNode(BEELD[c.id].charAt(0).toUpperCase() + BEELD[c.id].slice(1) + '.')]) : null,
+        h('span', { class: 'k-l spiek-ul-l', text: 'Dit weet je nu' }),
+        ul.cloneNode(true),
+        eigenInSpiek[c.id] = h('p', { class: 'spiek-eigen', hidden: '' }, [h('span', { class: 'k-l', text: 'In je eigen woorden' }), h('span')]),
+        h('a', { class: 'spiek-link', href: '#' + c.id, text: 'Naar hoofdstuk ' + c.nr + ' →' })]);
+      items.push(det);
+      vulEigenInSpiek(c.id);
+    });
+    const knop = h('button', { type: 'button', class: 'btn', text: 'Alles openklappen' });
+    knop.addEventListener('click', () => {
+      const open = items.some(d => !d.open);
+      items.forEach(d => { d.open = open; });
+      knop.textContent = open ? 'Alles dichtklappen' : 'Alles openklappen';
+    });
+    box.appendChild(h('div', { class: 'row' }, [knop]));
+    items.forEach(d => box.appendChild(d));
+  }
+
+  /* in je eigen woorden: vóór de samenvatting zelf de kern formuleren (wordt lokaal bewaard) */
+  const eigenInSpiek = {};
+  function eigenWoorden() {
+    state.eigen = state.eigen || {};
+    hoofdstukken.forEach(c => {
+      const ont = $('.onthoud', c.el);
+      if (!ont || !OPLOSSING[c.id]) return;
+      const id = 'eigen-' + c.id;
+      const ta = h('textarea', { id, rows: '3', placeholder: 'Het probleem was … De oplossing is …' });
+      ta.value = state.eigen[c.id] || '';
+      const status = h('span', { class: 'eigen-status', 'aria-live': 'polite' });
+      const kern = h('div', { class: 'eigen-kern', hidden: '' }, [h('span', { class: 'k-l', text: 'De kern volgens dit hoofdstuk' }),
+        h('p', {}, [h('b', { text: 'Probleem: ' }), document.createTextNode(c.vraag)]),
+        h('p', {}, [h('b', { text: 'Oplossing: ' }), document.createTextNode(OPLOSSING[c.id])])]);
+      const knop = h('button', { type: 'button', class: 'btn', 'aria-expanded': 'false', text: 'Vergelijk met de kern' });
+      knop.addEventListener('click', () => {
+        const open = kern.hidden;
+        kern.hidden = !open;
+        knop.setAttribute('aria-expanded', open ? 'true' : 'false');
+        knop.textContent = open ? 'Verberg de kern' : 'Vergelijk met de kern';
+      });
+      let timer = null;
+      ta.addEventListener('input', () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          const t = ta.value.trim();
+          if (t) state.eigen[c.id] = t; else delete state.eigen[c.id];
+          save();
+          status.textContent = t ? 'Bewaard op dit apparaat.' : '';
+          vulEigenInSpiek(c.id);
+        }, 400);
+      });
+      ont.parentNode.insertBefore(h('aside', { class: 'block eigen' }, [
+        h('h2', {}, [h('label', { for: id, text: 'In je eigen woorden' })]),
+        h('p', { text: 'Leg in één of twee zinnen uit welk probleem de techniek uit dit hoofdstuk oplost, en hoe. Doe alsof je het aan een vriend vertelt: wat je zelf onder woorden brengt, onthoud je beter. Klik daarna op «Vergelijk met de kern» en kijk wat je mist.' }),
+        ta,
+        h('div', { class: 'row' }, [knop, status]),
+        kern]), ont);
+    });
+  }
+  function vulEigenInSpiek(id) {
+    const p = eigenInSpiek[id];
+    if (!p) return;
+    const t = (state.eigen || {})[id] || '';
+    p.hidden = !t;
+    p.lastChild.textContent = t;
+  }
+
+  /* oefening: koppel vijf willekeurige problemen aan hun oplossing */
+  function koppel() {
+    const box = $('#koppel');
+    if (!box) return;
+    const schud = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    function ronde() {
+      box.textContent = '';
+      const keuze = schud(hoofdstukken.filter(c => KORT[c.id])).slice(0, 5).sort((a, b) => a.nr - b.nr);
+      const opties = schud(keuze.slice());
+      const lijst = h('ol', { class: 'koppel-lijst' });
+      const selects = keuze.map((c, i) => {
+        const id = 'koppel-' + i;
+        const sel = h('select', { id }, [h('option', { value: '', text: 'Kies de oplossing…' })].concat(opties.map(o => h('option', { value: o.id, text: KORT[o.id] }))));
+        const fb = h('p', { class: 'koppel-fb', 'aria-live': 'polite' });
+        lijst.appendChild(h('li', null, [h('label', { for: id, text: c.vraag }), sel, fb]));
+        sel.addEventListener('change', () => { fb.textContent = ''; fb.className = 'koppel-fb'; sel.classList.remove('goed', 'fout'); });
+        return { c, sel, fb };
+      });
+      const uitslag = h('p', { class: 'koppel-uitslag', 'aria-live': 'polite' });
+      const check = h('button', { class: 'btn primair', type: 'button', text: 'Controleer' });
+      const nieuw = h('button', { class: 'btn', type: 'button', text: 'Nieuwe ronde' });
+      check.addEventListener('click', () => {
+        let goed = 0;
+        selects.forEach(({ c, sel, fb }) => {
+          const ok = sel.value === c.id;
+          if (ok) goed++;
+          sel.classList.toggle('goed', ok); sel.classList.toggle('fout', !ok);
+          fb.className = 'koppel-fb ' + (ok ? 'goed' : 'fout');
+          fb.textContent = '';
+          fb.appendChild(h('span', { text: (ok ? 'Goed. ' : (sel.value ? 'Niet deze. ' : 'Nog niet gekozen. ')) + OPLOSSING[c.id] + ' ' }));
+          if (!ok) fb.appendChild(h('a', { href: '#' + c.id, text: 'Lees hoofdstuk ' + c.nr + ' terug' }));
+        });
+        uitslag.textContent = goed + ' van de 5 goed.' + (goed === 5 ? ' Je ziet de rode draad.' : ' Kies een nieuwe ronde voor andere problemen.');
+      });
+      nieuw.addEventListener('click', () => { ronde(); const s = $('select', box); if (s) s.focus(); });
+      box.appendChild(lijst);
+      box.appendChild(h('div', { class: 'row' }, [check, nieuw]));
+      box.appendChild(uitslag);
+    }
+    ronde();
+  }
+  function keten() {
+    const ol = $('#keten');
+    if (!ol) return;
+    hoofdstukken.filter(c => OPLOSSING[c.id]).forEach(c => {
+      ol.appendChild(h('li', null, [
+        h('a', { class: 'k-nr', href: '#' + c.id, text: 'Hoofdstuk ' + c.nr, 'aria-label': 'Hoofdstuk ' + c.nr + ': ' + c.titel }),
+        h('p', { class: 'k-prob' }, [h('span', { class: 'k-l', text: 'Probleem' }), h('span', { text: c.vraag })]),
+        h('span', { class: 'k-pijl', 'aria-hidden': 'true', text: '→' }),
+        h('p', { class: 'k-opl' }, [h('span', { class: 'k-l', text: 'Oplossing' }), h('span', { text: OPLOSSING[c.id] })])
+      ]));
+    });
+  }
+
+  // leestijd in woorden: «ongeveer 50 minuten» of «ongeveer 1,5 uur»
+  const duur = m => m < 90 ? 'ongeveer ' + (Math.round(m / 5) * 5) + ' minuten' : 'ongeveer ' + nl(Math.round(m / 30) / 2, Math.round(m / 30) % 2 ? 1 : 0) + ' uur';
+
+  /* tussenstop aan het eind van deel 1 en 2: wat je in dit deel hebt opgebouwd, als één keten */
+  function tussenstops() {
+    const TUSSEN = {
+      1: 'Elk hoofdstuk loste een probleem op dat het vorige liet liggen. Samen vormen ze het verhaal van geld: wat het is, hoe het zijn waarde krijgt en verliest, en waarom het systeem soms wankelt:',
+      2: 'Samen vormen deze hoofdstukken de kern van beleggen: wat je koopt, hoe de prijs ontstaat, waarom er risico bij hoort en hoe je dat risico klein houdt:',
+      3: 'Zo past crypto in elkaar: een probleem van digitaal geld, een gedeeld kasboek, een manier om af te spreken wie erin schrijft, en de risico’s die overblijven:'
+    };
+    [1, 2, 3].forEach(d => {
+      const deel = hoofdstukken.filter(c => c.deel === d && KORT[c.id]);
+      const laatste = deel[deel.length - 1], volgend = DELEN[d + 1];
+      if (!laatste) return;
+      const plek = $('.vooruit', laatste.el) || $('.pager', laatste.el);
+      const rij = h('ol', { class: 'tussen-rij' });
+      deel.forEach(c => rij.appendChild(h('li', null, [h('a', { href: '#' + c.id, text: KORT[c.id] })])));
+      laatste.el.insertBefore(h('aside', { class: 'tussenstop', 'aria-labelledby': 'tussen-' + d }, [
+        h('span', { class: 'k-l', text: 'Tussenstop' }),
+        h('h2', { id: 'tussen-' + d, text: 'Deel ' + d + ' zit erop: ' + DELEN[d][0].toLowerCase() }),
+        h('p', { text: TUSSEN[d] }),
+        rij,
+        h('p', { class: 'tussen-verder', text: 'Hierna komt deel ' + (d + 1) + ', ' + volgend[0] + '. ' + volgend[1] })
+      ]), plek);
+    });
+  }
+
+  /* ------- zoeken in alle hoofdstukken ------- */
+  function zoeken() {
+    const inp = $('#zoek-in'), uit = $('#zoek-uit');
+    if (!inp) return;
+    const plat = t => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    const blokken = [];
+    hoofdstukken.forEach(c => $$('p, li, dd, dt, h1, h2, figcaption', c.el).forEach(el => {
+      if (el.closest('.lab-body, .quiz, .pager, .vooruit, .herhaal, .koppel, .spiek, .eigen, .tussenstop')) return;
+      const t = el.textContent.replace(/\s+/g, ' ').trim();
+      if (t) blokken.push({ c, el, t, p: plat(t) });
+    }));
+    let timer = null;
+    function zoek() {
+      const q = plat(inp.value.trim());
+      uit.textContent = '';
+      if (q.length < 3) return;
+      // per hoofdstuk (en de woordenlijst apart) de beste treffer: begin van een woord gaat voor, een kop of term nog meer
+      const per = new Map(), letter = /[a-z0-9]/;
+      blokken.forEach((b, volg) => {
+        let i = b.p.indexOf(q), woord = -1;
+        for (let j = i; j >= 0; j = b.p.indexOf(q, j + 1)) if (!j || !letter.test(b.p[j - 1])) { woord = j; break; }
+        if (i < 0) return;
+        const kop = /^(H1|H2|DT)$/.test(b.el.tagName), lijst = b.c.id === 'overzicht' && !!b.el.closest('dl');
+        const rang = woord >= 0 ? (kop ? 0 : 1) : 3, sleutel = lijst ? 'woordenlijst' : b.c.id;
+        if (woord >= 0) i = woord;
+        const oud = per.get(sleutel);
+        if (!oud || rang < oud.rang) per.set(sleutel, { b, i, rang, volg });
+      });
+      if (!per.size) { uit.appendChild(h('li', { class: 'leeg', text: 'Niets gevonden.' })); return; }
+      const alles = [...per.values()], heel = alles.filter(x => x.rang < 3);
+      (heel.length ? heel : alles).sort((x, y) => x.rang - y.rang || x.volg - y.volg).slice(0, 10).forEach(({ b, i }) => {
+        let van = Math.max(0, i - 40), tot = Math.min(b.t.length, i + q.length + 60);
+        if (van > 0) { const sp = b.t.indexOf(' ', van); if (sp >= 0 && sp < i) van = sp + 1; }
+        if (tot < b.t.length) { const sp = b.t.lastIndexOf(' ', tot); if (sp > i + q.length) tot = sp; }
+        const a = h('a', { href: '#' + b.c.id }, [
+          h('b', { text: b.c.id === 'overzicht' && b.el.closest('dl') ? 'Woordenlijst' : 'Hoofdstuk ' + b.c.nr + ' · ' + b.c.titel }),
+          document.createTextNode((van ? '… ' : '') + b.t.slice(van, i)), h('mark', { text: b.t.slice(i, i + q.length) }),
+          document.createTextNode(b.t.slice(i + q.length, tot) + (tot < b.t.length ? ' …' : ''))]);
+        a.addEventListener('click', e => {
+          e.preventDefault();
+          if (location.hash !== '#' + b.c.id) location.hash = b.c.id;
+          setTimeout(() => {
+            const det = b.el.closest('details'); if (det) det.open = true;
+            b.el.scrollIntoView({ block: 'center', behavior: reduced() ? 'auto' : 'smooth' });
+            b.el.classList.remove('zoek-treffer'); void b.el.offsetWidth; b.el.classList.add('zoek-treffer');
+          }, 60);
+        });
+        uit.appendChild(h('li', null, [a]));
+      });
+    }
+    inp.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(zoek, 120); });
+    inp.addEventListener('keydown', e => { if (e.key === 'Escape') { inp.value = ''; zoek(); } });
+  }
+
+  function herhaaltoets() {
+    const box = $('#herhaal');
+    if (!box) return;
+    const schud = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+    let reeks, nr, goed, fouten;
+    function begin() {
+      // gewogen trekken zonder teruglegging: een vraag die je eerder fout had, telt zwaarder mee
+      const zwak = state.zwak || {};
+      let pot = [];
+      hoofdstukken.forEach(c => ((window.QUIZ || {})[c.id] || []).forEach((q, i) => pot.push({ q, c, k: c.id + ':' + i, w: 1 + 3 * (zwak[c.id + ':' + i] || 0) })));
+      reeks = [];
+      while (reeks.length < 10 && pot.length) {
+        let r = Math.random() * pot.reduce((a, x) => a + x.w, 0), j = 0;
+        while (j < pot.length - 1 && (r -= pot[j].w) > 0) j++;
+        reeks.push(pot[j]); pot = pot.filter((x, k) => k !== j);
+      }
+      nr = 0; goed = 0; fouten = [];
+      vraag();
+    }
+    function vraag() {
+      box.textContent = '';
+      const { q, c, k } = reeks[nr];
+      const fb = h('p', { class: 'q-fb', 'aria-live': 'polite' }), opts = h('div', { class: 'q-opts' });
+      const volgorde = schud(q.a.map((t, j) => j));
+      const verder = h('button', { class: 'btn primair', type: 'button', text: nr + 1 < reeks.length ? 'Volgende vraag' : 'Bekijk je score', hidden: true });
+      const knoppen = volgorde.map(j => {
+        const b = h('button', { class: 'opt', type: 'button', text: q.a[j] });
+        b.addEventListener('click', () => {
+          knoppen.forEach((x, k) => { x.disabled = true; if (volgorde[k] === q.c) x.classList.add('goed'); });
+          state.zwak = state.zwak || {};
+          if (j === q.c) { state.zwak[k] = Math.max(0, (state.zwak[k] || 0) - 1); if (!state.zwak[k]) delete state.zwak[k]; }
+          else state.zwak[k] = Math.min(3, (state.zwak[k] || 0) + 1);
+          save(); toonZwak();
+          if (j === q.c) { goed++; fb.className = 'q-fb goed'; fb.textContent = q.why; }
+          else { b.classList.add('fout'); fouten.push(c); fb.className = 'q-fb fout'; fb.textContent = 'Niet goed; het juiste antwoord is groen. ' + q.why.replace(/^(Ja|Precies|Klopt|Juist|Goed|Inderdaad|Exact|Correct|Mooi|Zeker)[.!,:]?\s+/, ''); }
+          verder.hidden = false; verder.focus();
+        });
+        opts.appendChild(b); return b;
+      });
+      verder.addEventListener('click', () => { nr++; if (nr < reeks.length) vraag(); else eind(); });
+      box.appendChild(h('div', { class: 'q' }, [
+        h('p', { class: 'h-stand', text: 'Vraag ' + (nr + 1) + ' van ' + reeks.length + ' · uit hoofdstuk ' + c.nr + ', ' + c.titel }),
+        h('p', { class: 'q-t' }, [h('span', { class: 'q-n', text: (nr + 1) + '.' }), h('span', { text: q.q })]), opts, fb, verder]));
+      if (nr > 0) { box.scrollIntoView({ block: 'start' }); knoppen[0].focus({ preventScroll: true }); }
+    }
+    function eind() {
+      box.textContent = '';
+      const terug = fouten.filter((c, i) => fouten.indexOf(c) === i);
+      const kids = [h('p', { class: 'h-score', text: goed + ' van ' + reeks.length + ' goed' }),
+        h('p', { text: goed === reeks.length ? 'Alles goed. De basis zit erin.' : goed >= 7 ? 'Sterk. Lees de hoofdstukken hieronder nog eens door, dan zit het helemaal vast.' : 'Een paar onderwerpen zijn nog niet blijven hangen. Lees deze hoofdstukken nog eens en doe de toets later opnieuw.' })];
+      if (terug.length) kids.push(h('ul', { class: 'h-terug' }, terug.map(c => h('li', null, [h('a', { href: '#' + c.id, text: 'Hoofdstuk ' + c.nr + ': ' + c.titel })]))));
+      const opnieuw = h('button', { class: 'btn', type: 'button', text: 'Nieuwe tien vragen' });
+      opnieuw.addEventListener('click', begin);
+      kids.push(opnieuw);
+      kids.forEach(k => box.appendChild(k));
+    }
+    function toonZwak() {
+      const n = Object.keys(state.zwak || {}).length, el = $('#herhaal-zwak');
+      if (el) el.textContent = n ? 'Je hebt nu ' + n + (n === 1 ? ' vraag' : ' vragen') + ' die je eerder fout had. ' + (n === 1 ? 'Die komt vaker terug, tot je hem een paar keer goed hebt.' : 'Die komen vaker terug, tot je ze een paar keer goed hebt.') : '';
+    }
+    toonZwak();
+    $('#herhaal-start').addEventListener('click', begin);
+  }
+
+  /* ------- vaktermen: eerste vermelding per hoofdstuk is aanklikbaar ------- */
+  // [patroon, plek in de woordenlijst (dl.woorden in het laatste hoofdstuk)]
+  const TERMEN = [
+    [/\b(parameters?|gewichten|gewicht)\b/i, 0], [/\b(loss)\b/i, 1], [/\b(gradient descent)\b/i, 2], [/\b(leertempo)\b/i, 3], [/\b(batch|batches|epochs?)\b/i, 4],
+    [/\b(neuronen|neuron)\b/i, 5], [/\b(activatiefuncties?)\b/i, 6], [/\b(bias)\b/i, 7], [/\b(deep learning)\b/i, 8], [/\b(backpropagation)\b/i, 9],
+    [/\b(overfitting)\b/i, 10], [/\b(trainingsdata|testdata|validatiedata)\b/i, 11], [/\b(tokens?)\b/i, 12], [/\b(embeddings?|vectoren|vector)\b/i, 13], [/\b(temperatuur)\b/i, 14],
+    [/\b(hallucinaties|hallucinatie|hallucineren|hallucineert)\b/i, 15], [/\b(attention)\b/i, 16], [/\b(transformers?)\b/i, 19],
+    [/\b(LLM's|LLM)\b/, 20], [/\b(voortraining|fine-tuning)\b/i, 21], [/\b(contextvenster)\b/i, 22], [/\b(systeemprompt|prompts?)\b/i, 23],
+    [/\b(RAG)\b/, 24], [/\b(agents?|tools?)\b/i, 25], [/\b(MCP)\b/, 26], [/\b(prompt-injectie)\b/i, 27]
+  ];
+  let uitlegBox = null, uitlegKnop = null;
+  function sluitUitleg() {
+    if (!uitlegBox) return;
+    uitlegBox.parentNode.removeChild(uitlegBox); uitlegBox = null;
+    if (uitlegKnop) uitlegKnop.setAttribute('aria-expanded', 'false');
+    uitlegKnop = null;
+  }
+  function toonUitleg(knop, woord) {
+    const zelfde = uitlegKnop === knop;
+    sluitUitleg();
+    if (zelfde) return;
+    const link = woord.dd.querySelector('a');
+    uitlegBox = h('div', { class: 'term-uitleg', id: 'term-uitleg', role: 'note' }, [
+      h('b', { text: woord.dt }), h('p', { text: woord.tekst }),
+      link ? h('a', { href: link.getAttribute('href'), text: 'Uitgelegd in ' + link.textContent.toLowerCase() + ' →' }) : null
+    ].filter(Boolean));
+    document.body.appendChild(uitlegBox);
+    const r = knop.getBoundingClientRect(), bw = uitlegBox.offsetWidth;
+    const links = Math.max(window.scrollX + 8, Math.min(r.left + window.scrollX, window.scrollX + document.documentElement.clientWidth - bw - 8));
+    uitlegBox.style.left = links + 'px';
+    // past de uitleg niet meer onder het woord, en wel erboven, dan erboven
+    const bh = uitlegBox.offsetHeight, onder = r.bottom + 6 + bh <= window.innerHeight - 8, boven = r.top - 6 - bh >= 8;
+    uitlegBox.style.top = ((onder || !boven ? r.bottom + 6 : r.top - 6 - bh) + window.scrollY) + 'px';
+    knop.setAttribute('aria-expanded', 'true');
+    uitlegKnop = knop;
+  }
+  function termen() {
+    const dl = $('dl.woorden');
+    if (!dl) return;
+    const woorden = $$('dt', dl).map(dt => {
+      const dd = dt.nextElementSibling, kopie = dd.cloneNode(true), a = dd.querySelector('a');
+      $$('a', kopie).forEach(x => x.parentNode.removeChild(x));
+      return { dt: dt.textContent, dd, tekst: kopie.textContent.trim(), thuis: a ? a.getAttribute('href').slice(1) : '' };
+    });
+    hoofdstukken.forEach(c => {
+      if (c.id === 'overzicht') return;
+      const gehad = new Set();
+      $$('p, li', c.el).forEach(blok => {
+        if (blok.closest('.lab, .quiz, .ch-head, .pager, .vooruit, dl, table, figcaption, .route')) return;
+        const loper = document.createTreeWalker(blok, NodeFilter.SHOW_TEXT, {
+          acceptNode: n => n.parentElement.closest('a, b, strong, button, code, .term') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
+        });
+        const knopen = []; while (loper.nextNode()) knopen.push(loper.currentNode);
+        knopen.forEach(node => {
+          let rest = node;
+          for (let k = 0; k < TERMEN.length && rest; k++) {
+            const re = TERMEN[k][0], i = TERMEN[k][1], w = woorden[i];
+            if (!w || gehad.has(i) || w.thuis === c.id) continue;
+            const m = re.exec(rest.nodeValue);
+            if (!m) continue;
+            gehad.add(i);
+            const na = rest.splitText(m.index); let daarna = na.splitText(m[1].length);
+            const knop = h('button', { type: 'button', class: 'term', 'aria-expanded': 'false', 'aria-controls': 'term-uitleg', text: m[1] });
+            knop.addEventListener('click', e => { e.stopPropagation(); toonUitleg(knop, w); });
+            na.parentNode.replaceChild(knop, na);
+            // een knop mag niet los van een openingshaakje of leesteken erna op een nieuwe regel belanden
+            const voor = knop.previousSibling, haakje = voor && voor.nodeType === 3 && /[(«]$/.test(voor.nodeValue);
+            const leesteken = /^[,.;:)!?»]+/.exec(daarna.nodeValue);
+            if (haakje || leesteken) {
+              const bijeen = h('span', { class: 'bijeen' });
+              knop.parentNode.insertBefore(bijeen, knop);
+              if (haakje) {
+                bijeen.appendChild(document.createTextNode(voor.nodeValue.slice(-1)));
+                voor.nodeValue = voor.nodeValue.slice(0, -1);
+              }
+              bijeen.appendChild(knop);
+              if (leesteken) {
+                const na2 = daarna.splitText(leesteken[0].length);
+                bijeen.appendChild(daarna);
+                daarna = na2;
+              }
+            }
+            // verder zoeken in de tekst na deze term (het stuk ervoor is al doorzocht op deze termen)
+            rest = daarna.nodeValue ? daarna : null;
+            k = -1;
+          }
+        });
+      });
+    });
+    document.addEventListener('click', e => { if (uitlegBox && !uitlegBox.contains(e.target)) sluitUitleg(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && uitlegBox) { const k = uitlegKnop; sluitUitleg(); if (k) k.focus(); } });
+    window.addEventListener('hashchange', sluitUitleg);
+    window.addEventListener('resize', sluitUitleg);
+  }
+
+  function toon() {
+    const v = huidige();
+    Object.keys(actief).forEach(k => { if (k !== v) actief[k].forEach(l => l && l.stop && l.stop()); });
+    Object.keys(views).forEach(k => { views[k].hidden = k !== v; });
+    if (labs[v] && !actief[v]) {
+      actief[v] = labs[v].map(fn => { try { return fn(views[v]) || {}; } catch (e) { console.error('Lab ' + v + ' kon niet starten', e); return {}; } });
+    } else if (actief[v]) actief[v].forEach(l => l && l.start && l.start());
+    if (hoofdstukken.some(c => c.id === v) && state.laatst !== v) { state.laatst = v; save(); zetStartKnop(); }
+    markeerNav();
+    $('#rail').classList.remove('open');
+    $('#nav-toggle').setAttribute('aria-expanded', 'false');
+    // terug in de geschiedenis: naar de plek waar je was; een nieuwe link: naar boven
+    const st = history.state, y = st && typeof st.y === 'number' ? st.y : 0;
+    window.scrollTo(0, y);
+    // voor schermlezers: na het wisselen van hoofdstuk staat de focus op de nieuwe titel
+    if (eerderGetoond && !y) { const kop = $('h1', views[v]); if (kop) { kop.setAttribute('tabindex', '-1'); kop.focus({ preventScroll: true }); } }
+    eerderGetoond = true;
+  }
+  let eerderGetoond = false;
+
+  /* leesplek per geschiedenisstap bewaren, zodat 'terug' na een link naar een ander hoofdstuk weer op dezelfde plek uitkomt */
+  function onthoudPlek() {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    let tik = null;
+    window.addEventListener('scroll', () => {
+      if (tik) return;
+      tik = setTimeout(() => {
+        tik = null;
+        try { history.replaceState({ y: Math.round(window.scrollY) }, '', location.href); } catch (e) { /* geen geschiedenis */ }
+        volgKopje();
+      }, 150);
+    }, { passive: true });
+  }
+
+  // dunne balk bovenin: hoe ver je in dit hoofdstuk bent
+  function leesbalk() {
+    const balk = h('div', { class: 'leesbalk', 'aria-hidden': 'true' });
+    document.body.appendChild(balk);
+    let wacht = false;
+    let zet = () => {
+      wacht = false;
+      const v = views[huidige()];
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const f = v && v.classList.contains('chapter') && max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      balk.style.transform = 'scaleX(' + f.toFixed(4) + ')';
+    };
+    // knop «naar boven» verschijnt pas als je een flink stuk gelezen hebt
+    const boven = h('button', { type: 'button', class: 'naar-boven', 'aria-label': 'Naar het begin van dit hoofdstuk', text: '↑' });
+    boven.hidden = true;
+    boven.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' });
+      const t = $('h1', views[huidige()]); if (t) { t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }); }
+    });
+    document.body.appendChild(boven);
+    const zetBalk = zet;
+    // op een smal scherm alleen tijdens terugscrollen, zodat de knop geen tekst afdekt terwijl je leest
+    let vorige = window.scrollY;
+    zet = () => {
+      zetBalk();
+      const y = window.scrollY;
+      if (y < 1600) boven.hidden = true;
+      else if (!window.matchMedia('(max-width: 640px)').matches) boven.hidden = false;
+      else if (y < vorige - 2) boven.hidden = false;
+      else if (y > vorige + 2 && document.activeElement !== boven) boven.hidden = true;
+      vorige = y;
+    };
+    const plan = () => { if (!wacht) { wacht = true; requestAnimationFrame(zet); } };
+    window.addEventListener('scroll', plan, { passive: true });
+    window.addEventListener('resize', plan);
+    window.addEventListener('hashchange', () => setTimeout(plan, 60));
+    plan();
+  }
+
+  function start() {
+    $$('.view').forEach(s => { views[s.getAttribute('data-view')] = s; });
+    hoofdstukken = $$('.view.chapter').map((s, i) => ({
+      id: s.getAttribute('data-view'), nr: i + 1, deel: +s.getAttribute('data-part'),
+      titel: s.getAttribute('data-title'), vraag: s.getAttribute('data-vraag'), el: s
+    }));
+    hoofdstukken.forEach((c, i) => {
+      // tijd: lopende tekst bij 180 woorden per minuut, drie minuten per opdracht, één per toetsvraag
+      // woorden tellen zonder het hoofdstuk te kopiëren: labs, toetsen, uitklapblokken en tekeningen overslaan
+      let aantal = 0;
+      const loper = document.createTreeWalker(c.el, NodeFilter.SHOW_TEXT, {
+        acceptNode: n => n.parentElement.closest('.lab-body, .quiz, details, svg') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
+      });
+      while (loper.nextNode()) aantal += loper.currentNode.nodeValue.split(/\s+/).filter(Boolean).length;
+      const min = Math.max(5, Math.round(aantal / 180 + $$('.opdracht', c.el).length * 3 + ((window.QUIZ || {})[c.id] || []).length));
+      c.min = min;
+      const kicker = $('.kicker', c.el);
+      kicker.textContent = 'Deel ' + c.deel + ' · ' + DELEN[c.deel][0] + ' · Hoofdstuk ' + c.nr + ' van ' + hoofdstukken.length + ' · ± ' + min + ' minuten';
+      const ik = icoon(c.id);
+      if (ik) { ik.className = 'kicker-icoon'; kicker.insertBefore(ik, kicker.firstChild); }
+      const vorige = hoofdstukken[i - 1], volgende = hoofdstukken[i + 1];
+      if (volgende) c.el.appendChild(h('aside', { class: 'vooruit' }, [
+        h('span', { class: 'k-l', text: 'Het volgende probleem' }),
+        h('p', { text: volgende.vraag }),
+        h('span', { class: 'vooruit-sub', text: 'Daarover gaat hoofdstuk ' + volgende.nr + '.' })]));
+      c.el.appendChild(h('div', { class: 'pager' }, [
+        h('a', { class: 'btn', href: '#' + (vorige ? vorige.id : 'start'), text: vorige ? '← ' + vorige.nr + '. ' + vorige.titel : '← Naar het leerpad' }),
+        h('a', { class: 'btn primair', href: '#' + (volgende ? volgende.id : 'start'), text: volgende ? volgende.nr + '. ' + volgende.titel + ' →' : 'Terug naar het leerpad' })]));
+    });
+    const totaal = hoofdstukken.reduce((t, c) => t + (c.min || 0), 0), sk = $('[data-view="start"] .kicker');
+    if (sk) sk.textContent = hoofdstukken.length + ' hoofdstukken · samen ' + duur(totaal) + ' · geen voorkennis nodig';
+    $$('.quiz').forEach(bouwQuiz);
+    spiekbriefje();
+    termen();
+    eigenWoorden();
+    herhaaltoets();
+    keten();
+    tussenstops();
+    koppel();
+    kopieerKnoppen();
+    zoeken();
+    bouwNav();
+    $('#nav-toggle').addEventListener('click', () => {
+      const open = $('#rail').classList.toggle('open');
+      $('#nav-toggle').setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    onthoudPlek();
+    leesbalk();
+    window.addEventListener('hashchange', toon);
+    // overslaan-link: springt naar de inhoud zonder de hash (en dus het hoofdstuk) te veranderen
+    $('#overslaan').addEventListener('click', e => { e.preventDefault(); $('#main').focus(); });
+    $('#voortgang-wis').addEventListener('click', () => {
+      if (!window.confirm('Alle antwoorden, je eigen zinnen en afgeronde hoofdstukken wissen?')) return;
+      state = { quiz: {} }; save();
+      $$('.eigen textarea').forEach(t => { t.value = ''; });
+      $$('.eigen-status').forEach(t => { t.textContent = ''; });
+      Object.keys(eigenInSpiek).forEach(vulEigenInSpiek);
+      $$('.quiz').forEach(bouwQuiz); bouwNav();
+    });
+    // bladeren met de pijltjestoetsen, behalve in invoervelden, schuiven en knoppengroepen
+    // «/» springt naar het zoekveld, zoals op veel sites
+    document.addEventListener('keydown', e => {
+      if (e.key !== '/' || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return;
+      const zi = $('#zoek-in');
+      if (!zi || !zi.offsetParent) return;
+      e.preventDefault(); zi.focus();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+      const t = e.target;
+      if (t.closest && t.closest('input, textarea, select, [contenteditable], .seg, .att, svg, canvas, .tabel-wrap, [role="radiogroup"]')) return;
+      const i = hoofdstukken.findIndex(c => c.id === huidige());
+      if (e.key === 'ArrowRight') location.hash = i < 0 ? hoofdstukken[0].id : (hoofdstukken[i + 1] ? hoofdstukken[i + 1].id : 'start');
+      else if (i >= 0) location.hash = i > 0 ? hoofdstukken[i - 1].id : 'start';
+    });
+    // bij printen: formuleblokken openklappen
+    window.addEventListener('beforeprint', () => $$('details.formule, details.spiek-hfst').forEach(d => { d.dataset.wasOpen = d.open ? '1' : ''; d.open = true; }));
+    window.addEventListener('afterprint', () => $$('details.formule, details.spiek-hfst').forEach(d => { d.open = d.dataset.wasOpen === '1'; }));
+    const herteken = () => { const a = actief[huidige()]; if (a) a.forEach(l => l && l.redraw && l.redraw()); };
+    if (window.matchMedia) {
+      const mq = window.matchMedia('(prefers-color-scheme: dark)');
+      if (mq.addEventListener) mq.addEventListener('change', herteken);
+    }
+    new MutationObserver(herteken).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    themaKnop();
+    toon();
+  }
+
+  /* opdrachten voor een echte chatbot: kopieerknop bij elke prompt (alleen als het klembord beschikbaar is) */
+  function kopieerKnoppen() {
+    if (!navigator.clipboard || !navigator.clipboard.writeText) return;
+    $$('.echt-vraag').forEach(box => {
+      const tekst = $('p', box).textContent;
+      const knop = h('button', { class: 'kopieer', type: 'button', text: 'Kopieer', 'aria-label': 'Kopieer deze vraag' });
+      knop.addEventListener('click', () => {
+        navigator.clipboard.writeText(tekst).then(() => {
+          knop.textContent = 'Gekopieerd';
+          setTimeout(() => { knop.textContent = 'Kopieer'; }, 1600);
+        }, () => { knop.textContent = 'Lukt niet'; });
+      });
+      box.appendChild(knop);
+    });
+  }
+
+  /* licht of donker: volgt het systeem tot je zelf kiest; de keuze wordt onthouden */
+  const THEMA = 'economie-vanaf-de-basis-thema';
+  function themaKnop() {
+    const root = document.documentElement;
+    const systeemDonker = () => window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    let keuze = null;
+    try { keuze = localStorage.getItem(THEMA); } catch (e) { /* geen opslag */ }
+    if (keuze === 'light' || keuze === 'dark') root.setAttribute('data-theme', keuze);
+    const donker = () => root.getAttribute('data-theme') ? root.getAttribute('data-theme') === 'dark' : systeemDonker();
+    const knop = h('button', { class: 'thema-knop', type: 'button' });
+    let zet = () => {
+      const d = donker();
+      knop.setAttribute('aria-pressed', d ? 'true' : 'false');
+      knop.setAttribute('aria-label', 'Donkere weergave');
+      knop.title = d ? 'Naar lichte weergave' : 'Naar donkere weergave';
+      knop.textContent = d ? '☀' : '☾';
+    };
+    knop.addEventListener('click', () => {
+      const nieuw = donker() ? 'light' : 'dark';
+      root.setAttribute('data-theme', nieuw);
+      try { localStorage.setItem(THEMA, nieuw); } catch (e) { /* geen opslag */ }
+      zet();
+    });
+    if (window.matchMedia) { const mq = window.matchMedia('(prefers-color-scheme: dark)'); if (mq.addEventListener) mq.addEventListener('change', zet); }
+    const top = $('.rail-top');
+    top.insertBefore(knop, $('#nav-toggle'));
+    zet();
+  }
+
+  /* segmentknoppen: geeft gekozen waarde door */
+  function seg(el, cb) {
+    const knoppen = $$('button', el);
+    knoppen.forEach(b => b.addEventListener('click', () => {
+      knoppen.forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+      cb(b.getAttribute('data-v'));
+    }));
+    const p = knoppen.find(b => b.getAttribute('aria-pressed') === 'true');
+    return p ? p.getAttribute('data-v') : null;
+  }
+
+  /* smal scherm: diagrammen krijgen een eigen, smallere indeling zodat de letters leesbaar blijven */
+  const smal = () => window.matchMedia('(max-width: 640px)').matches;
+
+  // offline gebruik, alleen op de gepubliceerde site (niet vanaf een bestand en niet ingesloten in een andere pagina)
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && window.top === window) {
+    window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => { /* dan maar zonder */ }); });
+  }
+
+  window.ECO = { $, $$, svg, h, rng, nl, euro, cssv, reduced, plot, lab, seg, start, smal };
+})();

@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Economie vanaf de basis</title>
+<meta name="description" content="Leer hoe geld, prijzen, banken, aandelen en crypto werken, vanaf nul. Twintig hoofdstukken met interactieve labs en toetsvragen, in het Nederlands. Uitleg, geen beleggingsadvies.">
+<meta name="theme-color" content="#17213b">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:title" content="Economie vanaf de basis">
+<meta property="og:description" content="Van ruilhandel tot indexfonds en blockchain. Met labs waar je zelf aan de knoppen draait.">
+<meta property="og:url" content="https://x4b5.github.io/economie-vanaf-de-basis/">
+<meta property="og:image" content="https://x4b5.github.io/economie-vanaf-de-basis/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="Nederlandstalige leersite over economie, beleggen en crypto, in twintig hoofdstukken: wat geld is, vraag en aanbod, inflatie, rente, hoe banken geld scheppen, crises, aandelen, koersvorming, risico, rente-op-rente, spreiden, blockchain, mining, box 3, pensioen en hypotheek. Elk hoofdstuk begint met het probleem dat het idee oplost, geeft een vergelijking uit het dagelijks leven en heeft een interactief lab en een korte toets. Uitleg, geen beleggingsadvies.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="overslaan" href="#main" id="overslaan">Naar de inhoud</a>
+<div class="shell">
+  <aside class="rail" id="rail">
+    <div class="rail-top">
+      <a class="brand" href="#start">
+        <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="6" class="f-ink"/><ellipse cx="17" cy="23" rx="9" ry="3.6" class="f-marker"/><rect x="8" y="17" width="18" height="6" class="f-marker"/><ellipse cx="17" cy="17" rx="9" ry="3.6" class="f-paper"/><rect x="8" y="11" width="18" height="6" class="f-paper"/><ellipse cx="17" cy="11" rx="9" ry="3.6" class="f-marker"/><path d="M8 17 a9 3.6 0 0 0 18 0 M8 23 a9 3.6 0 0 0 18 0" fill="none" class="s-ink" stroke-width="1.2"/></svg>
+        <span class="brand-name">Economie<br>vanaf de basis</span>
+      </a>
+      <button class="btn nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Leerpad en zoeken">Leerpad <svg class="zoek-ico" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="6.5" cy="6.5" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 10l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="voortgang" id="voortgang">
+      <span id="voortgang-tekst">0 van 20 hoofdstukken afgerond</span>
+      <div class="voortgang-bar"><span id="voortgang-bar"></span></div>
+      <button class="wis" id="voortgang-wis" type="button" hidden>Voortgang wissen</button>
+    </div>
+    <div class="zoek" role="search">
+      <label class="zoek-l" for="zoek-in">Zoek in de site</label>
+      <input type="search" id="zoek-in" aria-keyshortcuts="/" placeholder="bijvoorbeeld inflatie" autocomplete="off" spellcheck="false">
+      <ul class="zoek-uit" id="zoek-uit" aria-live="polite"></ul>
+    </div>
+    <nav class="nav" id="nav" aria-label="Leerpad"></nav>
+  </aside>
+
+  <main id="main" tabindex="-1">
+
+<!-- ======================= START ======================= -->
+<noscript><p class="melding fout" style="margin:16px">Deze site heeft JavaScript nodig voor de hoofdstukken, de labs en de toetsen. Zet JavaScript aan om verder te lezen.</p></noscript>
+<section class="view" data-view="start">
+  <div class="hero">
+    <div class="hero-tekst">
+      <p class="kicker">Twintig hoofdstukken · geen voorkennis nodig</p>
+      <h1>Geld is een <em>afspraak</em> die iedereen nakomt.</h1>
+      <p class="lede">Vanuit dat ene idee bouw je hier stap voor stap op. Van ruilhandel en prijzen tot rente, banken, aandelen, crypto en je eigen pensioen.</p>
+      <div class="row"><a class="btn primair" href="#geld" id="start-knop">Begin bij hoofdstuk 1</a></div>
+    </div>
+    <div class="hero-viz">
+      <div id="hero-viz"></div>
+      <p>Eén munt gaat de kring rond. Elke stap is een ruil: de munt gaat de ene kant op, het product de andere. Zonder munt moest elke ruil precies passen. Waarom dat zo lastig is, lees je in hoofdstuk 1.</p>
+    </div>
+  </div>
+
+  <h2>Zo is elk hoofdstuk opgebouwd</h2>
+  <ol class="recept">
+    <li><span class="stap">stap 1</span><b>Het probleem</b>Voor welk probleem is dit de oplossing? Wat ging er mis zonder?</li>
+    <li><span class="stap">stap 2</span><b>Het idee</b>Hoe het werkt, in gewone taal en zonder formules.</li>
+    <li><span class="stap">stap 3</span><b>De vergelijking</b>Een beeld uit het dagelijks leven om het aan op te hangen.</li>
+    <li><span class="stap">stap 4</span><b>Zelf proberen</b>Een klein model waar je zelf aan de knoppen draait.</li>
+    <li><span class="stap">stap 5</span><b>In je eigen woorden</b>Schrijf de kern zelf op en vergelijk. Zo blijft het hangen.</li>
+    <li><span class="stap">stap 6</span><b>De toets</b>Een paar vragen. Alles goed? Dan is het hoofdstuk afgerond.</li>
+  </ol>
+  <p>Wie de rekensom wil zien, klapt per hoofdstuk het blok <b>De formule erachter</b> open. Je kunt alles volgen zonder dat te doen.</p>
+  <p>Vaktermen die al eerder voorkwamen of later uitgelegd worden, zijn <span class="term-voorbeeld">gestippeld onderstreept</span>. Klik erop voor een korte uitleg en een link naar het hoofdstuk waar ze thuishoren.</p>
+  <div class="block let-op"><h2>Uitleg, geen advies</h2>
+    <p>Deze site legt uit hoe geld, beleggen en crypto werken. Hij zegt niet wat jij met je geld moet doen. De bedragen en koersen in de labs zijn verzonnen voorbeelden, geen voorspellingen. Regels voor belasting en pensioen veranderen; waar ze genoemd worden, staat erbij van wanneer ze zijn.</p></div>
+
+  <h2>Het leerpad</h2>
+  <div class="route" id="route"></div>
+</section>
+
+<!-- ======================= 1 ======================= -->
+<section class="view chapter" data-view="geld" data-part="1" data-title="Wat is geld eigenlijk?" data-vraag="Hoe ruil je als niemand heeft wat jij zoekt?" hidden>
+  <header class="ch-head"><p class="kicker"></p><h1>Wat is geld eigenlijk?</h1>
+    <p class="lede">Geld is geen ding, maar een afspraak: iedereen neemt het aan, omdat iedereen weet dat de volgende het ook aanneemt. Die afspraak lost een probleem op dat zo oud is als handel zelf.</p></header>
+
+  <div class="block probleem"><h2>Voor welk probleem is dit de oplossing?</h2>
+    <p>Stel je een dorp voor zonder geld. Jij bakt brood en wilt je haar laten knippen. De kapper wil geen brood; zij wil vis. De visser wil geen brood en ook geen knipbeurt; hij wil een nieuwe trui. Jij kunt pas ruilen als je iemand vindt die <i>precies</i> heeft wat jij wilt en <i>tegelijk</i> wil wat jij hebt. Economen noemen dat het <b>dubbele toeval</b>: twee wensen die toevallig samenvallen.</p>
+    <p>En dat is niet het enige probleem. Brood is na twee dagen oud, dus je kunt het niet bewaren om er volgende maand iets mee te kopen. En hoeveel broden is een knipbeurt waard? Of een trui? Met tien soorten spullen moet je al 45 ruilverhoudingen onthouden.</p></div>
+
+  <h2>Het idee</h2>
+  <p>Spreek met z’n allen af dat één ding als tussenstap dient. Je verkoopt je brood voor dat ding, en met dat ding koop je later je knipbeurt. Dan hoeft de kapper je brood niet meer te willen: ze wil alleen het ding, want daar kan zij weer vis voor kopen. Dat ding is <span class="mark">geld</span>.</p>
+  <p>Geld doet daarmee drie klussen tegelijk:</p>
+  <ul>
+    <li><b>Ruilmiddel.</b> Je ruilt niet meer spullen tegen spullen, maar spullen tegen geld en geld tegen spullen. Het dubbele toeval is niet meer nodig.</li>
+    <li><b>Rekeneenheid.</b> Alles krijgt een prijs in dezelfde eenheid. Je hoeft niet meer te weten hoeveel vissen een trui is; je ziet € 40 en € 8.</li>
+    <li><b>Oppotmiddel.</b> Geld bederft niet. Je kunt vandaag verkopen en volgend jaar kopen. Dat werkt alleen zolang geld zijn waarde houdt, en daarover gaat hoofdstuk 3.</li>
+  </ul>
+  <figure class="lab" style="box-shadow:none">
+    <div class="lab-body">
+      <!-- DIAGRAM-RUIL -->
+    </div>
+    <figcaption>Links moet elke ruil precies passen. Rechts gaat het geld de ene kant op en het product de andere. Niemand hoeft meer iets aan te nemen wat hij niet wil.</figcaption>
+  </figure>
+
+  <aside class="block analogie"><h2>Vergelijk het met</h2>
+    <p>Festivalmuntjes. Een plastic muntje is op zichzelf niets waard: je kunt het niet eten en niet drinken. Toch neemt elke kraam op het terrein het aan, omdat elke kraam weet dat de organisatie het accepteert. Buiten het terrein heb je er niets aan. Met de euro is het net zo, alleen is het terrein heel Europa.</p></aside>
+
+  <figure class="lab">
+    <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>Een dag op de ruilmarkt</h2></div>
+    <div class="lab-body">
+      <div class="seg" id="ruil-modus" role="group" aria-label="Soort markt"><button type="button" data-v="ruil" aria-pressed="true">Ruilhandel</button><button type="button" data-v="geld" aria-pressed="false">Met geld</button></div>
+      <div id="ruil-plot"></div>
+      <div class="legenda"><span><i class="stip"></i>heeft nog niet wat hij wil</span><span><i class="stip goed"></i>tevreden</span></div>
+      <div class="cols">
+        <div class="readout"><span class="groot" id="ruil-tevreden">0 van 8</span><span>handelaren tevreden</span><span id="ruil-teller" class="peil">0 ontmoetingen</span></div>
+        <div class="row"><button class="btn primair" type="button" id="ruil-start">Laat de markt draaien</button><button class="btn" type="button" id="ruil-nieuw">Andere handelaren</button></div>
+      </div>
+      <div class="melding" id="ruil-msg" aria-live="polite"></div>
+    </div>
+    <p class="opdracht"><b>Opdracht.</b> Acht handelaren hebben elk één product en willen elk een ander. Steeds lopen er twee willekeurig tegen elkaar aan. Laat de markt eerst draaien met ruilhandel. Hoeveel handelaren worden tevreden? Kies dan «Met geld» en laat hem opnieuw draaien.</p>
+    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Met ruilhandel worden alleen de paren tevreden die toevallig elkaars product willen. Bij de eerste markt zijn dat er twee; de andere zes blijven eeuwig rondlopen, hoe lang je ook wacht. Met geld lukt het iedereen: wie iets wil, betaalt, en wie verkoopt, hoeft het product van de koper niet te willen. Na een paar dozijn ontmoetingen is iedereen tevreden.</p></details>
+    <figcaption>Een verzonnen markt met acht handelaren. Met geld heeft iedereen een paar munten bij zich, en alles kost evenveel; zo zie je alleen het effect van het ruilmiddel.</figcaption>
+  </figure>
+
+  <h2>Waarom is een briefje van vijftig iets waard?</h2>
+  <p>Het eerste geld was zelf iets waard: schelpen, zout, en later munten van goud en zilver. Daarna kwam papiergeld. Dat was lange tijd een bewijsje: je kon het bij de bank inwisselen voor goud. Sinds de jaren zeventig kan dat niet meer. De euro is niet gedekt door goud of iets anders.</p>
+  <p>Waarom werkt het dan nog? Om drie redenen. Iedereen neemt euro’s aan, omdat iedereen weet dat de volgende ze ook aanneemt. De wet zegt dat de euro het officiële betaalmiddel is. En de overheid wil haar belasting in euro’s hebben, dus iedereen heeft euro’s nodig. De waarde zit in het vertrouwen, niet in het papier.</p>
+  <p>Het meeste geld is trouwens niet eens van papier. Van al het geld in de eurozone bestaat maar ongeveer een tiende als munten en biljetten. De rest is een getal in de administratie van een bank: het saldo op je rekening. Waar dat getal vandaan komt, zie je in hoofdstuk 5.</p>
+
+  <details class="formule"><summary>De formule erachter</summary><div class="f-body">
+    <p>Zonder geld heb je voor elk paar producten een eigen ruilverhouding nodig: hoeveel broden voor één vis, hoeveel vissen voor één trui. Met <i>n</i> producten zijn dat</p>
+    <p class="mono">aantal ruilverhoudingen = n × (n − 1) / 2</p>
+    <p>Met 10 producten zijn dat 10 × 9 / 2 = 45 verhoudingen. Met 1.000 producten al 499.500. Met geld heeft elk product maar één prijs: met 1.000 producten zijn het 1.000 prijzen.</p>
+  </div></details>
+
+  <div class="block onthoud"><h2>Dit weet je nu</h2><ul>
+    <li>Zonder geld moet elke ruil op een dubbel toeval wachten: de ander moet hebben wat jij wilt en willen wat jij hebt.</li>
+    <li>Geld is ruilmiddel, rekeneenheid en oppotmiddel tegelijk.</li>
+    <li>De euro is niet gedekt door goud. Hij is iets waard omdat iedereen erop vertrouwt dat anderen hem aannemen.</li>
+    <li>Het meeste geld bestaat alleen als saldo bij een bank, niet als munten en biljetten.</li></ul></div>
+  <div class="quiz" data-quiz="geld"></div>
+</section>
+
+<!-- ======================= 2 ======================= -->
+<section class="view chapter" data-view="prijzen" data-part="1" data-title="Prijzen: vraag en aanbod" data-vraag="Wie bepaalt wat iets kost?" hidden>
+  <header class="ch-head"><p class="kicker"></p><h1>Prijzen: vraag en aanbod</h1>
+    <p class="lede">Niemand stelt de prijs van een ijsje vast, en toch is er bijna altijd ijs te koop. De prijs ontstaat vanzelf, uit wat kopers willen en verkopers kunnen.</p></header>
+
+  <div class="block probleem"><h2>Voor welk probleem is dit de oplossing?</h2>
+    <p>In de supermarkt liggen tienduizenden producten. Er is geen kantoor dat uitrekent hoeveel brood Nederland morgen nodig heeft, en hoeveel het mag kosten. Toch liggen de schappen vol en zijn ze zelden leeg.</p>
+    <p>Stel dat iemand de prijzen wél zou vaststellen. Te laag, en het ijs is om tien uur ’s ochtends op: wie later komt, staat voor een lege vriezer. Te hoog, en de verkoper blijft met bakken ijs zitten die smelten. Hoe kom je op een prijs waarbij precies zoveel gekocht als verkocht wordt, zonder dat iemand alles weet?</p></div>
+
+  <h2>Het idee</h2>
+  <p>Kijk naar twee groepen tegelijk. <b>Kopers</b>: hoe goedkoper het ijsje, hoe meer mensen er een willen. Dat is de <b>vraag</b>. <b>Verkopers</b>: hoe duurder het ijsje, hoe meer ze willen maken, want dan loont het om langer open te blijven of een extra kar neer te zetten. Dat is het <b>aanbod</b>.</p>
+  <p>Teken je die twee als lijnen, dan kruisen ze in één punt. Bij die prijs willen kopers precies zoveel kopen als verkopers willen verkopen. Dat heet de <span class="mark">evenwichtsprijs</span>. Is de prijs lager, dan is er een tekort: verkopers zien de rijen en vragen meer. Is hij hoger, dan blijft er ijs over: verkopers gaan in de aanbieding. Zo schuift de prijs vanzelf naar het kruispunt.</p>
+  <figure class="lab" style="box-shadow:none">
+    <div class="lab-body">
+      <svg class="diagram breed alleen-breed" viewBox="0 0 640 300" role="img" aria-label="Grafiek met prijs omhoog en hoeveelheid naar rechts. De vraaglijn daalt, de aanbodlijn stijgt. Ze kruisen bij de evenwichtsprijs. Boven die prijs is er een overschot, eronder een tekort."><defs><marker id="kr-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-ink"/></marker></defs><path d="M44 260 V12" class="s-ink" stroke-width="1.5" marker-end="url(#kr-p)"/><path d="M44 260 H634" class="s-ink" stroke-width="1.5" marker-end="url(#kr-p)"/><text x="36" y="22" text-anchor="end" class="axl" transform="rotate(-90 36 22)">prijs</text><text x="632" y="278" text-anchor="end" class="axl">hoeveelheid ijsjes</text><path d="M202.2 178.7 H413.1" style="stroke:var(--loss)" stroke-width="7" stroke-linecap="round" opacity=".75"/><text x="307.6" y="169.7" text-anchor="middle" class="halo" style="fill:var(--loss);font-weight:600">tekort</text><path d="M191.6 64.8 H497.5" style="stroke:var(--b)" stroke-width="7" stroke-linecap="round" opacity=".75"/><text x="344.5" y="55.8" text-anchor="middle" class="halo" style="fill:var(--b);font-weight:600">overschot</text><path d="M44 132.2 H322.7 V260" class="s-muted f-none" stroke-dasharray="4 4"/><path d="M539.6 243.7 L96.7 16.0" class="s-a" stroke-width="3"/><path d="M75.6 227.5 L602.9 24.1" class="s-b" stroke-width="3"/><circle cx="322.7" cy="132.2" r="6" style="fill:var(--marker)" stroke="var(--ink)" stroke-width="2"/><text x="128.5" y="32.2" class="lbl" style="fill:var(--a)">vraag</text><text x="584.4" y="32.2" text-anchor="end" class="lbl" style="fill:var(--b)">aanbod</text><text x="50" y="125.2" class="halo">evenwichtsprijs</text></svg>
+      <svg class="diagram alleen-smal" viewBox="0 0 340 300" role="img" aria-label="Grafiek met prijs omhoog en hoeveelheid naar rechts. De vraaglijn daalt, de aanbodlijn stijgt. Ze kruisen bij de evenwichtsprijs. Boven die prijs is er een overschot, eronder een tekort."><defs><marker id="kr-ps" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-ink"/></marker></defs><path d="M44 260 V12" class="s-ink" stroke-width="1.5" marker-end="url(#kr-ps)"/><path d="M44 260 H334" class="s-ink" stroke-width="1.5" marker-end="url(#kr-ps)"/><text x="36" y="22" text-anchor="end" class="axl" transform="rotate(-90 36 22)">prijs</text><text x="332" y="278" text-anchor="end" class="axl">hoeveelheid ijsjes</text><path d="M120.4 178.7 H222.2" style="stroke:var(--loss)" stroke-width="7" stroke-linecap="round" opacity=".75"/><text x="171.3" y="169.7" text-anchor="middle" class="halo" style="fill:var(--loss);font-weight:600">tekort</text><path d="M115.3 64.8 H262.9" style="stroke:var(--b)" stroke-width="7" stroke-linecap="round" opacity=".75"/><text x="189.1" y="55.8" text-anchor="middle" class="halo" style="fill:var(--b);font-weight:600">overschot</text><path d="M44 132.2 H178.5 V260" class="s-muted f-none" stroke-dasharray="4 4"/><path d="M283.3 243.7 L69.5 16.0" class="s-a" stroke-width="3"/><path d="M59.3 227.5 L313.8 24.1" class="s-b" stroke-width="3"/><circle cx="178.5" cy="132.2" r="6" style="fill:var(--marker)" stroke="var(--ink)" stroke-width="2"/><text x="88.9" y="32.2" class="lbl" style="fill:var(--a)">vraag</text><text x="300.7" y="32.2" text-anchor="end" class="lbl" style="fill:var(--b)">aanbod</text><text x="50" y="125.2" class="halo">evenwicht</text></svg>
+    </div>
+    <figcaption>De prijs staat verticaal, de hoeveelheid horizontaal. Zo tekenen economen het altijd. Waar de lijnen kruisen, is iedereen die tegen die prijs wil kopen of verkopen aan de beurt.</figcaption>
+  </figure>
+  <p>De prijs is daarmee een <b>signaal</b>. Een hoge prijs zegt tegen kopers: wees zuinig. Tegen makers zegt hij: maak er meer van, het loont. Zonder dat iemand het overzicht heeft, stuurt de prijs miljoenen mensen tegelijk.</p>
+
+  <aside class="block analogie"><h2>Vergelijk het met</h2>
+    <p>De vismarkt aan het eind van de dag. Om vier uur ligt er nog een bak schol, en morgen is die niet meer te verkopen. De visboer roept een lagere prijs, en nog een lagere, tot er iemand toehapt. ’s Ochtends, als er weinig vis is en veel klanten, gebeurt het omgekeerde. Niemand rekent het uit; de prijs zakt en stijgt tot de bak leeg is.</p></aside>
+
+  <figure class="lab">
+    <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>De ijsjesmarkt</h2></div>
+    <div class="lab-body">
+      <div class="row">
+        <div class="seg" id="vr-weer" role="group" aria-label="Het weer"><button type="button" data-v="0" aria-pressed="true">Gewone dag</button><button type="button" data-v="1" aria-pressed="false">Hittegolf</button></div>
+        <div class="seg" id="vr-melk" role="group" aria-label="Prijs van melk"><button type="button" data-v="0" aria-pressed="true">Melk gewoon</button><button type="button" data-v="1" aria-pressed="false">Melk duurder</button></div>
+      </div>
+      <div id="vr-plot"></div>
+      <div class="legenda"><span><i class="stip"></i>vraag: kopers</span><span><i class="stip b"></i>aanbod: verkopers</span></div>
+      <div class="cols">
+        <label class="ctl" for="vr-p"><span>Prijs van een ijsje: <output id="vr-p-out">€ 1,00</output></span>
+          <input type="range" id="vr-p" min="0.5" max="4.5" step="0.1" value="1"></label>
+        <div class="readout"><span class="groot" id="vr-uit">–</span><span id="vr-uit2"></span>
+          <div class="row"><button class="btn primair" type="button" id="vr-zoek">Laat de markt de prijs zoeken</button></div></div>
+      </div>
+    </div>
+    <p class="opdracht"><b>Opdracht.</b> Zet de prijs op € 1,00. Hoe groot is het tekort? Laat daarna de markt de prijs zoeken. Kies dan «Hittegolf»: wat gebeurt er met de prijs en met het aantal verkochte ijsjes? En wat als ook de melk duurder wordt?</p>
+    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Bij € 1,00 willen 700 mensen een ijsje, maar verkopers maken er maar 300: een tekort van 400. De markt schuift de prijs omhoog naar ongeveer € 1,57, waar 530 ijsjes gekocht en verkocht worden. Bij een hittegolf schuift de vraaglijn naar rechts: de prijs stijgt naar ongeveer € 2,43 en er worden méér ijsjes verkocht, zo’n 870. Duurdere melk schuift de aanbodlijn naar links: de prijs stijgt nog verder, naar € 3,00, maar er worden minder ijsjes verkocht dan bij de hittegolf alleen.</p></details>
+    <figcaption>Een verzonnen markt met rechte lijnen. Echte vraag- en aanbodlijnen zijn kromme lijnen die niemand precies kent, maar het kruispunt werkt hetzelfde.</figcaption>
+  </figure>
+
+  <h2>Als de prijs niet mag bewegen</h2>
+  <p>Soms zet de overheid een prijs vast, meestal met een goede reden. Een maximale huurprijs beschermt huurders. Maar de markt reageert daar wel op: onder de evenwichtsprijs willen meer mensen huren dan er woningen worden aangeboden. Er ontstaan wachtlijsten. Een vaste prijs schaft de schaarste niet af, hij verplaatst haar: van de portemonnee naar de wachtrij.</p>
+  <p>En een markt werkt niet altijd goed. Als er maar één verkoper is (een <b>monopolie</b>), kan die de prijs hoger houden dan nodig. En de prijs vertelt niet altijd alles: de vervuiling van een fabriek zit niet in de prijs van het product, tenzij de overheid er belasting op heft. Economen noemen dat een extern effect.</p>
+
+  <details class="formule"><summary>De formule erachter</summary><div class="f-body">
+    <p>In het lab zijn de lijnen recht. Op een gewone dag met gewone melk:</p>
+    <p class="mono">vraag = 1000 − 300 × prijs<br>aanbod = −100 + 400 × prijs</p>
+    <p>Evenwicht betekent vraag = aanbod: 1000 − 300p = −100 + 400p. Dan is 1100 = 700p, dus p ≈ € 1,57. Vul die prijs in en je krijgt aan beide kanten ongeveer 530 ijsjes.</p>
+    <p>Een hittegolf maakt van de 1000 een 1600: bij elke prijs willen 600 mensen meer een ijsje. Duurdere melk maakt van de −100 een −500: bij elke prijs maken verkopers er 400 minder.</p>
+  </div></details>
+
+  <div class="block onthoud"><h2>Dit weet je nu</h2><ul>
+    <li>Vraag: hoe lager de prijs, hoe meer mensen willen kopen. Aanbod: hoe hoger de prijs, hoe meer verkopers willen leveren.</li>
+    <li>De evenwichtsprijs ligt waar vraag en aanbod even groot zijn. Daarbuiten is er een tekort of een overschot, en dat duwt de prijs terug.</li>
+    <li>Meer vraag (een hittegolf) geeft een hogere prijs en meer verkoop. Minder aanbod (duurdere melk) geeft een hogere prijs en minder verkoop.</li>
+    <li>Een prijs die niet mag bewegen, schaft schaarste niet af: dan ontstaan wachtrijen of overschotten.</li></ul></div>
+  <div class="quiz" data-quiz="prijzen"></div>
+</section>
+
+<!-- ======================= 3 ======================= -->
+<section class="view chapter" data-view="inflatie" data-part="1" data-title="Inflatie: waarom alles duurder wordt" data-vraag="Waarom wordt alles steeds duurder?" hidden>
+  <header class="ch-head"><p class="kicker"></p><h1>Inflatie: waarom alles duurder wordt</h1>
+    <p class="lede">Je opa betaalde vroeger een paar gulden voor iets waar jij nu tientallen euro’s voor neertelt. Prijzen stijgen bijna altijd een beetje. Soms heel snel. Wat betekent dat voor het geld dat je hebt?</p></header>
+
+  <div class="block probleem"><h2>Voor welk probleem is dit de oplossing?</h2>
+    <p>In hoofdstuk 1 zag je dat geld ook een <b>oppotmiddel</b> is: je verkoopt vandaag en koopt later. Dat werkt alleen als je later nog evenveel kunt kopen. Maar dat is zelden zo. Een brood kostte twintig jaar geleden een flink stuk minder dan nu. Wie toen € 100 in een la legde, kan daar nu een stuk minder voor kopen.</p>
+    <p>Je hebt dus twee vragen. Hoe meet je hoeveel duurder ‘alles’ wordt, als het ene product duurder wordt en het andere goedkoper? En wat kun je doen om je geld niet langzaam te zien krimpen?</p></div>
+
+  <h2>Het idee</h2>
+  <p>Neem een vaste <b>boodschappenmand</b>: een lijst met wat een gemiddeld huishouden in een jaar koopt, van brood en huur tot stroom en een bioscoopkaartje. Kijk elke maand wat die hele mand kost. Stijgt de mand in een jaar van € 1.000 naar € 1.030, dan is de <span class="mark">inflatie</span> 3 procent. In Nederland doet het CBS dat, met de consumentenprijsindex (CPI).</p>
+  <p>Inflatie is geen prijsstijging van één product, maar van het geheel. Als alleen tomaten duurder worden door een slechte oogst, is dat vraag en aanbod uit hoofdstuk 2. Als bijna alles tegelijk duurder wordt, is dat inflatie. De andere kant van dezelfde munt: je geld wordt minder waard. Wat je met een bedrag kunt kopen, heet je <b>koopkracht</b>.</p>
+  <p>Waar komt het vandaan? Meestal uit een van drie bronnen:</p>
+  <ul>
+    <li><b>Te veel vraag.</b> Mensen en bedrijven willen meer kopen dan er gemaakt kan worden, bijvoorbeeld omdat lenen heel goedkoop is. Dan schuift de vraaglijn naar rechts, bij bijna alle producten tegelijk.</li>
+    <li><b>Duurdere grondstoffen.</b> Als energie veel duurder wordt, wordt alles duurder wat met energie gemaakt of vervoerd wordt. Zo ging het in 2022: de inflatie in Nederland kwam dat jaar uit op 10 procent, de hoogste in tientallen jaren.</li>
+    <li><b>Verwachtingen.</b> Verwacht iedereen hogere prijzen, dan vragen werknemers hogere lonen en verhogen bedrijven alvast hun prijzen. Dan wordt de verwachting vanzelf werkelijkheid.</li>
+  </ul>
+
+  <aside class="block analogie"><h2>Vergelijk het met</h2>
+    <p>Een fietsband die heel langzaam leegloopt. Per dag merk je niets. Na een week fiets je wat zwaarder, na een maand fiets je op de velg. Twee procent inflatie voelt in één jaar als niets. Na dertig jaar kun je van hetzelfde bedrag nog maar ruim de helft kopen.</p></aside>
+
+  <figure class="lab">
+    <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>Wat is je € 100 later nog waard?</h2></div>
+    <div class="lab-body">
+      <div id="inf-plot"></div>
+      <div class="legenda"><span><i class="stip loss"></i>in een la: koopkracht</span><span><i class="stip"></i>op een spaarrekening: koopkracht</span><span><i class="stip open"></i>stippellijn: bedrag op de rekening</span></div>
+      <div class="cols">
+        <div class="ctls">
+          <label class="ctl" for="inf-i"><span>Inflatie per jaar: <output id="inf-i-out">2%</output></span>
+            <input type="range" id="inf-i" min="0" max="10" step="0.5" value="2"></label>
+          <label class="ctl" for="inf-r"><span>Rente op de spaarrekening: <output id="inf-r-out">1,5%</output></span>
+            <input type="range" id="inf-r" min="0" max="6" step="0.25" value="1.5"></label>
+        </div>
+        <div class="readout"><span class="groot" id="inf-uit">–</span><span id="inf-uit2"></span></div>
+      </div>
+    </div>
+    <p class="opdracht"><b>Opdracht.</b> Hoeveel is € 100 uit de la na 30 jaar nog waard bij 2% inflatie? Zet de spaarrente daarna op 2%: wat gebeurt er met de blauwe lijn? En wat als de inflatie een paar jaar lang 10% is, zoals in 2022?</p>
+    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Bij 2% inflatie koop je met € 100 na 30 jaar nog wat nu € 55 kost. Is de spaarrente even hoog als de inflatie, dan blijft de blauwe lijn vlak op € 100: het bedrag groeit, maar je kunt er precies evenveel mee kopen als nu. Pas wat harder groeit dan de inflatie, wint koopkracht. Bij 10% inflatie halveert je koopkracht in ruim zeven jaar.</p></details>
+    <figcaption>Koopkracht gemeten in prijzen van nu. Wat de rode lijn zegt: met het geld uit de la kun je dan nog kopen wat vandaag zoveel kost. De bedragen zijn rekenvoorbeelden; echte inflatie en rente veranderen elk jaar.</figcaption>
+  </figure>
+
+  <h2>Waarom niet gewoon nul procent?</h2>
+  <p>De Europese Centrale Bank streeft naar ongeveer <b>2 procent</b> inflatie, niet naar nul. Dat lijkt vreemd: waarom zou je willen dat geld minder waard wordt? Omdat het omgekeerde, <b>deflatie</b>, gevaarlijker is. Als prijzen dalen, stellen mensen aankopen uit: volgend jaar is het goedkoper. Bedrijven verkopen minder, ontslaan mensen, die kopen weer minder. Een beetje inflatie houdt afstand van die afgrond. En het maakt aanpassingen makkelijker: een loon dat een jaar gelijk blijft, daalt dan een beetje in koopkracht, zonder dat iemand het loon hoeft te verlagen.</p>
+  <p>Heel hoge inflatie is het andere uiterste. In Duitsland in 1923 en in Zimbabwe rond 2008 verdubbelden prijzen soms binnen dagen. Mensen gaven hun loon direct uit voor het weer minder waard was, en ruilden weer spullen. Geld verloor zijn functie als oppotmiddel en daarna als rekeneenheid.</p>
+
+  <figure class="lab">
+    <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>Jouw eigen inflatie</h2></div>
+    <div class="lab-body">
+      <p class="peil">Rechts: hoeveel duurder elke post werd, in een verzonnen jaar met dure energie. Schuif hoe jij je geld verdeelt.</p>
+      <div class="mand" id="mand"></div>
+      <div class="readout"><span class="groot" id="mand-uit">–</span><span id="mand-uit2"></span></div>
+    </div>
+    <p class="opdracht"><b>Opdracht.</b> Verdeel je uitgaven met de schuifjes. Wie huurt met een vaste huur en weinig energie gebruikt, en wie in een slecht geïsoleerd huis woont: hoeveel verschilt hun inflatie?</p>
+    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Het CBS-cijfer is een gemiddelde over alle huishoudens. Je eigen inflatie hangt af van waar jij je geld aan uitgeeft. Gaat een groot deel naar energie, dan kan jouw inflatie twee keer zo hoog zijn als het gemiddelde. Geef je weinig uit aan energie, dan merk je van zo’n jaar veel minder.</p></details>
+    <figcaption>De inflatie is een gewogen gemiddelde: elke prijsstijging telt mee naar het deel van je uitgaven dat eraan opgaat.</figcaption>
+  </figure>
+
+  <details class="formule"><summary>De formule erachter</summary><div class="f-body">
+    <p>Na <i>n</i> jaar inflatie <i>i</i> is een bedrag in koopkracht van nu nog waard:</p>
+    <p class="mono">koopkracht = bedrag / (1 + i)ⁿ</p>
+    <p>Bij 2% en 30 jaar: 100 / 1,02³⁰ = 100 / 1,81 ≈ € 55.</p>
+    <p>Krijg je rente <i>r</i>, dan groeit je bedrag met (1 + r)ⁿ. Wat telt, is de <b>reële rente</b>: ongeveer rente min inflatie. Bij 1,5% rente en 2% inflatie is die −0,5%: je bedrag groeit, maar je koopkracht krimpt.</p>
+    <p>Een handige vuistregel is de <b>regel van 72</b>: deel 72 door het percentage, dan weet je ongeveer na hoeveel jaar iets verdubbelt of halveert. Bij 2% inflatie halveert je koopkracht in ongeveer 36 jaar; bij 6% in ongeveer 12 jaar.</p>
+  </div></details>
+
+  <div class="block onthoud"><h2>Dit weet je nu</h2><ul>
+    <li>Inflatie is de stijging van de prijs van een vaste mand met alles wat een huishouden koopt. In Nederland meet het CBS dat.</li>
+    <li>Inflatie betekent dat je geld minder koopkracht heeft. Alleen wat harder groeit dan de inflatie, houdt zijn waarde.</li>
+    <li>Oorzaken: te veel vraag, duurdere grondstoffen en verwachtingen die zichzelf waarmaken.</li>
+    <li>De ECB wil ongeveer 2% inflatie: dalende prijzen en heel snel stijgende prijzen zijn allebei schadelijk.</li></ul></div>
+  <div class="quiz" data-quiz="inflatie"></div>
+</section>
+
+<!-- ======================= 4 ======================= -->
+<section class="view chapter" data-view="rente" data-part="1" data-title="Rente en de centrale bank" data-vraag="Hoe rem je inflatie af zonder prijzen vast te zetten?" hidden>
+  <header class="ch-head"><p class="kicker"></p><h1>Rente en de centrale bank</h1>
+    <p class="lede">De centrale bank heeft één grote knop: de rente. Daarmee stuurt ze de hele economie, een beetje zoals een thermostaat een huis verwarmt. Alleen reageert het huis pas na een jaar.</p></header>
+
+  <div class="block probleem"><h2>Voor welk probleem is dit de oplossing?</h2>
+    <p>De inflatie is 8 procent. Mensen worden armer, want lonen stijgen minder hard dan prijzen. Je zou de prijzen kunnen vastzetten, maar in hoofdstuk 2 zag je wat er dan gebeurt: tekorten en wachtrijen. En de prijzen van tienduizenden producten vastzetten is onbegonnen werk.</p>
+    <p>Je zoekt dus een manier om de hele economie tegelijk wat af te remmen: een beetje minder vraag, overal. Zonder dat je iemand vertelt wat hij moet kopen.</p></div>
+
+  <h2>Het idee</h2>
+  <p>Eerst: wat is rente? <span class="mark">Rente is de prijs van geld lenen.</span> Wie geld leent, betaalt elk jaar een percentage extra; wie spaart, krijgt dat. Je kunt het zien als huur voor geld. Die huur bestaat omdat geld nu meer waard is dan later: wie uitleent, moet wachten, loopt risico dat hij het niet terugkrijgt en verliest door inflatie koopkracht.</p>
+  <p>De <b>centrale bank</b> is de bank van de banken. Voor de euro is dat de Europese Centrale Bank (ECB) in Frankfurt; De Nederlandsche Bank (DNB) maakt daar deel van uit. De ECB bepaalt welke rente banken krijgen als ze geld bij haar stallen. Alle andere rentes volgen daarop: de spaarrente, de hypotheekrente, de rente op een bedrijfslening.</p>
+  <p>En dan begint een kettingreactie. Verhoogt de ECB de rente, dan wordt lenen duurder en sparen aantrekkelijker. Mensen kopen minder vaak een huis of auto op afbetaling, bedrijven stellen een nieuwe fabriek uit. De vraag naar bijna alles daalt een beetje, en dus stijgen de prijzen minder snel. Verlaagt de ECB de rente, dan gebeurt het omgekeerde.</p>
+  <figure class="lab" style="box-shadow:none">
+    <div class="lab-body">
+      <svg class="diagram breed alleen-breed" viewBox="0 0 640 150" role="img" aria-label="Vijf stappen na elkaar: ECB verhoogt de rente, dan Lenen duurder, sparen loont, dan Minder kopen en investeren, dan Minder vraag overal, dan Prijzen stijgen minder snel. Van eerste tot laatste stap duurt het al snel een jaar of langer."><defs><marker id="tr-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-ink"/></marker></defs><rect x="3" y="20" width="114" height="64" rx="7" style="fill:var(--marker)" stroke="var(--ink)" stroke-width="2"/><text x="60.0" y="48.0" text-anchor="middle" class="lbl" style="fill:var(--on-marker)">ECB verhoogt</text><text x="60.0" y="65.0" text-anchor="middle" style="font-size:11.5px" style="fill:var(--on-marker)">de rente</text><path d="M118 52.0 H131" class="s-ink" stroke-width="1.5" marker-end="url(#tr-p)"/><rect x="133" y="20" width="114" height="64" rx="7" class="f-surface s-ink" stroke-width="1.5"/><text x="190.0" y="48.0" text-anchor="middle" class="lbl" >Lenen duurder,</text><text x="190.0" y="65.0" text-anchor="middle" style="font-size:11.5px" >sparen loont</text><path d="M248 52.0 H261" class="s-ink" stroke-width="1.5" marker-end="url(#tr-p)"/><rect x="263" y="20" width="114" height="64" rx="7" class="f-surface s-ink" stroke-width="1.5"/><text x="320.0" y="48.0" text-anchor="middle" class="lbl" >Minder kopen</text><text x="320.0" y="65.0" text-anchor="middle" style="font-size:11.5px" >en investeren</text><path d="M378 52.0 H391" class="s-ink" stroke-width="1.5" marker-end="url(#tr-p)"/><rect x="393" y="20" width="114" height="64" rx="7" class="f-surface s-ink" stroke-width="1.5"/><text x="450.0" y="48.0" text-anchor="middle" class="lbl" >Minder vraag</text><text x="450.0" y="65.0" text-anchor="middle" style="font-size:11.5px" >overal</text><path d="M508 52.0 H521" class="s-ink" stroke-width="1.5" marker-end="url(#tr-p)"/><rect x="523" y="20" width="114" height="64" rx="7" style="fill:var(--marker)" stroke="var(--ink)" stroke-width="2"/><text x="580.0" y="48.0" text-anchor="middle" class="lbl" style="fill:var(--on-marker)">Prijzen stijgen</text><text x="580.0" y="65.0" text-anchor="middle" style="font-size:11.5px" style="fill:var(--on-marker)">minder snel</text><path d="M10 118 H626" class="s-muted" stroke-width="1.5" marker-end="url(#tr-p)"/><text x="10" y="140" style="fill:var(--muted)">besluit</text><text x="630" y="140" text-anchor="end" style="fill:var(--muted)">effect op de prijzen: na een jaar of langer</text></svg>
+      <svg class="diagram alleen-smal" viewBox="0 0 340 344" role="img" aria-label="Vijf stappen na elkaar: ECB verhoogt de rente, dan Lenen duurder, sparen loont, dan Minder kopen en investeren, dan Minder vraag overal, dan Prijzen stijgen minder snel. Van eerste tot laatste stap duurt het al snel een jaar of langer."><defs><marker id="tr-ps" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-ink"/></marker></defs><rect x="40" y="6" width="260" height="52" rx="7" style="fill:var(--marker)" stroke="var(--ink)" stroke-width="2"/><text x="170.0" y="28.0" text-anchor="middle" class="lbl" style="fill:var(--on-marker)">ECB verhoogt</text><text x="170.0" y="45.0" text-anchor="middle" style="font-size:11.5px" style="fill:var(--on-marker)">de rente</text><path d="M170.0 59 V74" class="s-ink" stroke-width="1.5" marker-end="url(#tr-ps)"/><rect x="40" y="76" width="260" height="52" rx="7" class="f-surface s-ink" stroke-width="1.5"/><text x="170.0" y="98.0" text-anchor="middle" class="lbl" >Lenen duurder,</text><text x="170.0" y="115.0" text-anchor="middle" style="font-size:11.5px" >sparen loont</text><path d="M170.0 129 V144" class="s-ink" stroke-width="1.5" marker-end="url(#tr-ps)"/><rect x="40" y="146" width="260" height="52" rx="7" class="f-surface s-ink" stroke-width="1.5"/><text x="170.0" y="168.0" text-anchor="middle" class="lbl" >Minder kopen</text><text x="170.0" y="185.0" text-anchor="middle" style="font-size:11.5px" >en investeren</text><path d="M170.0 199 V214" class="s-ink" stroke-width="1.5" marker-end="url(#tr-ps)"/><rect x="40" y="216" width="260" height="52" rx="7" class="f-surface s-ink" stroke-width="1.5"/><text x="170.0" y="238.0" text-anchor="middle" class="lbl" >Minder vraag</text><text x="170.0" y="255.0" text-anchor="middle" style="font-size:11.5px" >overal</text><path d="M170.0 269 V284" class="s-ink" stroke-width="1.5" marker-end="url(#tr-ps)"/><rect x="40" y="286" width="260" height="52" rx="7" style="fill:var(--marker)" stroke="var(--ink)" stroke-width="2"/><text x="170.0" y="308.0" text-anchor="middle" class="lbl" style="fill:var(--on-marker)">Prijzen stijgen</text><text x="170.0" y="325.0" text-anchor="middle" style="font-size:11.5px" style="fill:var(--on-marker)">minder snel</text><path d="M26 8 V336" class="s-muted" stroke-width="1.5" marker-end="url(#tr-ps)"/><text x="12" y="172.0" text-anchor="middle" transform="rotate(-90 12 172.0)" style="fill:var(--muted);font-size:11px">een jaar of langer</text></svg>
+    </div>
+    <figcaption>Zo werkt een renteverhoging door. Elke stap kost tijd: tussen het besluit en het effect op de prijzen zit al snel een jaar of langer.</figcaption>
+  </figure>
+  <p>Het lastige zit in die vertraging. Wie een huis kocht, heeft vaak een rente die jaren vaststaat. Een bedrijf dat al begonnen is met bouwen, stopt niet halverwege. Daarom moet de centrale bank sturen op waar de inflatie <i>over een jaar</i> staat, niet op het cijfer van vandaag. Remt ze te weinig, dan blijft de inflatie hoog. Remt ze te hard, dan krimpt de economie: een <b>recessie</b>, met ontslagen als gevolg.</p>
+  <p>Een echt voorbeeld: tussen de zomer van 2022 en de herfst van 2023 verhoogde de ECB haar belangrijkste rente van −0,5 naar 4 procent, de snelste stijging sinds de euro bestaat. Vanaf 2024 ging hij weer stapsgewijs omlaag, toen de inflatie zakte.</p>
+
+  <aside class="block analogie"><h2>Vergelijk het met</h2>
+    <p>De thermostaat in een oud huis met vloerverwarming. Je draait hem hoger, maar het duurt uren voor je het voelt. Wie ongeduldig blijft draaien, zit een paar uur later te zweten en zet hem dan weer helemaal laag. Zo blijft het huis schommelen. Een goede stoker draait een beetje, wacht, en kijkt vooruit.</p></aside>
+
+  <figure class="lab">
+    <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>Jij bent de centrale bank</h2></div>
+    <div class="lab-body">
+      <div id="cb-plot"></div>
+      <div class="legenda"><span><i class="stip loss"></i>inflatie</span><span><i class="stip"></i>groei van de economie</span><span><i class="stip open"></i>trap: jouw rente</span><span><i class="stip goed"></i>doel: 2% inflatie</span></div>
+      <div class="cols">
+        <label class="ctl" for="cb-r"><span>Rente voor dit kwartaal: <output id="cb-r-out">0%</output></span>
+          <input type="range" id="cb-r" min="0" max="6" step="0.25" value="0"></label>
+        <div class="readout"><span class="groot" id="cb-stand">Kwartaal 1</span><span id="cb-stand2"></span>
+          <div class="row"><button class="btn primair" type="button" id="cb-verder">Volgend kwartaal</button><button class="btn" type="button" id="cb-opnieuw">Opnieuw</button></div></div>
+      </div>
+      <div class="melding" id="cb-msg" aria-live="polite"></div>
+    </div>
+    <p class="opdracht"><b>Opdracht.</b> Door een energieschok is de inflatie 8%. Kies elk kwartaal een rente en klik op «Volgend kwartaal». Je hebt vier jaar. Lukt het om de inflatie rond de 2% te krijgen, zonder dat de economie twee kwartalen op rij krimpt? Let op: je rente werkt pas na een half jaar door.</p>
+    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Een vaste rente van 0 of 2 procent laat de inflatie hoog. Meteen naar 5 of 6 procent geeft een recessie en daarna dalende prijzen. Wat werkt: snel naar ongeveer 3,5 à 4 procent, daar een jaar blijven, en de rente al verlagen terwijl de inflatie nog boven de 3 procent staat. Wie wacht tot de inflatie op 2 procent staat, schiet erdoorheen.</p></details>
+    <figcaption>Een sterk vereenvoudigd model: één getal voor de inflatie, één voor de groei, een vertraging van twee kwartalen. Echte centrale banken gebruiken modellen met honderden vergelijkingen, en ook die zitten er vaak naast.</figcaption>
+  </figure>
+
+  <h2>Waarom is de centrale bank onafhankelijk?</h2>
+  <p>Een lage rente voelt prettig: lenen is goedkoop, de economie groeit, mensen zijn tevreden. Een politicus die herkozen wil worden, zou de rente vlak voor de verkiezingen het liefst laag zetten. De rekening, hogere inflatie, komt pas later. Daarom mag in Europa geen regering de ECB vertellen wat ze moet doen. Haar belangrijkste opdracht staat in het Europese verdrag: houd de prijzen stabiel.</p>
+
+  <div class="block onthoud"><h2>Dit weet je nu</h2><ul>
+    <li>Rente is de prijs van geld lenen: wie leent betaalt het, wie spaart ontvangt het.</li>
+    <li>De centrale bank (voor de euro de ECB) stuurt alle rentes via de rente die banken bij haar krijgen.</li>
+    <li>Hogere rente remt lenen en uitgeven af en dus de inflatie; lagere rente zet ze aan.</li>
+    <li>Het effect komt met een jaar of meer vertraging. Te weinig remmen houdt de inflatie hoog, te hard remmen geeft een recessie.</li></ul></div>
+  <div class="quiz" data-quiz="rente"></div>
+</section>
+
+<!-- ======================= 5 ======================= -->
+<section class="view chapter" data-view="banken" data-part="1" data-title="Hoe banken geld maken" data-vraag="Waar komt nieuw geld vandaan?" hidden>
+  <header class="ch-head"><p class="kicker"></p><h1>Hoe banken geld maken</h1>
+    <p class="lede">Het meeste geld wordt niet gedrukt, maar getypt. Elke keer dat een bank een lening geeft, ontstaat er nieuw geld. Dat klinkt als toverij, en het heeft dan ook grenzen nodig.</p></header>
+
+  <div class="block probleem"><h2>Voor welk probleem is dit de oplossing?</h2>
+    <p>Een economie groeit: er komen mensen bij, bedrijven maken meer, huizen worden gebouwd. Er is dus ook meer geld nodig om al die ruilen mee te doen. Maar in hoofdstuk 1 zag je dat maar ongeveer een tiende van al het geld munten en biljetten zijn. Waar komt de rest vandaan? En als iedereen zijn spaargeld bij de bank heeft staan, wat gebeurt er dan als iedereen het tegelijk terug wil?</p></div>
+
+  <h2>Het idee</h2>
+  <p>Veel mensen denken dat een bank het spaargeld van de een uitleent aan de ander. Zo werkt het niet helemaal. Als je een hypotheek van € 200.000 krijgt, haalt de bank dat geld niet uit een kluis. Ze zet <span class="mark">€ 200.000 op je rekening</span> en noteert tegelijk dat jij haar € 200.000 schuldig bent. Dat saldo is nieuw geld: je kunt er de verkoper van het huis mee betalen, en die heeft het dan op zijn rekening.</p>
+  <p>Een bank houdt twee lijstjes bij, een <b>balans</b>. Links staat wat de bank bezit of tegoed heeft: de leningen die ze heeft uitgegeven, en wat geld bij de centrale bank. Rechts staat wat ze schuldig is: het geld op de rekeningen van klanten, want dat mogen die altijd opvragen. Daaronder staat het <b>eigen vermogen</b>: het geld van de eigenaars van de bank. Dat is de buffer die verliezen opvangt.</p>
+  <p>Lost iemand een lening af, dan gebeurt het omgekeerde: het geld verdwijnt weer van de balans. Geld ontstaat dus bij lenen en verdwijnt bij aflossen.</p>
+  <p>Kan een bank dan eindeloos geld maken? Nee. Ze heeft mensen nodig die willen lenen en het kunnen terugbetalen. Ze moet rente betalen aan de centrale bank als ze daar geld leent; daarom werkt de knop uit hoofdstuk 4 ook hier. En de toezichthouder eist een minimale buffer: het eigen vermogen moet groot genoeg zijn ten opzichte van de leningen. In Nederland houdt De Nederlandsche Bank toezicht, voor de grootste banken samen met de ECB.</p>
+
+  <figure class="lab">
+    <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>De balans van een bank</h2></div>
+    <div class="lab-body">
+      <div id="bal-plot"></div>
+      <div class="row">
+        <button class="btn primair" type="button" id="bal-leen">Geef een hypotheek van € 200.000</button>
+        <button class="btn" type="button" id="bal-los">Een klant lost € 200.000 af</button>
+        <button class="btn" type="button" id="bal-verlies">Een lening wordt niet terugbetaald</button>
+      </div>
+      <div class="cols">
+        <div class="readout"><span class="groot" id="bal-geld">–</span><span>op rekeningen van klanten: geld dat de bank zelf maakte</span></div>
+        <div class="readout"><span class="groot" id="bal-buffer">–</span><span>buffer: eigen vermogen gedeeld door de leningen (de toezichthouder eist hier minstens 8%)</span></div>
+      </div>
+      <div class="melding" id="bal-msg" aria-live="polite"></div>
+    </div>
+    <p class="opdracht"><b>Opdracht.</b> Geef een paar hypotheken. Wat gebeurt er met beide kanten van de balans? Hoeveel kun je er geven voor de buffer te klein wordt? Laat daarna een lening niet terugbetalen: wie draait voor het verlies op?</p>
+    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Elke hypotheek maakt beide kanten even veel groter: links een lening, rechts een tegoed op een rekening. Dat tegoed is nieuw geld. Na vier hypotheken zou de volgende de buffer onder de 8% duwen, en dan mag de bank niet verder lenen. Een lening die niet wordt terugbetaald, verdwijnt links, maar de tegoeden rechts blijven staan: het verlies gaat van het eigen vermogen af. Daarom eist de toezichthouder een buffer.</p></details>
+    <figcaption>Een verzonnen, heel kleine bank. Echte banken hebben duizenden miljarden op hun balans, maar de boekhouding werkt precies zo.</figcaption>
+  </figure>
+
+  <aside class="block analogie"><h2>Vergelijk het met</h2>
+    <p>Een garderobe die de jassen die er hangen uitleent. Iedereen heeft een bonnetje en kan zijn jas altijd ophalen. Omdat nooit iedereen tegelijk komt, kan de garderobe een deel uitlenen. Dat gaat goed, tot het gerucht rondgaat dat er jassen kwijt zijn. Dan wil iedereen tegelijk zijn jas, en dan zijn ze er niet allemaal.</p></aside>
+
+  <h2>De bankrun</h2>
+  <p>Daar zit de zwakke plek. Klanten mogen hun geld elk moment opvragen, maar de bank heeft het grootste deel uitgeleend voor dertig jaar. Normaal is dat geen probleem: er komt ongeveer evenveel binnen als eruit gaat. Maar als klanten gaan twijfelen, halen ze hun geld weg. Anderen zien dat en doen hetzelfde. Zo’n <b>bankrun</b> kan een gezonde bank omvergooien, alleen door angst. In 2009 ging de DSB Bank in Nederland zo ten onder, in 2023 Silicon Valley Bank in de Verenigde Staten, binnen twee dagen.</p>
+  <p>De oplossing is een belofte die de angst wegneemt: het <span class="mark">depositogarantiestelsel</span>. Gaat een bank failliet, dan krijg je je tegoed tot € 100.000 per persoon per bank terug. Dat geld komt uit een fonds waar alle banken aan meebetalen. Wie dat weet, heeft geen reden om te gaan rennen.</p>
+
+  <figure class="lab">
+    <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>Een gerucht</h2></div>
+    <div class="lab-body">
+      <div class="seg" id="run-gar" role="group" aria-label="Depositogarantie"><button type="button" data-v="0" aria-pressed="true">Zonder garantie</button><button type="button" data-v="1" aria-pressed="false">Met depositogarantie</button></div>
+      <div id="run-plot"></div>
+      <div class="legenda"><span><i class="stip"></i>klant met geld op de bank</span><span><i class="stip loss"></i>klant haalt zijn geld weg</span></div>
+      <div class="cols">
+        <div class="readout"><span class="groot" id="run-uit">–</span><span id="run-uit2"></span></div>
+        <div class="row"><button class="btn primair" type="button" id="run-start">Laat het gerucht rondgaan</button></div>
+      </div>
+      <div class="melding" id="run-msg" aria-live="polite"></div>
+    </div>
+    <p class="opdracht"><b>Opdracht.</b> De bank heeft 15% van het spaargeld direct beschikbaar. Er gaat een gerucht rond dat ze in de problemen zit. Laat het gerucht rondgaan, eerst zonder en dan met depositogarantie. Wat is het verschil?</p>
+    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Zonder garantie trekt elke klant die zijn geld weghaalt er een paar mee. Binnen een paar dagen willen meer klanten hun geld dan de bank heeft: ze valt om, ook al waren haar leningen prima. Met garantie haalt maar een enkeling zijn geld weg. De rest weet dat zijn tegoed veilig is, en het gerucht dooft uit.</p></details>
+    <figcaption>Honderd verzonnen klanten. Elke dag haalt een klant zijn geld weg met een kans die groter wordt naarmate hij meer anderen ziet gaan.</figcaption>
+  </figure>
+
+  <div class="block onthoud"><h2>Dit weet je nu</h2><ul>
+    <li>Een bank maakt nieuw geld als ze een lening geeft: ze zet het bedrag op een rekening en noteert de schuld. Bij aflossen verdwijnt het weer.</li>
+    <li>Grenzen: er moeten leners zijn, de rente van de centrale bank telt mee, en de toezichthouder eist een buffer van eigen vermogen.</li>
+    <li>Verliezen op leningen gaan eerst van het eigen vermogen af.</li>
+    <li>Een bankrun ontstaat uit angst. Het depositogarantiestelsel (tot € 100.000 per persoon per bank) haalt die angst weg.</li></ul></div>
+  <div class="quiz" data-quiz="banken"></div>
+</section>
+
+<!-- ======================= 6 ======================= -->
+<section class="view chapter" data-view="crises" data-part="1" data-title="Waarom crises ontstaan" data-vraag="Waarom gaat het steeds opnieuw mis?" hidden>
+  <header class="ch-head"><p class="kicker"></p><h1>Waarom crises ontstaan</h1>
+    <p class="lede">1929, 1987, 2000, 2008. Om de zoveel jaar lijkt een gezonde economie ineens vast te lopen. Het patroon is bijna altijd hetzelfde: prijzen die te hard stijgen, te veel geleend geld, en dan een kettingreactie.</p></header>
+
+  <div class="block probleem"><h2>Voor welk probleem is dit de oplossing?</h2>
+    <p>Gisteren leek alles in orde. Huizen werden meer waard, bedrijven maakten winst, banken leenden ruim uit. Vandaag dalen de prijzen, gaan bedrijven failliet en durven banken elkaar geen geld meer te lenen. Er is geen oorlog, geen ramp, geen misoogst. Hoe kan een economie dan zo snel omslaan? En als je begrijpt hoe het gebeurt: kun je de schade kleiner maken?</p></div>
+
+  <h2>Het idee</h2>
+  <p>Bijna elke financiële crisis heeft drie ingrediënten.</p>
+  <ul>
+    <li><b>Een zeepbel.</b> Iets stijgt in prijs, en mensen kopen het omdat het stijgt. Daardoor stijgt het verder. Op een gegeven moment betaalt iedereen meer dan het ding waard is, in de hoop dat een ander er nog meer voor betaalt. Het oudste bekende voorbeeld komt uit Nederland: de tulpenmanie van 1637, al zijn historici het oneens over hoe gek het echt was.</li>
+    <li><b>Een hefboom.</b> Wie met geleend geld koopt, vergroot zijn winst als de prijs stijgt, maar ook zijn verlies als hij daalt. Met 10 procent eigen geld is een daling van 10 procent genoeg om alles kwijt te zijn.</li>
+    <li><b>Een kettingreactie.</b> Wie met geleend geld kocht en verlies lijdt, moet verkopen. Dat duwt de prijs verder omlaag, waardoor de volgende moet verkopen. Banken die verlies lijden, lenen minder uit en vertrouwen elkaar niet meer. Klanten gaan twijfelen: een bankrun, zoals in hoofdstuk 5.</li>
+  </ul>
+
+  <aside class="block analogie"><h2>Vergelijk het met</h2>
+    <p>Een hefboom. Met een lange stok til je een steen op die je met je handen nooit zou kunnen optillen: een kleine duw geeft een grote beweging. Maar dat werkt beide kanten op. Schiet de steen terug, dan krijg je de klap ook met die kracht. Geleend geld is zo’n stok.</p></aside>
+
+  <figure class="lab">
+    <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>Een huis met geleend geld</h2></div>
+    <div class="lab-body">
+      <div id="hef-plot"></div>
+      <div class="legenda"><span><i class="stip" style="background:var(--marker);border:1px solid var(--ink)"></i>jouw eigen geld in het huis</span><span><i class="stip" style="background:var(--accent-soft);border:1px solid var(--ink)"></i>lening</span></div>
+      <div class="cols">
+        <div class="ctls">
+          <label class="ctl" for="hef-e"><span>Eigen geld bij de aankoop: <output id="hef-e-out">20%</output></span>
+            <input type="range" id="hef-e" min="5" max="100" step="5" value="20"></label>
+          <label class="ctl" for="hef-p"><span>Verandering van de huizenprijs: <output id="hef-p-out">0%</output></span>
+            <input type="range" id="hef-p" min="-30" max="30" step="5" value="0"></label>
+        </div>
+        <div class="readout"><span class="groot" id="hef-uit">–</span><span id="hef-uit2"></span></div>
+      </div>
+    </div>
+    <p class="opdracht"><b>Opdracht.</b> Je koopt een huis van € 300.000. Zet de prijsverandering op +10% en kijk wat er met je eigen geld gebeurt. Doe hetzelfde met −10%. Zet dan het eigen geld op 10% en herhaal het.</p>
+    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Met 20% eigen geld wordt een prijsstijging van 10% een winst van 50% op je eigen geld, en een daling van 10% een verlies van 50%. Met 10% eigen geld is het +100% of −100%: bij een daling van 10% ben je alles kwijt. Daalt de prijs nog verder, dan sta je «onder water»: het huis is minder waard dan de lening.</p></details>
+    <figcaption>Rente, kosten en aflossing laten we weg; het gaat om het hefboomeffect. Hoeveel geleend geld je mag gebruiken, is aan regels gebonden; daarover gaat hoofdstuk 20.</figcaption>
+  </figure>
+
+  <figure class="lab">
+    <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>De kettingreactie</h2></div>
+    <div class="lab-body">
+      <div class="seg" id="ket-niv" role="group" aria-label="Hoeveel geleend geld in de markt"><button type="button" data-v="0" aria-pressed="true">Weinig geleend geld</button><button type="button" data-v="1" aria-pressed="false">Gemiddeld</button><button type="button" data-v="2" aria-pressed="false">Veel geleend geld</button></div>
+      <div id="ket-plot"></div>
+      <div class="cols">
+        <div class="readout"><span class="groot" id="ket-uit">–</span><span id="ket-uit2"></span></div>
+        <div class="row"><button class="btn primair" type="button" id="ket-start">Laat de prijs 5% zakken</button></div>
+      </div>
+    </div>
+    <p class="opdracht"><b>Opdracht.</b> Twintig beleggers kochten hetzelfde, elk met een deel eigen geld en de rest geleend. Wie de helft van zijn eigen geld kwijt is, moet van de bank verkopen, en elke gedwongen verkoop duwt de prijs nog wat omlaag. Laat de prijs 5% zakken bij elk van de drie niveaus. Hoe ver zakt de prijs uiteindelijk?</p>
+    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Met weinig geleend geld blijft het bij die 5%: niemand hoeft te verkopen. Gemiddeld moeten een paar beleggers verkopen, de prijs zakt wat verder en de reactie dooft uit. Met veel geleend geld trekt elke verkoop de volgende mee, tot iedereen heeft moeten verkopen. Dezelfde kleine schok geeft dan een drie keer zo grote daling.</p></details>
+    <figcaption>Elk staafje is een belegger: hoe lager, hoe minder eigen geld. Een verzonnen markt; het gaat om het patroon, niet om de getallen.</figcaption>
+  </figure>
+
+  <h2>2008: alle drie tegelijk</h2>
+  <p>De kredietcrisis van 2008 had alle ingrediënten. In de Verenigde Staten kregen veel mensen een hypotheek die ze eigenlijk niet konden betalen. Dat leek geen probleem, want huizen werden steeds meer waard: de zeepbel. Banken bundelden die hypotheken tot beleggingsproducten en verkochten ze over de hele wereld, ook aan Nederlandse banken. Veel banken hadden zelf heel weinig eigen vermogen: een enorme hefboom. Toen de huizenprijzen daalden, kwamen de verliezen overal tegelijk boven. In september 2008 ging de Amerikaanse bank Lehman Brothers failliet, en daarna vertrouwde geen bank de andere meer.</p>
+  <p>In Nederland moest de overheid ingrijpen. Ze stak miljarden in ING, nam ABN AMRO en het Nederlandse deel van Fortis over, en in 2013 ook SNS Reaal. Zonder die steun waren spaarders en bedrijven hun rekeningen misschien kwijt geweest.</p>
+  <p>De lessen sindsdien: banken moeten veel grotere buffers aanhouden, toezichthouders testen elk jaar of banken een zware crisis zouden overleven, en centrale banken staan klaar om in paniek geld te lenen aan gezonde banken. Crises verdwijnen er niet door. Ze worden wel kleiner.</p>
+
+  <details class="formule"><summary>De formule erachter</summary><div class="f-body">
+    <p>Koop je met een deel eigen geld <i>e</i> en verandert de prijs met <i>p</i>, dan verandert je eigen geld met:</p>
+    <p class="mono">verandering eigen geld = p / e</p>
+    <p>Met 20% eigen geld en een prijsdaling van 10%: −10% / 20% = −50%. Met 10% eigen geld: −10% / 10% = −100%. Daarom heet 1 / e de hefboom: met 10% eigen geld is de hefboom 10.</p>
+  </div></details>
+
+  <div class="block onthoud"><h2>Dit weet je nu</h2><ul>
+    <li>Bijna elke crisis heeft drie ingrediënten: een zeepbel, een hefboom van geleend geld en een kettingreactie.</li>
+    <li>Een hefboom vergroot winst én verlies: met 10% eigen geld kost een prijsdaling van 10% al je eigen geld.</li>
+    <li>Gedwongen verkopen duwen de prijs verder omlaag en dwingen de volgende tot verkopen.</li>
+    <li>Na 2008 moeten banken grotere buffers hebben en worden ze jaarlijks doorgelicht. Crises worden daardoor kleiner, niet onmogelijk.</li></ul></div>
+  <div class="quiz" data-quiz="crises"></div>
+</section>
+
+
+  </main>
+</div>
+<script src="quiz.js"></script>
+<script src="core.js"></script>
+<script src="viz-geld.js"></script>
+<script src="viz-beleggen.js"></script>
+<script src="viz-crypto.js"></script>
+<script src="viz-praktijk.js"></script>
+<script>ECO.start();</script>
+</body>
+</html>
