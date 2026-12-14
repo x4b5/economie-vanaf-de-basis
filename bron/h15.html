@@ -8,7 +8,7 @@
 
   <h2>Het idee: een blok moet moeite kosten</h2>
   <p>Bitcoin voegt een regel toe: een blok telt alleen als zijn hash begint met een flink aantal nullen. Je kunt een hash niet sturen; je kunt alleen gokken. Daarom staat er in elk blok een extra getal, de <b>nonce</b>. Je probeert nonce 0, dan 1, dan 2, en zo verder, en rekent telkens de hash uit, tot je toevallig een hash vindt die met genoeg nullen begint.</p>
-  <p>Dat zoeken heet <span class="mark">mining</span>, en het bewijs dat je die moeite hebt gedaan heet <span class="mark">proof of work</span>. Het mooie is de ongelijkheid: het vinden van de goede nonce kost miljarden pogingen, maar controleren of hij klopt kost er één. Iedereen kan dus in een tel nagaan dat er echt gewerkt is.</p>
+  <p>Dat zoeken heet <span class="mark">mining</span>, en het bewijs dat je die moeite hebt gedaan heet <span class="mark">proof of work</span>. Het mooie is de ongelijkheid: het vinden van de goede nonce kost bij bitcoin gemiddeld zo’n biljoen keer een biljoen pogingen, maar controleren of hij klopt kost er één. Iedereen kan dus in een tel nagaan dat er echt gewerkt is.</p>
 
   <figure class="lab">
     <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>Zoek de nonce</h2></div>
@@ -59,7 +59,7 @@
 
   <h2>De prijs: stroom</h2>
   <p>Al dat rekenen kost elektriciteit. Volgens schattingen verbruikt het bitcoinnetwerk ongeveer evenveel stroom als een middelgroot Europees land. Dat is geen bijwerking, maar precies de bedoeling: de kosten zijn wat knoeien onbetaalbaar maakt. Of die beveiliging dat waard is, is een van de grote discussies rond bitcoin.</p>
-  <p>Daarom gebruiken veel nieuwere munten een andere methode: <b>proof of stake</b>. Daarbij wordt niet gerekend, maar zetten deelnemers hun eigen munten als onderpand in. Wie valsspeelt, raakt dat onderpand kwijt. Ethereum, de op een na grootste cryptomunt, stapte in 2022 over op proof of stake en verbruikt sindsdien een fractie van de stroom.</p>
+  <p>Daarom gebruiken veel nieuwere munten een andere methode: <b>proof of stake</b>. Daarbij is er geen rekenwedstrijd, maar zetten deelnemers hun eigen munten als onderpand in. Wie valsspeelt, raakt dat onderpand kwijt. Ethereum, de op een na grootste cryptomunt, stapte in 2022 over op proof of stake en verbruikt sindsdien een fractie van de stroom.</p>
 
   <details class="formule"><summary>De formule erachter</summary><div class="f-body">
     <p>Elk teken van de hash is een van zestien waarden. De kans dat een hash met <i>k</i> nullen begint, is 1 op 16<sup><i>k</i></sup>. Gemiddeld heb je dus 16<sup><i>k</i></sup> pogingen nodig.</p>
