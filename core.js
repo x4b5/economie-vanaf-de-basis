@@ -156,7 +156,7 @@
     });
     const n = hoofdstukken.filter(c => klaar(c.id)).length;
     $('#voortgang-tekst').textContent = n + ' van ' + hoofdstukken.length + ' hoofdstukken afgerond';
-    $('#voortgang-bar').style.width = (n / hoofdstukken.length * 100) + '%';
+    $('#voortgang-bar').style.transform = 'scaleX(' + (n / hoofdstukken.length) + ')';
     $('#voortgang-wis').hidden = Object.keys(state.quiz).length === 0 && Object.keys(state.eigen || {}).length === 0;
     zetStartKnop();
     markeerNav();
