@@ -680,3 +680,36 @@ details.spiek-hfst[open] summary::after { transform: rotate(180deg); }
 /* een groep binnen een lab die zelf weer uit meerdere delen bestaat */
 .lab-groep { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 .lab-groep[hidden] { display: none; }
+
+/* ---------- deel 3: hash en blockchain ---------- */
+.tekstveld { font: inherit; font-family: var(--mono); font-size: 0.95rem; width: 100%; padding: 9px 11px; border: 1.5px solid var(--ink); border-radius: 8px; background: var(--surface); color: var(--ink); }
+.tekstveld:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+.hash-uit { font-family: var(--mono); font-size: 0.95rem; line-height: 1.55; word-break: break-all; padding: 10px 12px; border-radius: 8px; background: var(--paper); border: 1px solid var(--line); }
+.hash-uit .lbl-k { display: block; font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+.hash-uit .zelfde { background: var(--marker); color: var(--on-marker); border-radius: 2px; }
+.keten { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.blok { border: 1.5px solid var(--ink); border-radius: 10px; padding: 10px; background: var(--surface); display: flex; flex-direction: column; gap: 6px; font-size: 0.85rem; position: relative; min-width: 0; }
+.blok h3 { font-size: 0.95rem; }
+.blok .veld { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); overflow-wrap: anywhere; }
+.blok .veld b { color: var(--ink); font-weight: 600; }
+.blok textarea { font: inherit; font-size: 0.82rem; width: 100%; min-height: 64px; resize: vertical; padding: 6px 7px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); }
+.blok.kapot { border-color: var(--loss); background: var(--loss-soft); }
+.blok .schakel { font-family: var(--mono); font-size: 0.75rem; font-weight: 600; }
+.blok .schakel.ok { color: var(--good); }
+.blok .schakel.mis { color: var(--loss); }
+.blok .nonce-ok { color: var(--good); }
+@media (max-width: 900px) { .keten { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .keten { grid-template-columns: 1fr; } }
+.hash-uit .nonce-ok { color: var(--good); }
+.vlaggen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.vlag { border: 1.5px solid var(--ink); border-radius: 10px; padding: 12px; background: var(--surface); display: flex; flex-direction: column; gap: 10px; font-size: 0.92rem; }
+.vlag p { margin: 0; }
+.vlag .knoppen { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
+.vlag .knoppen .btn { font-size: 0.85rem; padding: 6px 12px; }
+.vlag.goed { border-color: var(--good); background: var(--good-soft); }
+.vlag.fout { border-color: var(--loss); background: var(--loss-soft); }
+.vlag .uitleg { font-size: 0.86rem; }
+.vlag .uitleg b { display: block; }
+@media (max-width: 700px) { .vlaggen { grid-template-columns: 1fr; } }
+.vlag .knoppen .btn:disabled { opacity: 0.55; }
+.vlag .knoppen .btn[aria-pressed="true"] { opacity: 1; background: var(--ink); color: var(--surface); border-color: var(--ink); }

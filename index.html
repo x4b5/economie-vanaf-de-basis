@@ -830,6 +830,259 @@
     <li>Een vast plan, een vaste inleg en niet elke dag kijken beschermen je tegen je eigen gedrag.</li></ul></div>
   <div class="quiz" data-quiz="gedrag"></div>
 </section>
+<!-- ======================= 13 ======================= -->
+<section class="view chapter" data-view="digitaal-geld" data-part="3" data-title="Digitaal geld zonder bank" data-vraag="Hoe maak je digitaal geld dat je niet kunt kopiëren?" hidden>
+  <header class="ch-head"><p class="kicker"></p><h1>Digitaal geld zonder bank</h1>
+    <p class="lede">Alles wat digitaal is, kun je kopiëren. Dat is handig voor foto's, maar rampzalig voor geld. De bank lost dat op met één kasboek dat zij bijhoudt. Crypto probeert hetzelfde te doen zonder bank, en daar begint het echte puzzelwerk.</p></header>
+
+  <div class="block probleem"><h2>Voor welk probleem is dit de oplossing?</h2>
+    <p>Als je iemand een foto stuurt, heb jij hem daarna nog steeds. Bij een munt mag dat niet: als je hem uitgeeft, moet hij weg zijn. Met een echte munt is dat vanzelf zo, want je geeft hem uit handen. Maar hoe maak je een digitale munt die je niet twee keer kunt uitgeven? En moet daar altijd een bank tussen zitten?</p></div>
+
+  <h2>Het idee</h2>
+  <p>Het probleem heet <span class="mark">dubbel uitgeven</span>. Een digitale munt als los bestandje werkt niet: je stuurt het naar Bob, en een kopie naar Carla, en allebei denken ze dat ze betaald zijn.</p>
+  <p>De gewone oplossing ken je al uit hoofdstuk 1 en 5. Het geld op je bankrekening is geen bestandje, maar een regel in het <b>kasboek</b> van de bank. Als je betaalt, haalt de bank het bedrag bij jou weg en zet het bij de ontvanger erbij. Probeer je hetzelfde geld nog een keer uit te geven, dan ziet de bank dat je saldo op is en weigert ze. Eén kasboek, één beheerder: dubbel uitgeven kan niet.</p>
+  <p>Dat werkt goed, maar je moet die beheerder vertrouwen. De bank kan een betaling tegenhouden, kosten rekenen, of in het ergste geval omvallen (hoofdstuk 6). En wie betaalt naar het buitenland, heeft vaak meerdere banken nodig die elkaar moeten vertrouwen.</p>
+
+  <aside class="block analogie"><h2>Vergelijk het met</h2>
+    <p>Een klas die bijhoudt wie wat aan wie schuldig is. Je kunt één leerling aanwijzen die het schrift bijhoudt: dat is de bank. Of je geeft iedereen een eigen kopie van het schrift, en iedereen schrijft elke afspraak op. Dan heb je geen beheerder meer nodig. Maar wat als twee kopieën iets anders zeggen?</p></aside>
+
+  <h2>Iedereen een kopie van het kasboek</h2>
+  <p>In 2008, midden in de financiële crisis, publiceerde iemand onder de schuilnaam Satoshi Nakamoto een plan voor <b>bitcoin</b>: digitaal geld zonder bank. Het idee: iedereen die wil, houdt een kopie bij van één groot openbaar kasboek. Elke betaling wordt naar iedereen rondgestuurd, en iedereen schrijft hem op.</p>
+  <p>Daarmee ontstaat een nieuw probleem. Berichten komen niet overal tegelijk aan. Stel dat Ana haar laatste munt op hetzelfde moment naar Bob én naar Carla stuurt. Sommige computers horen eerst over Bob, andere eerst over Carla. Welke betaling geldt? Zonder beheerder is er niemand die dat beslist. Probeer het zelf.</p>
+
+  <figure class="lab">
+    <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>Eén munt, twee keer uitgeven</h2></div>
+    <div class="lab-body">
+      <div class="seg" id="dg-modus" role="group" aria-label="Hoe de munt wordt bijgehouden"><button type="button" data-v="bestand" aria-pressed="true">Als bestand</button><button type="button" data-v="bank" aria-pressed="false">Bij de bank</button><button type="button" data-v="samen" aria-pressed="false">Iedereen een kasboek</button></div>
+      <div id="dg-plot"></div>
+      <div class="row"><button class="btn primair" type="button" id="dg-stuur">Ana betaalt Bob én Carla</button><button class="btn" type="button" id="dg-reset">Opnieuw</button></div>
+      <div class="melding" id="dg-msg" aria-live="polite"></div>
+    </div>
+    <p class="opdracht"><b>Opdracht.</b> Ana heeft één munt en probeert die tegelijk aan Bob en aan Carla te geven. Probeer het in alle drie de situaties. Wanneer lukt het haar? En wat gaat er mis als iedereen een eigen kasboek heeft? Klik daar een paar keer op «Opnieuw» en probeer het nog eens.</p>
+    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Als bestand lukt het: Ana kopieert de munt, en ineens zijn er drie. Bij de bank lukt het niet: de tweede betaling wordt geweigerd. Als iedereen een kasboek heeft, horen sommige computers eerst over Bob en andere eerst over Carla. De kasboeken zijn het daarna oneens, en er is niemand die zegt wie gelijk heeft. De volgende twee hoofdstukken laten zien hoe bitcoin dat oplost.</p></details>
+    <figcaption>Een vereenvoudigd netwerk van tien computers. Een bericht gaat van computer naar computer, en elke stap duurt een beetje tijd. Elke computer accepteert de betaling waarover hij het eerst hoort.</figcaption>
+  </figure>
+
+  <h2>Wat er nodig is</h2>
+  <p>Om zonder beheerder te werken, moeten alle kopieën van het kasboek het uiteindelijk eens worden over één volgorde van betalingen. En niemand mag die volgorde achteraf kunnen veranderen, ook niet iemand die heel graag zijn munt terug wil. Bitcoin lost dat op met twee ideeën:</p>
+  <ul>
+    <li>Een <b>blockchain</b>: de betalingen worden in pagina's (blokken) gezet die aan elkaar vastzitten, zodat je niets kunt veranderen zonder dat het opvalt (hoofdstuk 14).</li>
+    <li><b>Proof of work</b>: wie de volgende pagina mag schrijven, wordt bepaald door een rekenwedstrijd, zodat niemand de volgorde in zijn eentje kan bepalen (hoofdstuk 15).</li>
+  </ul>
+  <p>Bitcoin was de eerste <span class="mark">cryptomunt</span>. Het woord crypto komt van cryptografie: de wiskunde van geheimschrift en digitale handtekeningen, waarop het hele systeem rust. Inmiddels zijn er duizenden andere cryptomunten.</p>
+
+  <div class="block onthoud"><h2>Dit weet je nu</h2><ul>
+    <li>Digitale bestanden kun je kopiëren. Bij geld heet dat probleem dubbel uitgeven.</li>
+    <li>Banken lossen het op met één kasboek en één beheerder, die je moet vertrouwen.</li>
+    <li>Bitcoin geeft iedereen een kopie van één openbaar kasboek, zonder beheerder.</li>
+    <li>Dan moeten alle kopieën het eens worden over de volgorde van betalingen. Daarvoor zijn de blockchain en proof of work bedacht.</li></ul></div>
+  <div class="quiz" data-quiz="digitaal-geld"></div>
+</section>
+<!-- ======================= 14 ======================= -->
+<section class="view chapter" data-view="blockchain" data-part="3" data-title="De blockchain" data-vraag="Hoe maak je een kasboek waarin niemand stiekem kan knoeien?" hidden>
+  <header class="ch-head"><p class="kicker"></p><h1>De blockchain</h1>
+    <p class="lede">Een blockchain is een kasboek waarvan de bladzijden aan elkaar vastzitten. Elke bladzijde bevat een digitale vingerafdruk van de vorige. Wie één cijfer verandert, breekt de hele ketting erachter, en iedereen ziet het.</p></header>
+
+  <div class="block probleem"><h2>Voor welk probleem is dit de oplossing?</h2>
+    <p>Iedereen heeft een kopie van het kasboek (hoofdstuk 13). Maar wat als iemand in zijn kopie een oude betaling verandert, zodat hij zijn geld terugkrijgt? Hoe zie je dat, zonder elke regel van duizenden bladzijden met de anderen te vergelijken?</p></div>
+
+  <h2>Eerst: de hash, een vingerafdruk van tekst</h2>
+  <p>De bouwsteen is een <span class="mark">hashfunctie</span>. Dat is een rekenrecept dat van elke tekst, kort of lang, een code maakt van vaste lengte. Bitcoin gebruikt het recept SHA-256, dat altijd 64 tekens oplevert. Die code heet de <b>hash</b>. Een hashfunctie heeft drie eigenschappen die alles mogelijk maken:</p>
+  <ul>
+    <li><b>Altijd hetzelfde.</b> Dezelfde tekst geeft altijd dezelfde hash, op elke computer.</li>
+    <li><b>Eén letter verschil, een totaal andere hash.</b> Je kunt aan de hash niet zien dat de tekst bijna gelijk was.</li>
+    <li><b>Niet terug te rekenen.</b> Uit de hash kun je de tekst niet terugvinden. Je kunt alleen gokken en controleren.</li>
+  </ul>
+
+  <figure class="lab">
+    <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>De hash-machine</h2></div>
+    <div class="lab-body">
+      <label class="ctl" for="hs-in"><span>Typ een tekst</span>
+        <input type="text" id="hs-in" class="tekstveld" value="Ana betaalt Bob 1 munt" autocomplete="off" spellcheck="false"></label>
+      <div class="hash-uit" id="hs-uit" aria-live="polite"></div>
+      <div class="melding" id="hs-msg"></div>
+    </div>
+    <p class="opdracht"><b>Opdracht.</b> Verander één letter, of maak van de 1 een 2. Hoeveel tekens van de hash blijven er hetzelfde? Typ daarna een heel lange zin. Wordt de hash langer?</p>
+    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Bij één letter verschil verandert bijna de hele hash; alleen een paar tekens blijven toevallig gelijk, ongeveer één op de zestien. De hash blijft altijd 64 tekens lang, hoe lang je tekst ook is.</p></details>
+    <figcaption>Dit is echte SHA-256, dezelfde rekenmethode die bitcoin gebruikt, uitgerekend in je eigen browser. De hash bestaat uit de cijfers 0 tot en met 9 en de letters a tot en met f.</figcaption>
+  </figure>
+
+  <h2>Bladzijden die aan elkaar vastzitten</h2>
+  <p>Een <span class="mark">blockchain</span> zet de betalingen in blokken: bladzijden van het kasboek. Elk blok bevat drie dingen: een paar betalingen, de hash van het vorige blok, en zijn eigen hash, berekend over alles wat erin staat. Omdat de hash van het vorige blok erin staat, hangt elk blok vast aan het vorige. Zo ontstaat een ketting: een <i>chain</i> van <i>blocks</i>.</p>
+  <p>Verandert iemand een betaling in blok 2, dan krijgt blok 2 een andere hash. Maar blok 3 verwijst nog naar de oude hash. De ketting is gebroken, en iedereen die controleert, ziet het meteen. Je hoeft niet elke regel te vergelijken: alleen de laatste hash.</p>
+
+  <aside class="block analogie"><h2>Vergelijk het met</h2>
+    <p>Een schrift waarin je onderaan elke bladzijde een zegel zet dat afhangt van alles op die bladzijde én van het zegel van de vorige. Scheur je een bladzijde uit en vervang je hem, dan past het zegel niet meer bij de volgende bladzijde, en die niet meer bij de bladzijde daarna.</p></aside>
+
+  <figure class="lab">
+    <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>Knoeien in de ketting</h2></div>
+    <div class="lab-body">
+      <div class="keten" id="kt-keten"></div>
+      <div class="row"><button class="btn" type="button" id="kt-herstel">Valsspeler: reken alle hashes opnieuw uit</button><button class="btn" type="button" id="kt-reset">Opnieuw</button></div>
+      <div class="melding" id="kt-msg" aria-live="polite"></div>
+    </div>
+    <p class="opdracht"><b>Opdracht.</b> Je bent Carla. In blok 2 staat dat jij Bob 5 munten betaalde. Verander die 5 in een 1, zodat je 4 munten terugkrijgt. Wat gebeurt er met de blokken erna? Klik daarna op de knop van de valsspeler. Is je bedrog nu onzichtbaar?</p>
+    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Zodra je iets verandert, krijgt blok 2 een nieuwe hash. Blok 3 verwijst nog naar de oude: die schakel kleurt rood, en alles erna ook. Met de knop van de valsspeler worden alle hashes opnieuw uitgerekend en is de ketting weer heel. Dat kost een computer minder dan een seconde. De hashes alleen houden een valsspeler dus niet tegen: daar is het volgende hoofdstuk voor.</p></details>
+    <figcaption>Elke hash wordt berekend over het bloknummer, de hash van het vorige blok en de betalingen. Van de hashes zie je alleen de eerste tien tekens.</figcaption>
+  </figure>
+
+  <h2>Waarom dat nog niet genoeg is</h2>
+  <p>Een valsspeler kan na zijn verandering gewoon alle hashes opnieuw uitrekenen en zijn nieuwe ketting rondsturen. Dan heb je twee kettingen die allebei kloppen. Welke is de echte? Daar is een extra regel voor nodig: het maken van een blok moet <i>moeite</i> kosten, zoveel moeite dat het overdoen van de hele ketting onbetaalbaar wordt. Dat is proof of work, het onderwerp van hoofdstuk 15.</p>
+
+  <div class="block let-op"><h2>Let op</h2>
+    <p>Rond 2017 werd blockchain voor alles voorgesteld: voor de administratie van zorg, voedsel en diploma's. De meeste van die plannen zijn stilletjes gestopt. Een blockchain is traag en duur vergeleken met een gewone database. Hij is alleen nuttig als er geen partij is die iedereen vertrouwt om het kasboek bij te houden. Is die er wel, zoals een bank of een overheid, dan is een gewone database beter.</p></div>
+
+  <details class="formule"><summary>De formule erachter</summary><div class="f-body">
+    <p>De hash van blok <i>n</i> wordt berekend over de inhoud van het blok, inclusief de hash van blok <i>n − 1</i>:</p>
+    <p class="mono">hashₙ = SHA-256( n | hashₙ₋₁ | betalingen )</p>
+    <p>Daardoor hangt hashₙ af van alle blokken ervoor. De hash heeft 2²⁵⁶ mogelijke waarden: een getal met 78 cijfers. Twee verschillende teksten met dezelfde hash vinden, is in de praktijk onmogelijk.</p>
+  </div></details>
+
+  <div class="block onthoud"><h2>Dit weet je nu</h2><ul>
+    <li>Een hash is een vingerafdruk van tekst: altijd even lang, bij één letter verschil totaal anders, en niet terug te rekenen.</li>
+    <li>Een blockchain is een kasboek in blokken, waarin elk blok de hash van het vorige bevat.</li>
+    <li>Wie een oud blok verandert, breekt de ketting erachter. Dat zie je meteen.</li>
+    <li>Alle hashes opnieuw uitrekenen is makkelijk. Daarom is er nog een extra drempel nodig: proof of work.</li></ul></div>
+  <div class="quiz" data-quiz="blockchain"></div>
+</section>
+<!-- ======================= 15 ======================= -->
+<section class="view chapter" data-view="mining" data-part="3" data-title="Mining en proof of work" data-vraag="Wie mag de volgende bladzijde schrijven, als er geen baas is?" hidden>
+  <header class="ch-head"><p class="kicker"></p><h1>Mining en proof of work</h1>
+    <p class="lede">Bij bitcoin mag de volgende bladzijde van het kasboek alleen geschreven worden door wie eerst een zware rekenpuzzel oplost. Dat maakt knoeien onbetaalbaar, beslist wie gelijk heeft, en brengt nieuwe munten in omloop. Het kost alleen wel heel veel stroom.</p></header>
+
+  <div class="block probleem"><h2>Voor welk probleem is dit de oplossing?</h2>
+    <p>Er zijn twee open eindjes. In hoofdstuk 13 waren de kopieën van het kasboek het oneens over wie Ana's munt kreeg, en niemand mocht beslissen. In hoofdstuk 14 kon een valsspeler een oud blok veranderen en daarna alle hashes in een oogwenk opnieuw uitrekenen. Hoe kies je zonder baas één versie, en hoe maak je knoeien zo duur dat het niet loont?</p></div>
+
+  <h2>Het idee: een blok moet moeite kosten</h2>
+  <p>Bitcoin voegt een regel toe: een blok telt alleen als zijn hash begint met een flink aantal nullen. Je kunt een hash niet sturen; je kunt alleen gokken. Daarom staat er in elk blok een extra getal, de <b>nonce</b>. Je probeert nonce 0, dan 1, dan 2, en zo verder, en rekent telkens de hash uit, tot je toevallig een hash vindt die met genoeg nullen begint.</p>
+  <p>Dat zoeken heet <span class="mark">mining</span>, en het bewijs dat je die moeite hebt gedaan heet <span class="mark">proof of work</span>. Het mooie is de ongelijkheid: het vinden van de goede nonce kost miljarden pogingen, maar controleren of hij klopt kost er één. Iedereen kan dus in een tel nagaan dat er echt gewerkt is.</p>
+
+  <figure class="lab">
+    <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>Zoek de nonce</h2></div>
+    <div class="lab-body">
+      <div class="hash-uit" id="mn-blok"></div>
+      <label class="ctl" for="mn-d"><span>Moeilijkheid: de hash moet beginnen met <output id="mn-d-out">3</output> nullen</span>
+        <input type="range" id="mn-d" min="1" max="6" step="1" value="3"></label>
+      <div class="row"><button class="btn primair" type="button" id="mn-start">Zoek de nonce</button><button class="btn" type="button" id="mn-check" disabled>Controleer het blok</button></div>
+      <div class="hash-uit" id="mn-uit" aria-live="off"></div>
+      <div class="melding" id="mn-msg" aria-live="polite"></div>
+    </div>
+    <p class="opdracht"><b>Opdracht.</b> Zoek een nonce bij 3 nullen, daarna bij 4 en 5. Hoeveel pogingen kost het ongeveer? Hoe groeit dat per extra nul? Klik ook op «Controleer het blok»: hoeveel werk is controleren?</p>
+    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Elke extra nul maakt het zoeken ongeveer zestien keer zo zwaar, want elk teken van de hash kan zestien waarden hebben. Drie nullen kost gemiddeld zo'n 4.000 pogingen, vier nullen 65.000, vijf nullen een miljoen. Soms heb je geluk en soms pech, want het blijft gokken. Controleren kost altijd precies één hash.</p></details>
+    <figcaption>Je browser rekent hier echte SHA-256-hashes uit, een paar honderdduizend per seconde. De computers van bitcoin samen doen er duizenden biljoenen keren meer, en de echte puzzel heeft ongeveer twintig nullen.</figcaption>
+  </figure>
+
+  <h2>Een loterij met loten van stroom</h2>
+  <p>Over de hele wereld zoeken gespecialiseerde computers tegelijk naar de volgende nonce. Wie als eerste een goede vindt, stuurt zijn blok rond, en de rest controleert het en bouwt erop verder. De winnaar krijgt een beloning: een aantal nieuwe bitcoins plus de transactiekosten van de betalingen in het blok. Zo komen nieuwe munten in omloop, net zoals bij een goudmijn; vandaar de naam mining.</p>
+  <p>De moeilijkheid past zich elke twee weken aan, zodat er gemiddeld elke tien minuten een blok wordt gevonden, hoeveel computers er ook meedoen. De beloning per blok halveert ongeveer elke vier jaar. Sinds april 2024 is die 3,125 bitcoin. Daardoor komen er nooit meer dan 21 miljoen bitcoins.</p>
+
+  <aside class="block analogie"><h2>Vergelijk het met</h2>
+    <p>Een loterij waarin je meer loten krijgt naarmate je meer rekenkracht inzet. Elke poging is een lot. Wie veel computers heeft, wint vaker, maar niemand weet vooraf wie de volgende trekking wint. En wie wil valsspelen, moet net zoveel loten kopen als alle anderen samen.</p></aside>
+
+  <h2>De langste ketting wint</h2>
+  <p>Nu kan het meningsverschil uit hoofdstuk 13 worden opgelost. De regel is: volg altijd de ketting waarin het meeste werk zit, in de praktijk de langste. Als twee groepen computers het oneens zijn, bouwen ze elk op hun eigen versie verder. Binnen een paar blokken is de ene ketting langer, en iedereen stapt daarop over. De betaling in de andere ketting vervalt. Daarom wachten winkels vaak tot er een stuk of zes blokken bovenop een betaling liggen, ongeveer een uur.</p>
+  <p>En de valsspeler uit hoofdstuk 14? Die moet het blok dat hij veranderde opnieuw minen, en alle blokken erna ook. Ondertussen bouwt de rest van de wereld gewoon door. Hij moet dus sneller rekenen dan alle eerlijke computers samen. Met minder dan de helft van de rekenkracht raakt hij steeds verder achter.</p>
+
+  <figure class="lab">
+    <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>De race van de valsspeler</h2></div>
+    <div class="lab-body">
+      <div id="rc-plot"></div>
+      <div class="cols">
+        <div class="ctls">
+          <label class="ctl" for="rc-q"><span>Rekenkracht van de valsspeler: <output id="rc-q-out">30%</output></span>
+            <input type="range" id="rc-q" min="5" max="60" step="5" value="30"></label>
+          <label class="ctl" for="rc-z"><span>Blokken achterstand: <output id="rc-z-out">6</output></span>
+            <input type="range" id="rc-z" min="1" max="10" step="1" value="6"></label>
+        </div>
+        <div class="readout"><span class="groot" id="rc-kans">–</span><span id="rc-kans2"></span></div>
+      </div>
+      <div class="row"><button class="btn primair" type="button" id="rc-start">Start de race</button></div>
+      <div class="melding" id="rc-msg" aria-live="polite"></div>
+    </div>
+    <p class="opdracht"><b>Opdracht.</b> De valsspeler heeft een betaling teruggedraaid in een blok waar al 6 blokken bovenop liggen. Hij moet de eerlijke ketting inhalen. Start de race een paar keer met 30% rekenkracht. Zet hem daarna op 45% en op 55%. Wat gebeurt er rond de helft?</p>
+    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Met 30% haalt hij het bijna nooit: de kans is ongeveer 3 op de 1.000. Met 45% wordt het een gok van ongeveer een op de vier. Boven de 50% wint hij altijd, het duurt alleen even. Dat heet een <b>51%-aanval</b>. Bij bitcoin is daarvoor zoveel rekenkracht en stroom nodig dat het vrijwel onbetaalbaar is; bij kleine munten met weinig miners is het wel eens gebeurd.</p></details>
+    <figcaption>Elk nieuw blok gaat naar de valsspeler met een kans gelijk aan zijn deel van de rekenkracht, en anders naar de eerlijke ketting. Hij wint als zijn ketting langer wordt. Hij geeft op als hij 12 blokken extra achterraakt, of na 150 blokken. Heeft hij de helft of meer, dan gaat de race veel langer door.</figcaption>
+  </figure>
+
+  <h2>De prijs: stroom</h2>
+  <p>Al dat rekenen kost elektriciteit. Volgens schattingen verbruikt het bitcoinnetwerk ongeveer evenveel stroom als een middelgroot Europees land. Dat is geen bijwerking, maar precies de bedoeling: de kosten zijn wat knoeien onbetaalbaar maakt. Of die beveiliging dat waard is, is een van de grote discussies rond bitcoin.</p>
+  <p>Daarom gebruiken veel nieuwere munten een andere methode: <b>proof of stake</b>. Daarbij wordt niet gerekend, maar zetten deelnemers hun eigen munten als onderpand in. Wie valsspeelt, raakt dat onderpand kwijt. Ethereum, de op een na grootste cryptomunt, stapte in 2022 over op proof of stake en verbruikt sindsdien een fractie van de stroom.</p>
+
+  <details class="formule"><summary>De formule erachter</summary><div class="f-body">
+    <p>Elk teken van de hash is een van zestien waarden. De kans dat een hash met <i>k</i> nullen begint, is 1 op 16<sup><i>k</i></sup>. Gemiddeld heb je dus 16<sup><i>k</i></sup> pogingen nodig.</p>
+    <p>Heeft de valsspeler een deel <i>q</i> van de rekenkracht en de eerlijke rest <i>p</i> = 1 − <i>q</i>, en ligt hij <i>z</i> blokken achter, dan is zijn kans om ooit een langere ketting te hebben:</p>
+    <p class="mono">kans = (q / p)^(z + 1) als q &lt; p, en anders 1</p>
+    <p>Met q = 0,3 en z = 6: (0,3 / 0,7)⁷ ≈ 0,003. Dit is dezelfde wiskunde als die van een gokker die tegen een casino speelt.</p>
+  </div></details>
+
+  <div class="block onthoud"><h2>Dit weet je nu</h2><ul>
+    <li>Proof of work: een blok telt pas als je door gokken een nonce vindt waarbij de hash met genoeg nullen begint. Vinden is zwaar, controleren is makkelijk.</li>
+    <li>Wie als eerste een blok vindt, krijgt nieuwe munten. Zo komen bitcoins in omloop, tot een maximum van 21 miljoen.</li>
+    <li>Iedereen volgt de ketting met het meeste werk. Zo worden alle kopieën het eens.</li>
+    <li>Knoeien vraagt meer dan de helft van alle rekenkracht. Die beveiliging kost veel stroom; proof of stake is een zuinigere andere methode.</li></ul></div>
+  <div class="quiz" data-quiz="mining"></div>
+</section>
+<!-- ======================= 16 ======================= -->
+<section class="view chapter" data-view="crypto-risico" data-part="3" data-title="Crypto: sleutels en risico's" data-vraag="Wat kan er misgaan als je crypto hebt?" hidden>
+  <header class="ch-head"><p class="kicker"></p><h1>Crypto: sleutels en risico's</h1>
+    <p class="lede">Met crypto ben je je eigen bank. Dat betekent: niemand die je betaling kan tegenhouden, maar ook niemand die je helpt als het misgaat. Wie zijn sleutel kwijtraakt of aan een oplichter geeft, is zijn munten voorgoed kwijt.</p></header>
+
+  <div class="block probleem"><h2>Voor welk probleem is dit de oplossing?</h2>
+    <p>Dit hoofdstuk lost geen probleem op, maar laat zien welke problemen je erbij krijgt. Je hoort verhalen over mensen die rijk werden met bitcoin, en over mensen die alles kwijtraakten. Wat is er eigenlijk anders dan bij geld op de bank of aandelen in een fonds? En waar moet je op letten?</p></div>
+
+  <h2>Je sleutel is je geld</h2>
+  <p>Je munten staan niet in een bestandje op je telefoon. Ze staan in het openbare kasboek, op een <b>adres</b>: een soort rekeningnummer dat iedereen mag zien. Wie munten van dat adres wil versturen, moet de betaling ondertekenen met de <span class="mark">privésleutel</span> die erbij hoort: een lang geheim getal. Wie de sleutel heeft, heeft de munten. Zo simpel is het.</p>
+  <p>Een <b>wallet</b> is een programma dat je sleutels bewaart. Meestal krijg je een <b>herstelzin</b> van 12 of 24 woorden, waarmee je alle sleutels opnieuw kunt maken. Raak je die zin kwijt, dan is er geen wachtwoord-vergeten-knop. Naar schatting zijn er miljoenen bitcoins voorgoed onbereikbaar geworden doordat mensen hun sleutel kwijtraakten. En geef je de zin aan iemand anders, dan kan die alles meenemen, en niemand kan de betaling terugdraaien.</p>
+
+  <aside class="block analogie"><h2>Vergelijk het met</h2>
+    <p>Contant geld in een kluis waarvan alleen jij de code kent. Geen bank kan erbij, geen overheid kan het bevriezen. Maar vergeet je de code, dan krijgt niemand de kluis meer open. En wie de code van je weet te ontfutselen, loopt ermee weg.</p></aside>
+
+  <h2>Of een platform bewaart je sleutels</h2>
+  <p>De meeste mensen kopen crypto bij een handelsplatform. Dat bewaart de sleutels voor je, net als een bank je geld bewaart. Dat is makkelijker, maar dan ben je weer afhankelijk van een bedrijf. En dat bedrijf is geen bank: er is geen depositogarantie (hoofdstuk 5). In november 2022 ging FTX, toen een van de grootste cryptoplatforms ter wereld, binnen een paar dagen failliet. Het bleek klantgeld te hebben gebruikt voor eigen beleggingen. Klanten konden jarenlang niet bij hun geld.</p>
+
+  <h2>De koers: alleen wat een ander ervoor wil betalen</h2>
+  <p>Een aandeel is een stukje van een bedrijf dat winst maakt (hoofdstuk 7). Een obligatie betaalt rente. Een bitcoin levert niets op: geen winst, geen rente. De waarde is alleen wat iemand anders er morgen voor wil geven. Daardoor kan de koers enorm schommelen, met verwachtingen, nieuws en gevoel.</p>
+
+  <figure class="lab" style="box-shadow:none">
+    <div class="lab-body">
+      <svg class="diagram breed alleen-breed" viewBox="0 0 640 242" role="img" aria-label="Staafdiagram van grote koersdalingen, van de top tot het laagste punt. Bitcoin: ongeveer min 85 procent in 2013 tot 2015, min 84 procent in 2017 tot 2018, min 77 procent in 2021 tot 2022. De AEX in de kredietcrisis van 2007 tot 2009: ongeveer min 65 procent."><line x1="118.0" x2="118.0" y1="10" y2="198" class="gr"/><text x="118.0" y="214" text-anchor="middle" class="axl">0</text><line x1="235.0" x2="235.0" y1="10" y2="198" class="gr"/><text x="235.0" y="214" text-anchor="middle" class="axl">−25%</text><line x1="352.0" x2="352.0" y1="10" y2="198" class="gr"/><text x="352.0" y="214" text-anchor="middle" class="axl">−50%</text><line x1="469.0" x2="469.0" y1="10" y2="198" class="gr"/><text x="469.0" y="214" text-anchor="middle" class="axl">−75%</text><line x1="586.0" x2="586.0" y1="10" y2="198" class="gr"/><text x="586.0" y="214" text-anchor="middle" class="axl">−100%</text><text x="108" y="32" text-anchor="end" class="lbl" style="fill:var(--b)">Bitcoin</text><text x="108" y="47" text-anchor="end" class="axl">2013–2015</text><rect x="118.0" y="22" width="397.8" height="26" rx="3" style="fill:var(--b)" opacity=".9"/><text x="521.8" y="40" class="lbl">−85%</text><text x="108" y="78" text-anchor="end" class="lbl" style="fill:var(--b)">Bitcoin</text><text x="108" y="93" text-anchor="end" class="axl">2017–2018</text><rect x="118.0" y="68" width="393.1" height="26" rx="3" style="fill:var(--b)" opacity=".9"/><text x="517.1" y="86" class="lbl">−84%</text><text x="108" y="124" text-anchor="end" class="lbl" style="fill:var(--b)">Bitcoin</text><text x="108" y="139" text-anchor="end" class="axl">2021–2022</text><rect x="118.0" y="114" width="360.4" height="26" rx="3" style="fill:var(--b)" opacity=".9"/><text x="484.4" y="132" class="lbl">−77%</text><text x="108" y="170" text-anchor="end" class="lbl" style="fill:var(--a)">AEX</text><text x="108" y="185" text-anchor="end" class="axl">2007–2009</text><rect x="118.0" y="160" width="304.2" height="26" rx="3" style="fill:var(--a)" opacity=".9"/><text x="428.2" y="178" class="lbl">−65%</text><text x="636" y="240" text-anchor="end" class="axl">daling van de top tot het laagste punt</text></svg>
+      <svg class="diagram alleen-smal" viewBox="0 0 340 242" role="img" aria-label="Staafdiagram van grote koersdalingen, van de top tot het laagste punt. Bitcoin: ongeveer min 85 procent in 2013 tot 2015, min 84 procent in 2017 tot 2018, min 77 procent in 2021 tot 2022. De AEX in de kredietcrisis van 2007 tot 2009: ongeveer min 65 procent."><line x1="92.0" x2="92.0" y1="10" y2="198" class="gr"/><text x="92.0" y="214" text-anchor="middle" class="axl">0</text><line x1="140.5" x2="140.5" y1="10" y2="198" class="gr"/><text x="140.5" y="214" text-anchor="middle" class="axl">−25%</text><line x1="189.0" x2="189.0" y1="10" y2="198" class="gr"/><text x="189.0" y="214" text-anchor="middle" class="axl">−50%</text><line x1="237.5" x2="237.5" y1="10" y2="198" class="gr"/><text x="237.5" y="214" text-anchor="middle" class="axl">−75%</text><line x1="286.0" x2="286.0" y1="10" y2="198" class="gr"/><text x="286.0" y="214" text-anchor="middle" class="axl">−100%</text><text x="82" y="32" text-anchor="end" class="lbl" style="fill:var(--b)">Bitcoin</text><text x="82" y="47" text-anchor="end" class="axl">2013–2015</text><rect x="92.0" y="22" width="164.9" height="26" rx="3" style="fill:var(--b)" opacity=".9"/><text x="262.9" y="40" class="lbl">−85%</text><text x="82" y="78" text-anchor="end" class="lbl" style="fill:var(--b)">Bitcoin</text><text x="82" y="93" text-anchor="end" class="axl">2017–2018</text><rect x="92.0" y="68" width="163.0" height="26" rx="3" style="fill:var(--b)" opacity=".9"/><text x="261.0" y="86" class="lbl">−84%</text><text x="82" y="124" text-anchor="end" class="lbl" style="fill:var(--b)">Bitcoin</text><text x="82" y="139" text-anchor="end" class="axl">2021–2022</text><rect x="92.0" y="114" width="149.4" height="26" rx="3" style="fill:var(--b)" opacity=".9"/><text x="247.4" y="132" class="lbl">−77%</text><text x="82" y="170" text-anchor="end" class="lbl" style="fill:var(--a)">AEX</text><text x="82" y="185" text-anchor="end" class="axl">2007–2009</text><rect x="92.0" y="160" width="126.1" height="26" rx="3" style="fill:var(--a)" opacity=".9"/><text x="224.1" y="178" class="lbl">−65%</text><text x="336" y="240" text-anchor="end" class="axl">daling van de top tot het laagste punt</text></svg>
+    </div>
+    <figcaption>Afgeronde dalingen van de hoogste koers tot de laagste koers daarna. Bitcoin is drie keer met driekwart of meer gedaald, en daarna telkens weer flink gestegen. De AEX daalde in de kredietcrisis ook hard, en rond 2000 zelfs iets harder, maar zulke klappen kwamen veel minder vaak.</figcaption>
+  </figure>
+
+  <h2>Stablecoins: crypto die stil wil staan</h2>
+  <p>Omdat de koers zo schommelt, zijn er <b>stablecoins</b>: cryptomunten die altijd één dollar of één euro waard willen zijn. De uitgever belooft dat er voor elke munt een dollar of euro in kas ligt, of een veilige belegging. Ze worden veel gebruikt om binnen de cryptowereld te betalen. Maar een stablecoin is zo stabiel als de reserve erachter. In mei 2022 stortte TerraUSD in, een stablecoin die geen echte reserve had maar alleen een rekenregel. Binnen een week was hij bijna niets meer waard, en verdampten tientallen miljarden dollars.</p>
+
+  <h2>Oplichting</h2>
+  <p>Omdat betalingen niet terug te draaien zijn en je niet weet wie er achter een adres zit, is crypto populair bij oplichters. De trucs komen steeds terug: een gegarandeerd hoog rendement, haast, een bekende Nederlander in een nepadvertentie, of iemand die vraagt om je herstelzin. Herken jij ze?</p>
+
+  <figure class="lab">
+    <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>Rode vlaggen</h2></div>
+    <div class="lab-body">
+      <div class="vlaggen" id="rv-lijst"></div>
+      <div class="melding" id="rv-msg" aria-live="polite"></div>
+    </div>
+    <p class="opdracht"><b>Opdracht.</b> Lees elke situatie en kies: is dit oplichting, of kan het kloppen? Let op de signalen die steeds terugkomen.</p>
+    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Zes van de acht situaties zijn oplichting. De rode vlaggen: een belofte van hoog of zeker rendement, haast en groepsdruk, iemand die je net kent en je helpt beleggen, en elke vraag naar je herstelzin. Een echte aanbieder vraagt nooit om je herstelzin. Om je identiteit vragen mag wel: dat moet zelfs, volgens de regels tegen witwassen.</p></details>
+    <figcaption>Verzonnen voorbeelden, gebaseerd op het soort waarschuwingen dat de AFM en de politie geven.</figcaption>
+  </figure>
+
+  <h2>Regels en toezicht</h2>
+  <p>Sinds eind 2024 geldt in de hele Europese Unie de wet <b>MiCA</b>. Bedrijven die in de EU crypto aanbieden of bewaren, hebben een vergunning nodig, moeten klantgeld gescheiden houden en eerlijk informeren over de risico's. In Nederland houdt de AFM daar toezicht op; in haar register kun je zien of een aanbieder een vergunning heeft. Uitgevers van stablecoins moeten volgens MiCA een echte reserve aanhouden.</p>
+  <p>Dat maakt de aanbieders veiliger, maar niet de munten zelf. De koers kan nog steeds instorten, en een vergunning beschermt je niet tegen je eigen vergissingen of tegen oplichters buiten de EU. Voor de belasting telt crypto mee als bezitting in box 3 (hoofdstuk 18). Vanaf 2026 geven cryptoplatforms in de EU gegevens over hun klanten door aan de belastingdienst.</p>
+
+  <div class="block let-op"><h2>Let op</h2>
+    <p>Deze site legt uit hoe crypto werkt en geeft geen advies over kopen of verkopen. De AFM waarschuwt al jaren dat crypto zeer risicovol is: reken erop dat je je inleg helemaal kunt kwijtraken.</p></div>
+
+  <div class="block onthoud"><h2>Dit weet je nu</h2><ul>
+    <li>Wie de privésleutel heeft, heeft de munten. Kwijt is kwijt, en een betaling is niet terug te draaien.</li>
+    <li>Een platform dat je sleutels bewaart, is geen bank: er is geen depositogarantie.</li>
+    <li>Een cryptomunt levert zelf niets op. De koers is wat anderen ervoor willen betalen, en die schommelt enorm.</li>
+    <li>Rode vlaggen voor oplichting: zeker of hoog rendement, haast, nepadvertenties met bekende mensen en elke vraag naar je herstelzin.</li>
+    <li>Sinds eind 2024 hebben aanbieders in de EU een vergunning nodig (MiCA). Dat maakt de aanbieder veiliger, niet de munt.</li></ul></div>
+  <div class="quiz" data-quiz="crypto-risico"></div>
+</section>
 
   </main>
 </div>
