@@ -26,7 +26,7 @@
     const product = svg('rect', { width: 14, height: 14, rx: 3, class: 'f-a' }, s);
     const munt = svg('g', {}, s);
     svg('circle', { r: 12, style: 'fill:var(--marker)', stroke: 'var(--ink)', 'stroke-width': 1.5 }, munt);
-    svg('text', { y: 5, 'text-anchor': 'middle', style: 'font-weight:700;fill:var(--on-marker)', text: '€' }, munt);
+    svg('text', { y: 5, 'text-anchor': 'middle', style: 'font-weight:600;fill:var(--on-marker)', text: '€' }, munt);
     let i = 0, n = 0, t0 = null, raf = null;
     const zet = (k, f) => {
       const a = pos[k], b = pos[(k + 1) % pos.length], e = f < 0.5 ? 2 * f * f : 1 - 2 * (1 - f) * (1 - f);

@@ -18,7 +18,7 @@ def svg(W, cls, smal):
             x = 8 + i * 24
             s += f'<rect x="{x}" y="{y}" width="{W - 8 - x}" height="56" rx="6" style="fill:var(--{k})" opacity=".16"/>'
             s += f'<rect x="{x}" y="{y}" width="6" height="56" rx="3" style="fill:var(--{k})"/>'
-            s += f'<text x="{x + 16}" y="{y + 24}" class="lbl" style="font-weight:700">{nr}. {kop}</text>'
+            s += f'<text x="{x + 16}" y="{y + 24}" class="lbl" style="font-weight:600">{nr}. {kop}</text>'
             s += f'<text x="{x + 16}" y="{y + 43}" class="axl">{sub}</text>'
         return s + '</svg>'
     H = 250
@@ -30,7 +30,7 @@ def svg(W, cls, smal):
         y = H - 10 - h
         s += f'<rect x="{x + 2:.1f}" y="{y}" width="{bw - 4:.1f}" height="{h}" rx="6" style="fill:var(--{k})" opacity=".16"/>'
         s += f'<rect x="{x + 2:.1f}" y="{y}" width="{bw - 4:.1f}" height="6" rx="3" style="fill:var(--{k})"/>'
-        s += f'<text x="{x + 12:.1f}" y="{y + 30}" class="lbl" style="font-weight:700">{nr}. {kop}</text>'
+        s += f'<text x="{x + 12:.1f}" y="{y + 30}" class="lbl" style="font-weight:600">{nr}. {kop}</text>'
         s += f'<text x="{x + 12:.1f}" y="{y + 48}" class="axl">{sub}</text>'
     return s + '</svg>'
 

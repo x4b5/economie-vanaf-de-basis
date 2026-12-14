@@ -104,7 +104,7 @@
           const kl = weet ? (a.wie === 'b' ? 'var(--b)' : 'var(--a)') : 'var(--surface)';
           if (weet) a.wie === 'b' ? nb++ : nc++;
           svg('circle', { cx: x, cy: y, r: 17, style: 'fill:' + kl, stroke: 'var(--ink)', 'stroke-width': 1.5 }, s);
-          svg('text', { x, y: y + 4, 'text-anchor': 'middle', class: 'lbl', style: '--fs:13px;font-weight:700;fill:' + (weet ? 'var(--surface)' : 'var(--muted)'), text: weet ? (a.wie === 'b' ? 'B' : 'C') : '?' }, s);
+          svg('text', { x, y: y + 4, 'text-anchor': 'middle', class: 'lbl', style: '--fs:13px;font-weight:600;fill:' + (weet ? 'var(--surface)' : 'var(--muted)'), text: weet ? (a.wie === 'b' ? 'B' : 'C') : '?' }, s);
         }
         svg('text', { x: 10, y: H - 8, class: 'axl', style: 'fill:var(--b)', text: (nauw ? 'Bob: ' : 'kasboek zegt Bob: ') + nb }, s);
         svg('text', { x: W - 10, y: H - 8, 'text-anchor': 'end', class: 'axl', style: 'fill:var(--a)', text: (nauw ? 'Carla: ' : 'kasboek zegt Carla: ') + nc }, s);
@@ -210,7 +210,7 @@
     const toonBlok = n => { blok.innerHTML = '<span class="lbl-k">Het blok</span>' + KOP.replace(/&/g, '&amp;') + '<b>' + n + '</b>'; };
     const toonHash = (h, d) => {
       let nul = 0; while (nul < h.length && h[nul] === '0') nul++;
-      uit.innerHTML = '<span class="lbl-k">Hash</span><span class="' + (nul >= d ? 'nonce-ok' : '') + '" style="font-weight:700">' + h.slice(0, nul) + '</span>' + h.slice(nul);
+      uit.innerHTML = '<span class="lbl-k">Hash</span><span class="' + (nul >= d ? 'nonce-ok' : '') + '" style="font-weight:600">' + h.slice(0, nul) + '</span>' + h.slice(nul);
     };
     function stop() { if (raf) cancelAnimationFrame(raf); raf = null; knop.textContent = 'Zoek de nonce'; }
     function frame() {
