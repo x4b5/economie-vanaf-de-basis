@@ -558,12 +558,14 @@
   /* ------- vaktermen: eerste vermelding per hoofdstuk is aanklikbaar ------- */
   // [patroon, plek in de woordenlijst (dl.woorden in het laatste hoofdstuk)]
   const TERMEN = [
-    [/\b(parameters?|gewichten|gewicht)\b/i, 0], [/\b(loss)\b/i, 1], [/\b(gradient descent)\b/i, 2], [/\b(leertempo)\b/i, 3], [/\b(batch|batches|epochs?)\b/i, 4],
-    [/\b(neuronen|neuron)\b/i, 5], [/\b(activatiefuncties?)\b/i, 6], [/\b(bias)\b/i, 7], [/\b(deep learning)\b/i, 8], [/\b(backpropagation)\b/i, 9],
-    [/\b(overfitting)\b/i, 10], [/\b(trainingsdata|testdata|validatiedata)\b/i, 11], [/\b(tokens?)\b/i, 12], [/\b(embeddings?|vectoren|vector)\b/i, 13], [/\b(temperatuur)\b/i, 14],
-    [/\b(hallucinaties|hallucinatie|hallucineren|hallucineert)\b/i, 15], [/\b(attention)\b/i, 16], [/\b(transformers?)\b/i, 19],
-    [/\b(LLM's|LLM)\b/, 20], [/\b(voortraining|fine-tuning)\b/i, 21], [/\b(contextvenster)\b/i, 22], [/\b(systeemprompt|prompts?)\b/i, 23],
-    [/\b(RAG)\b/, 24], [/\b(agents?|tools?)\b/i, 25], [/\b(MCP)\b/, 26], [/\b(prompt-injectie)\b/i, 27]
+    [/\b(ruilmiddel)\b/i, 0], [/\b(evenwichtsprijs)\b/i, 1], [/\b(inflatie|koopkracht)\b/i, 2], [/\b(centrale banken|centrale bank)\b/i, 3], [/\b(ECB)\b/, 3],
+    [/\b(depositogarantiestelsel|depositogarantie)\b/i, 4], [/\b(bankrun)\b/i, 5], [/\b(hefboom)\b/i, 6], [/\b(dividend)\b/i, 7], [/\b(orderboek)\b/i, 8],
+    [/\b(obligaties|obligatie)\b/i, 9], [/\b(risicopremie)\b/i, 10], [/\b(rente-op-rente)\b/i, 11], [/\b(spreiden|spreiding)\b/i, 12], [/\b(marktrisico|bedrijfsrisico)\b/i, 13],
+    [/\b(indexfondsen|indexfonds)\b/i, 14], [/\b(ETF's|ETF)\b/, 14], [/\b(lopende kosten)\b/i, 15], [/\b(dubbel uitgeven)\b/i, 16], [/\b(cryptomunten|cryptomunt)\b/i, 17],
+    [/\b(hashes|hash)\b/i, 18], [/\b(blockchain)\b/i, 19], [/\b(proof of work|mining|nonce)\b/i, 20], [/\b(proof of stake)\b/i, 21], [/\b(51%-aanval)/i, 22],
+    [/\b(privésleutel|herstelzin|wallet)\b/i, 23], [/\b(stablecoins|stablecoin)\b/i, 24], [/\b(MiCA)\b/, 25], [/\b(buffer)\b/i, 26], [/\b(beleggingshorizon|horizon)\b/i, 27],
+    [/\b(box 3)\b/i, 28], [/\b(forfaitair rendement|fictief rendement)\b/i, 29], [/\b(tegenbewijsregeling)\b/i, 30], [/\b(AOW)\b/, 31], [/\b(omslagstelsel)\b/i, 31],
+    [/\b(kapitaaldekking)\b/i, 32], [/\b(hypotheek)\b/i, 33], [/\b(NHG)\b/, 34], [/\b(BKR)\b/, 35]
   ];
   let uitlegBox = null, uitlegKnop = null;
   function sluitUitleg() {
