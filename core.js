@@ -30,7 +30,7 @@
     };
   }
   const nl = (x, d) => Number(x).toLocaleString('nl-NL', { minimumFractionDigits: d == null ? 1 : d, maximumFractionDigits: d == null ? 1 : d });
-  const euro = x => (Math.round(x) < 0 ? '−' : '') + '€ ' + Math.abs(Math.round(x)).toLocaleString('nl-NL');
+  const euro = x => (Math.round(x) < 0 ? '−' : '') + '€\u00a0' + Math.abs(Math.round(x)).toLocaleString('nl-NL');
   const cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   const reduced = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

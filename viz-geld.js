@@ -140,7 +140,7 @@
     const vraag = (p, w) => (w ? 1600 : 1000) - 300 * p, aanbod = (p, m) => (m ? -500 : -100) + 400 * p;
     const evenwicht = (w, m) => ((w ? 1600 : 1000) - (m ? -500 : -100)) / 700;
     const P = plot($('#vr-plot'), { W: smal() ? 400 : 560, H: 330, xmin: 0, xmax: 1800, ymin: 0, ymax: 5, xt: [0, 500, 1000, 1500], yt: [0, 1, 2, 3, 4, 5],
-      fy: v => '€ ' + v, xl: 'aantal ijsjes per dag', yl: 'prijs', label: 'Vraag- en aanbodlijn voor ijsjes, met de gekozen prijs als horizontale lijn.', m: { l: 52 } });
+      fy: v => '€\u00a0' + v, xl: 'aantal ijsjes per dag', yl: 'prijs', label: 'Vraag- en aanbodlijn voor ijsjes, met de gekozen prijs als horizontale lijn.', m: { l: 52 } });
     const oudV = svg('path', { class: 's-a f-none', 'stroke-width': 1.5, 'stroke-dasharray': '4 4', opacity: 0.5 }, P.s);
     const oudA = svg('path', { class: 's-b f-none', 'stroke-width': 1.5, 'stroke-dasharray': '4 4', opacity: 0.5 }, P.s);
     const prijsLijn = svg('line', { class: 's-ink', 'stroke-width': 1.5, 'stroke-dasharray': '6 4' }, P.s);
@@ -175,7 +175,7 @@
       gatTekst.setAttribute('style', 'font-weight:600;fill:var(--' + kl + ')');
       gatTekst.setAttribute('x', P.sx((qv + qa) / 2)); gatTekst.setAttribute('y', y - 10);
       gatTekst.textContent = Math.abs(d) < 15 ? '' : d > 0 ? 'tekort' : 'overschot';
-      $('#vr-p-out').textContent = '€ ' + nl(prijs, 2);
+      $('#vr-p-out').textContent = '€\u00a0' + nl(prijs, 2);
       const r = Math.round;
       $('#vr-uit').textContent = Math.abs(d) < 15 ? 'In evenwicht' : (d > 0 ? 'Tekort van ' + r(d) : 'Overschot van ' + r(-d));
       $('#vr-uit2').textContent = r(qv) + ' kopers willen een ijsje, ' + r(qa) + ' ijsjes te koop. Evenwichtsprijs: € ' + nl(pe, 2) + '.';
@@ -212,7 +212,7 @@
       const top = Math.max(200, Math.ceil(nom(J) / 50) * 50);
       box.textContent = '';
       const P = plot(box, { W: smal() ? 400 : 560, H: 300, xmin: 0, xmax: J, ymin: 0, ymax: top, xt: [0, 10, 20, 30], yt: top > 300 ? [0, 100, 200, 300, 400, 500, 600].filter(v => v <= top) : [0, 50, 100, 150, 200, 250, 300].filter(v => v <= top),
-        fy: v => '€ ' + v, xl: 'jaren vanaf nu', label: 'Drie lijnen over dertig jaar: de koopkracht van € 100 in een la, de koopkracht op een spaarrekening, en het bedrag op die rekening.', m: { l: 56 } });
+        fy: v => '€\u00a0' + v, xl: 'jaren vanaf nu', label: 'Drie lijnen over dertig jaar: de koopkracht van € 100 in een la, de koopkracht op een spaarrekening, en het bedrag op die rekening.', m: { l: 56 } });
       const pad = f => { let d = ''; for (let n = 0; n <= J; n += 0.5) d += (n ? ' L' : 'M') + P.sx(n).toFixed(1) + ' ' + P.sy(f(n)).toFixed(1); return d; };
       svg('path', { d: pad(nom), class: 's-a f-none', 'stroke-width': 2, 'stroke-dasharray': '5 4', opacity: 0.7 }, P.s);
       svg('path', { d: pad(reeel), class: 's-a f-none', 'stroke-width': 3 }, P.s);

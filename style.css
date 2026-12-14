@@ -660,3 +660,23 @@ details.spiek-hfst[open] summary::after { transform: rotate(180deg); }
 @media (max-width: 640px) { .mand-rij { grid-template-columns: 1fr 4em 4.5em; } .mand-rij input { grid-column: 1 / -1; grid-row: 2; } }
 .mand-kleur { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 7px; }
 .lab-body > .row .btn { font-size: 0.92rem; }
+.ob-grid { display: grid; grid-template-columns: minmax(220px, 280px) 1fr; gap: 18px; align-items: start; }
+.ob-boek { font-family: var(--mono); font-size: 0.85rem; font-variant-numeric: tabular-nums; border: 1.5px solid var(--ink); border-radius: 6px; overflow: hidden; background: var(--surface); }
+.ob-kop, .ob-rij { display: grid; grid-template-columns: 4.2em 1fr 5.2em; gap: 8px; padding: 3px 10px; align-items: center; }
+.ob-kop { font-family: var(--body); font-size: 0.78rem; color: var(--muted); border-bottom: 1px solid var(--line); }
+.ob-rij .bar { height: 12px; border-radius: 2px; }
+.ob-rij.laat .bar { background: color-mix(in srgb, var(--b) 55%, var(--surface)); }
+.ob-rij.bod .bar { background: color-mix(in srgb, var(--a) 45%, var(--surface)); }
+.ob-rij .p { text-align: right; font-weight: 600; }
+.ob-rij.laat .p { color: var(--b); } .ob-rij.bod .p { color: var(--a); }
+.ob-rij.nieuw { animation: ob-flits 1.2s ease-out; }
+@keyframes ob-flits { from { background: var(--marker); } to { background: transparent; } }
+.ob-mid { padding: 6px 10px; border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); background: var(--paper); font-family: var(--body); font-size: 0.85rem; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.ob-mid b { font-family: var(--mono); }
+.ob-order { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 18px; align-items: end; padding: 12px; border: 1.5px dashed var(--line); border-radius: 6px; }
+.ob-order input[type=number] { font: inherit; padding: 6px 8px; border: 1.5px solid var(--ink); border-radius: 6px; background: var(--paper); color: var(--ink); width: 8em; }
+@media (max-width: 640px) { .ob-grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .ob-rij.nieuw { animation: none; } }
+/* een groep binnen een lab die zelf weer uit meerdere delen bestaat */
+.lab-groep { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.lab-groep[hidden] { display: none; }
