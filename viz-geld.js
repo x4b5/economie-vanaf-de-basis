@@ -8,7 +8,8 @@
 
   /* ------- startpagina: één munt gaat de kring rond ------- */
   lab('start', () => {
-    const W = 440, H = 300, cx = 220, cy = 150, R = 112;
+    // de kolom op de startpagina is ongeveer 320 breed; op 360 getekend blijft de tekst leesbaar zonder te groeien
+    const W = 360, H = 300, cx = W / 2, cy = 150, R = 112, OVAAL = 100;
     const MENSEN = ['bakker', 'kapper', 'visser', 'boer', 'smid', 'kleermaker'];
     const s = svg('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'plot', role: 'img', 'aria-label': 'Zes mensen in een kring. Een munt gaat van de een naar de volgende, en elke keer gaat er een product de andere kant op.' }, $('#hero-viz'));
     const pos = MENSEN.map((m, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / MENSEN.length; return [cx + R * 1.28 * Math.cos(a), cy + R * Math.sin(a)]; });
@@ -17,7 +18,7 @@
       svg('path', { d: 'M' + p[0] + ' ' + p[1] + ' L' + q[0] + ' ' + q[1], class: 's-muted f-none', 'stroke-dasharray': '3 5' }, s);
     });
     pos.forEach((p, i) => {
-      svg('rect', { x: p[0] - 46, y: p[1] - 15, width: 92, height: 30, rx: 15, class: 'f-surface s-ink', 'stroke-width': 1.5 }, s);
+      svg('rect', { x: p[0] - OVAAL / 2, y: p[1] - 15, width: OVAAL, height: 30, rx: 15, class: 'f-surface s-ink', 'stroke-width': 1.5 }, s);
       svg('text', { x: p[0], y: p[1] + 5, 'text-anchor': 'middle', class: 'lbl', text: MENSEN[i] }, s);
     });
     const teller = svg('text', { x: cx, y: cy + 6, 'text-anchor': 'middle', class: 'big', text: '' }, s);
@@ -25,7 +26,7 @@
     const product = svg('rect', { width: 14, height: 14, rx: 3, class: 'f-a' }, s);
     const munt = svg('g', {}, s);
     svg('circle', { r: 12, style: 'fill:var(--marker)', stroke: 'var(--ink)', 'stroke-width': 1.5 }, munt);
-    svg('text', { y: 5, 'text-anchor': 'middle', style: 'font-weight:700;fill:var(--on-marker)', text: '€' }, munt);
+    svg('text', { y: 5, 'text-anchor': 'middle', style: 'font-weight:600;fill:var(--on-marker)', text: '€' }, munt);
     let i = 0, n = 0, t0 = null, raf = null;
     const zet = (k, f) => {
       const a = pos[k], b = pos[(k + 1) % pos.length], e = f < 0.5 ? 2 * f * f : 1 - 2 * (1 - f) * (1 - f);
@@ -60,7 +61,7 @@
       const g = svg('g', {}, s);
       const r = svg('rect', { x: p[0] - bw / 2, y: p[1] - 30, width: bw, height: 60, rx: 7, class: 'f-surface s-ink', 'stroke-width': 1.5 }, g);
       const t1 = svg('text', { x: p[0], y: p[1] - 11, 'text-anchor': 'middle', class: 'lbl' }, g);
-      const t2 = svg('text', { x: p[0], y: p[1] + 6, 'text-anchor': 'middle', style: 'font-size:12px' }, g);
+      const t2 = svg('text', { x: p[0], y: p[1] + 6, 'text-anchor': 'middle', style: '--fs:12px' }, g);
       const t3 = svg('text', { x: p[0], y: p[1] + 22, 'text-anchor': 'middle', class: 'axl' }, g);
       return { r, t1, t2, t3 };
     });
@@ -274,7 +275,7 @@
       $('#cb-r-out').textContent = nl(nu, nu % 1 ? 2 : 0).replace(/(,\d)0$/, '$1') + '%';
       box.textContent = '';
       const P = plot(box, { W: smal() ? 400 : 560, H: 300, xmin: 0, xmax: N, ymin: -3, ymax: 10, xt: [0, 4, 8, 12, 16], yt: [-2, 0, 2, 4, 6, 8, 10],
-        fx: v => v ? (v / 4) + ' jr' : 'start', fy: v => v + '%', label: 'Inflatie, groei en de gekozen rente per kwartaal, over vier jaar.', m: { l: 44 } });
+        fx: v => v ? (v / 4) + ' jr' : 'start', fy: v => v + '%', label: 'Inflatie, groei en de gekozen rente per kwartaal, over vier jaar.', m: { l: 44, r: smal() ? 24 : 14 } });
       svg('rect', { x: P.sx(0), width: P.sx(N) - P.sx(0), y: P.sy(2.5), height: P.sy(1.5) - P.sy(2.5), style: 'fill:var(--good-soft)' }, P.s);
       svg('line', { x1: P.sx(0), x2: P.sx(N), y1: P.sy(0), y2: P.sy(0), class: 's-ink', 'stroke-width': 1 }, P.s);
       // rente als trap, met de keuze voor dit kwartaal gestippeld
@@ -327,7 +328,7 @@
         if (hgt > 30) {
           svg('text', { x: x + w / 2, y: y0 - hgt / 2 - 2, 'text-anchor': 'middle', class: 'lbl', style: tk, text: naam }, s);
           svg('text', { x: x + w / 2, y: y0 - hgt / 2 + 14, 'text-anchor': 'middle', style: tk, text: euro(bedrag * 1000) }, s);
-        } else svg('text', { x: x + w / 2, y: y0 - hgt / 2 + 4, 'text-anchor': 'middle', style: tk + 'font-size:11px', text: naam + ' ' + euro(bedrag * 1000) }, s);
+        } else svg('text', { x: x + w / 2, y: y0 - hgt / 2 + 4, 'text-anchor': 'middle', style: tk + '--fs:11px', text: (smal() ? naam.split(' ')[0] : naam) + ' ' + euro(bedrag * 1000) }, s);
         return y0 - hgt;
       };
       const [[xa, wa], [xb, wb]] = kol;
@@ -431,7 +432,10 @@
       const staaf = (x, waarde, eigen, titel) => {
         const yl = voet - lening * sch;
         svg('rect', { x, y: yl, width: bw, height: lening * sch, style: 'fill:var(--accent-soft)', stroke: 'var(--ink)', 'stroke-width': 1.5 }, s);
-        svg('text', { x: x + bw / 2, y: yl + 22, 'text-anchor': 'middle', text: 'lening ' + euro(lening) }, s);
+        if (smal()) {
+          svg('text', { x: x + bw / 2, y: yl + 20, 'text-anchor': 'middle', text: 'lening' }, s);
+          svg('text', { x: x + bw / 2, y: yl + 36, 'text-anchor': 'middle', text: euro(lening) }, s);
+        } else svg('text', { x: x + bw / 2, y: yl + 22, 'text-anchor': 'middle', text: 'lening ' + euro(lening) }, s);
         if (eigen > 0) {
           svg('rect', { x, y: yl - eigen * sch, width: bw, height: eigen * sch, style: 'fill:var(--marker)', stroke: 'var(--ink)', 'stroke-width': 1.5 }, s);
           if (eigen * sch > 18) svg('text', { x: x + bw / 2, y: yl - eigen * sch / 2 + 4, 'text-anchor': 'middle', style: 'fill:var(--on-marker)', text: euro(eigen) }, s);

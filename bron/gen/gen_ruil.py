@@ -1,75 +1,91 @@
 """Diagram hoofdstuk 1: ruilhandel als kring zonder passend paar, tegenover geld als middelpunt."""
-import math, os
+import os
 UIT = os.path.join(os.path.dirname(__file__), '..', 'diagram', 'ruil.svg')
 LABEL = ('Twee schema’s. Zonder geld: de bakker wil een knipbeurt van de kapper, de kapper wil vis van de visser, '
          'de visser wil brood van de bakker. Geen twee willen elkaars spullen, dus er komt geen enkele ruil tot stand. '
          'Met geld: alle drie verkopen hun product voor euro’s en kopen met euro’s wat ze willen.')
 MENSEN = [('bakker', 'heeft brood'), ('kapper', 'heeft knipbeurt'), ('visser', 'heeft vis')]
 WIL = ['wil knipbeurt', 'wil vis', 'wil brood']
+# een vakje is breed genoeg voor de langste regel («heeft knipbeurt», 15 tekens van 6,6 breed)
+VB, VH, RADIUS = 116, 46, 8
+HB, HH = VB / 2, VH / 2          # halve breedte en hoogte
+MUNT = 22                        # straal van de munt
+LOS = 5                          # ruimte tussen een pijl en het vakje waar hij begint of eindigt
 
 
-def knoop(x, y, i, r=36):
+def vak(x, y, i):
     naam, heeft = MENSEN[i]
-    return (f'<circle cx="{x}" cy="{y}" r="{r}" class="f-surface s-ink" stroke-width="1.5"/>'
+    return (f'<rect x="{x - HB:.0f}" y="{y - HH:.0f}" width="{VB}" height="{VH}" rx="{RADIUS}" class="f-surface s-ink" stroke-width="1.5"/>'
             f'<text x="{x}" y="{y - 3}" text-anchor="middle" class="lbl">{naam}</text>'
-            f'<text x="{x}" y="{y + 13}" text-anchor="middle" style="font-size:11px">{heeft}</text>')
+            f'<text x="{x}" y="{y + 13}" text-anchor="middle">{heeft}</text>')
 
 
-def pijl(x1, y1, x2, y2, r, cls, mk, extra=''):
-    d = math.hypot(x2 - x1, y2 - y1); ux, uy = (x2 - x1) / d, (y2 - y1) / d
-    a = (x1 + ux * (r + 4), y1 + uy * (r + 4)); b = (x2 - ux * (r + 6), y2 - uy * (r + 6))
-    return f'<path d="M{a[0]:.1f} {a[1]:.1f} L{b[0]:.1f} {b[1]:.1f}" class="{cls} f-none" stroke-width="1.8" marker-end="url(#{mk})"{extra}/>'
+def pijl(a, b, cls, mk, extra=''):
+    return (f'<path d="M{a[0]:.0f} {a[1]:.0f} L{b[0]:.0f} {b[1]:.0f}" class="{cls} f-none" stroke-width="1.8" '
+            f'marker-end="url(#{mk})"{extra}/>')
 
 
-def ring(ox, oy, mk, schaal=1.0):
-    """drie mensen in een driehoek; pijl van wie iets wil naar wie het heeft"""
-    pos = [(ox + 0, oy + 0), (ox + 170 * schaal, oy + 0), (ox + 85 * schaal, oy + 118)]
-    s = ''
-    for i in range(3):
-        a, b = pos[i], pos[(i + 1) % 3]
-        s += pijl(a[0], a[1], b[0], b[1], 36, 's-loss', mk, ' stroke-dasharray="6 4"')
-        mx, my = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
-        dx = {0: 0, 1: 42, 2: -42}[i]; dy = {0: -10, 1: 0, 2: 0}[i]
-        anchor = {0: 'middle', 1: 'start', 2: 'end'}[i]
-        s += f'<text x="{mx + dx:.0f}" y="{my + dy:.0f}" text-anchor="{anchor}" class="halo" style="fill:var(--loss);font-size:12px">{WIL[i]}</text>'
-    for i, (x, y) in enumerate(pos):
-        s += knoop(x, y, i)
+def wens(x, y, anker, i):
+    return f'<text x="{x:.0f}" y="{y:.0f}" text-anchor="{anker}" class="halo" style="fill:var(--loss);--fs:12px">{WIL[i]}</text>'
+
+
+def kring(links, rechts, boven, onder, mk):
+    """drie mensen in een driehoek; een pijl loopt van wie iets wil naar wie het heeft"""
+    midden = (links + rechts) / 2
+    a, b, c = (links, boven), (rechts, boven), (midden, onder)
+    streep = ' stroke-dasharray="6 4"'
+    s = pijl((a[0] + HB + LOS, boven), (b[0] - HB - LOS - 2, boven), 's-loss', mk, streep)
+    s += wens(midden, boven - HH - 9, 'middle', 0)
+    van, naar = (b[0] - 14, boven + HH + LOS), (c[0] + 36, onder - HH - LOS - 2)
+    s += pijl(van, naar, 's-loss', mk, streep)
+    s += wens((van[0] + naar[0]) / 2 + 14, (van[1] + naar[1]) / 2 + 4, 'start', 1)
+    van, naar = (c[0] - 36, onder - HH - LOS), (a[0] + 14, boven + HH + LOS + 2)
+    s += pijl(van, naar, 's-loss', mk, streep)
+    s += wens((van[0] + naar[0]) / 2 - 14, (van[1] + naar[1]) / 2 + 4, 'end', 2)
+    for i, (x, y) in enumerate((a, b, c)):
+        s += vak(x, y, i)
     return s
 
 
-def ster(cx, cy, mk, rx=96, ry=86):
-    pos = [(cx - rx, cy - ry * 0.55), (cx + rx, cy - ry * 0.55), (cx, cy + ry)]
-    s = ''
-    for i, (x, y) in enumerate(pos):
-        s += pijl(x, y, cx, cy, 36, 's-ink', mk)
-    s += f'<circle cx="{cx}" cy="{cy}" r="24" style="fill:var(--marker)" stroke="var(--ink)" stroke-width="2"/>'
-    s += f'<text x="{cx}" y="{cy + 7}" text-anchor="middle" style="font-size:20px;font-weight:700;fill:var(--on-marker)">€</text>'
-    for i, (x, y) in enumerate(pos):
-        s += knoop(x, y, i)
+def ster(links, rechts, boven, munt_y, onder, mk):
+    """dezelfde drie mensen rond één munt"""
+    midden = (links + rechts) / 2
+    s = pijl((links + 20, boven + HH + LOS), (midden - MUNT - 4, munt_y - 12), 's-ink', mk)
+    s += pijl((rechts - 20, boven + HH + LOS), (midden + MUNT + 4, munt_y - 12), 's-ink', mk)
+    s += pijl((midden, onder - HH - LOS), (midden, munt_y + MUNT + 6), 's-ink', mk)
+    s += f'<circle cx="{midden:.0f}" cy="{munt_y}" r="{MUNT}" style="fill:var(--marker)" stroke="var(--ink)" stroke-width="2"/>'
+    s += f'<text x="{midden:.0f}" y="{munt_y + 7}" text-anchor="middle" style="--fs:20px;font-weight:600;fill:var(--on-marker)">€</text>'
+    for i, (x, y) in enumerate(((links, boven), (rechts, boven), (midden, onder))):
+        s += vak(x, y, i)
     return s
+
+
+def punten(mk):
+    punt = '<marker id="{0}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="{1}"/></marker>'
+    return '<defs>' + punt.format(mk, 'f-loss') + punt.format(mk + 'g', 'f-ink') + '</defs>'
+
+
+def kop(x, y, titel, onder):
+    return f'<text x="{x}" y="{y}" class="big">{titel}</text><text x="{x}" y="{y + 18}">{onder}</text>'
 
 
 def svg(breed):
     if breed:
-        W, H, mk = 640, 262, 'rl-p'
-        s = f'<svg class="diagram breed alleen-breed" viewBox="0 0 {W} {H}" role="img" aria-label="{LABEL}">'
-        s += f'<defs><marker id="{mk}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-loss"/></marker></defs>'
-        s += '<text x="10" y="20" class="big">Zonder geld</text><text x="10" y="38" style="fill:var(--muted)">geen twee passen: niemand ruilt</text>'
-        s += ring(60, 100, mk)
-        s += '<path d="M322 30 V250" class="s-muted" stroke-dasharray="3 5"/>'
-        s += '<text x="344" y="20" class="big">Met geld</text><text x="344" y="38" style="fill:var(--muted)">iedereen verkoopt voor €, koopt met €</text>'
-        s += ster(490, 150, mk + 'g')
-        s = s.replace('</defs>', f'<marker id="{mk}g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-ink"/></marker></defs>')
+        W, H, mk = 664, 292, 'rl-p'
+        s = f'<svg class="diagram breed alleen-breed" viewBox="0 0 {W} {H}" role="img" aria-label="{LABEL}">' + punten(mk)
+        s += kop(10, 20, 'Zonder geld', 'geen twee passen: niemand ruilt')
+        s += kring(68, 250, 108, 240, mk)
+        s += f'<path d="M328 30 V{H - 12}" class="s-muted" stroke-dasharray="3 5"/>'
+        s += kop(352, 20, 'Met geld', 'iedereen verkoopt voor €, koopt met €')
+        s += ster(410, 590, 108, 170, 240, mk + 'g')
     else:
-        W, H, mk = 340, 520, 'rl-ps'
-        s = f'<svg class="diagram alleen-smal" viewBox="0 0 {W} {H}" role="img" aria-label="{LABEL}">'
-        s += f'<defs><marker id="{mk}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-loss"/></marker>'
-        s += f'<marker id="{mk}g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-ink"/></marker></defs>'
-        s += '<text x="6" y="20" class="big">Zonder geld</text><text x="6" y="38" style="fill:var(--muted)">geen twee passen: niemand ruilt</text>'
-        s += ring(85, 96, mk)
-        s += '<path d="M6 266 H334" class="s-muted" stroke-dasharray="3 5"/>'
-        s += '<text x="6" y="294" class="big">Met geld</text><text x="6" y="312" style="fill:var(--muted)">iedereen verkoopt voor €, koopt met €</text>'
-        s += ster(170, 410, mk + 'g')
+        W, H, mk = 340, 560, 'rl-ps'
+        s = f'<svg class="diagram alleen-smal" viewBox="0 0 {W} {H}" role="img" aria-label="{LABEL}">' + punten(mk)
+        s += kop(6, 20, 'Zonder geld', 'geen twee passen: niemand ruilt')
+        s += kring(64, 276, 108, 240, mk)
+        s += '<path d="M6 290 H334" class="s-muted" stroke-dasharray="3 5"/>'
+        s += kop(6, 320, 'Met geld', 'iedereen verkoopt voor €, koopt met €')
+        s += ster(64, 276, 392, 454, 524, mk + 'g')
     return s + '</svg>'
 
 

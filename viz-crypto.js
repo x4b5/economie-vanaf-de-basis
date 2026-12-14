@@ -35,7 +35,7 @@
     let modus = 'bestand', gestuurd = false, ronde = 1, raf = null, aankomst = null, tNu = 0;
     const msg = $('#dg-msg');
     const zeg = (t, kl) => { msg.className = 'melding' + (kl ? ' ' + kl : ''); msg.textContent = t; };
-    const munt = (s, x, y) => { svg('circle', { cx: x, cy: y, r: 11, style: 'fill:var(--marker)', stroke: 'var(--ink)', 'stroke-width': 1.5 }, s); svg('text', { x, y: y + 4, 'text-anchor': 'middle', class: 'lbl', style: 'font-size:11px', text: '1' }, s); };
+    const munt = (s, x, y) => { svg('circle', { cx: x, cy: y, r: 11, style: 'fill:var(--marker)', stroke: 'var(--ink)', 'stroke-width': 1.5 }, s); svg('text', { x, y: y + 4, 'text-anchor': 'middle', class: 'lbl', style: '--fs:11px', text: '1' }, s); };
     const pijl = (s, x1, y1, x2, y2, kleur, streep) => svg('path', { d: 'M' + x1 + ' ' + y1 + ' L' + x2 + ' ' + y2, style: 'stroke:' + kleur, 'stroke-width': 2.5, 'stroke-dasharray': streep ? '6 4' : null, 'marker-end': 'url(#dg-pijl)', class: 'f-none' }, s);
     const defs = s => { const d = svg('defs', {}, s); const m = svg('marker', { id: 'dg-pijl', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 6, markerHeight: 6, orient: 'auto-start-reverse' }, d); svg('path', { d: 'M0 0 L10 5 L0 10 z', class: 'f-ink' }, m); };
 
@@ -104,7 +104,7 @@
           const kl = weet ? (a.wie === 'b' ? 'var(--b)' : 'var(--a)') : 'var(--surface)';
           if (weet) a.wie === 'b' ? nb++ : nc++;
           svg('circle', { cx: x, cy: y, r: 17, style: 'fill:' + kl, stroke: 'var(--ink)', 'stroke-width': 1.5 }, s);
-          svg('text', { x, y: y + 4, 'text-anchor': 'middle', class: 'lbl', style: 'font-size:13px;font-weight:700;fill:' + (weet ? 'var(--surface)' : 'var(--muted)'), text: weet ? (a.wie === 'b' ? 'B' : 'C') : '?' }, s);
+          svg('text', { x, y: y + 4, 'text-anchor': 'middle', class: 'lbl', style: '--fs:13px;font-weight:600;fill:' + (weet ? 'var(--surface)' : 'var(--muted)'), text: weet ? (a.wie === 'b' ? 'B' : 'C') : '?' }, s);
         }
         svg('text', { x: 10, y: H - 8, class: 'axl', style: 'fill:var(--b)', text: (nauw ? 'Bob: ' : 'kasboek zegt Bob: ') + nb }, s);
         svg('text', { x: W - 10, y: H - 8, 'text-anchor': 'end', class: 'axl', style: 'fill:var(--a)', text: (nauw ? 'Carla: ' : 'kasboek zegt Carla: ') + nc }, s);
@@ -210,7 +210,7 @@
     const toonBlok = n => { blok.innerHTML = '<span class="lbl-k">Het blok</span>' + KOP.replace(/&/g, '&amp;') + '<b>' + n + '</b>'; };
     const toonHash = (h, d) => {
       let nul = 0; while (nul < h.length && h[nul] === '0') nul++;
-      uit.innerHTML = '<span class="lbl-k">Hash</span><span class="' + (nul >= d ? 'nonce-ok' : '') + '" style="font-weight:700">' + h.slice(0, nul) + '</span>' + h.slice(nul);
+      uit.innerHTML = '<span class="lbl-k">Hash</span><span class="' + (nul >= d ? 'nonce-ok' : '') + '" style="font-weight:600">' + h.slice(0, nul) + '</span>' + h.slice(nul);
     };
     function stop() { if (raf) cancelAnimationFrame(raf); raf = null; knop.textContent = 'Zoek de nonce'; }
     function frame() {
