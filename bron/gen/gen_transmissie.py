@@ -12,7 +12,7 @@ def doos(x, y, w, h, i, accent):
     kl = 'style="fill:var(--on-marker)"' if accent else ''
     return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="7" {stijl}/>'
             f'<text x="{x + w / 2}" y="{y + h / 2 - 4}" text-anchor="middle" class="lbl" {kl}>{a}</text>'
-            f'<text x="{x + w / 2}" y="{y + h / 2 + 13}" text-anchor="middle" style="font-size:11.5px{";fill:var(--on-marker)" if accent else ""}">{b}</text>')
+            f'<text x="{x + w / 2}" y="{y + h / 2 + 13}" text-anchor="middle" style="--fs:11.5px{";fill:var(--on-marker)" if accent else ""}">{b}</text>')
 
 
 def breed():
@@ -40,7 +40,7 @@ def smal():
         if i < 4:
             s += f'<path d="M{x + w / 2} {y + h + 1} V{y + h + g - 2}" class="s-ink" stroke-width="1.5" marker-end="url(#tr-ps)"/>'
     s += f'<path d="M26 8 V{H - 8}" class="s-muted" stroke-width="1.5" marker-end="url(#tr-ps)"/>'
-    s += f'<text x="12" y="{H / 2}" text-anchor="middle" transform="rotate(-90 12 {H / 2})" style="fill:var(--muted);font-size:11px">een jaar of langer</text>'
+    s += f'<text x="12" y="{H / 2}" text-anchor="middle" transform="rotate(-90 12 {H / 2})" style="fill:var(--muted);--fs:11px">een jaar of langer</text>'
     return s + '</svg>'
 
 

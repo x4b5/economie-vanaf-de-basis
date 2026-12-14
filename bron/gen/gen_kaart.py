@@ -39,7 +39,7 @@ def svg(W, cls, mk, smal):
         s += pijl(24 + w + 6, 70 + h / 2 + 10, cx - 46, cy - 18, mk) + pijl(W - 24 - w - 6, 70 + h / 2 + 10, cx + 46, cy - 18, mk)
         s += pijl(24 + w + 6, H - 24 - h / 2 - 10, cx - 46, cy + 18, mk) + pijl(W - 24 - w - 6, H - 24 - h / 2 - 10, cx + 46, cy + 18, mk)
         s += f'<circle cx="{cx}" cy="{cy}" r="40" style="fill:var(--marker)" stroke="var(--ink)" stroke-width="2"/>'
-        s += f'<text x="{cx}" y="{cy + 6}" text-anchor="middle" class="lbl" style="font-weight:700;font-size:17px;fill:var(--on-marker)">Jij</text>'
+        s += f'<text x="{cx}" y="{cy + 6}" text-anchor="middle" class="lbl" style="font-weight:700;--fs:17px;fill:var(--on-marker)">Jij</text>'
         return s + '</svg>'
     w, h, g = W - 40, 84, 14
     H = 64 + 74 + 4 * (h + g) + 10

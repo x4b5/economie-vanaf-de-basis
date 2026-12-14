@@ -11,5 +11,9 @@ def diagram(m):
     pad = os.path.join(hier, 'diagram', m.group(1) + '.svg')
     return open(pad, encoding='utf-8').read().rstrip('\n') if os.path.exists(pad) else m.group(0)
 html = re.sub(r'<!-- DIAGRAM-([a-z0-9-]+) -->', diagram, html)
+# een tekening die niet is ingevuld mag nooit stil in de pagina blijven staan
+over = sorted(set(re.findall(r'<!-- DIAGRAM-[^>]*-->', html)))
+if over:
+    raise SystemExit('Niet gebouwd. Tekening ontbreekt of naam klopt niet (alleen kleine letters): ' + ', '.join(over))
 open(os.path.join(hier, '..', 'index.html'), 'w', encoding='utf-8').write(html)
 print(len(delen), 'hoofdstukken,', len(html) // 1024, 'kB')
