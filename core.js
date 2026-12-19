@@ -183,7 +183,7 @@
     kopjes = [];
     const link = $('[data-nav="' + v + '"]');
     if (!link) return;
-    const doelen = $$(':scope > h2, :scope > figure.lab > .lab-head > h2, :scope > .quiz', views[v]).map(k =>
+    const doelen = $$(':scope > h2, :scope > .voorbeeld > h2, :scope > figure.lab > .lab-head > h2, :scope > .quiz', views[v]).map(k =>
       k.classList.contains('quiz') ? { el: k, tekst: 'Toets jezelf' }
         : k.closest('.lab-head') ? { el: k.closest('figure'), tekst: k.textContent, lab: true } : { el: k, tekst: k.textContent });
     if (doelen.length < 2) return;
