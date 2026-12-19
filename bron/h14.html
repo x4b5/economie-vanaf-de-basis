@@ -31,6 +31,16 @@
   <p>Een <span class="mark">blockchain</span> zet de betalingen in blokken: bladzijden van het kasboek. Elk blok bevat drie dingen: een paar betalingen, de hash van het vorige blok, en zijn eigen hash, berekend over alles wat erin staat. Omdat de hash van het vorige blok erin staat, hangt elk blok vast aan het vorige. Zo ontstaat een ketting: een <i>chain</i> van <i>blocks</i>.</p>
   <p>Verandert iemand een betaling in blok 2, dan krijgt blok 2 een andere hash. Maar blok 3 verwijst nog naar de oude hash. De ketting is gebroken, en iedereen die controleert, ziet het meteen. Je hoeft niet elke regel te vergelijken: alleen de laatste hash.</p>
 
+  <section class="block voorbeeld" aria-labelledby="vb-ketting">
+    <p class="vb-tag">Uit het leven</p>
+    <h2 id="vb-ketting">Drie blokken, met echte hashes</h2>
+    <p>Hieronder staan drie blokken met elk één betaling. De hashes zijn echt uitgerekend met SHA-256, over het bloknummer, de hash van het vorige blok en de betaling. Je ziet alleen de eerste acht tekens.</p>
+    <div class="vb-tekening">
+      <!-- DIAGRAM-vb-ketting -->
+    </div>
+    <p class="vb-les"><b>Wat je hier ziet.</b> Carla wil dat het lijkt alsof Bob haar 20 betaalde in plaats van 2. Ze past blok 2 aan, en de hash van dat blok verandert van de15643e in c6f2777b. Blok 3 verwijst nog naar de oude hash, dus iedereen ziet meteen dat er geknoeid is. Om dat te verbergen moet Carla ook blok 3 opnieuw uitrekenen, en alle blokken daarna.</p>
+  </section>
+
   <aside class="block analogie"><h2>Vergelijk het met</h2>
     <p>Een schrift waarin je onderaan elke bladzijde een zegel zet dat afhangt van alles op die bladzijde én van het zegel van de vorige. Scheur je een bladzijde uit en vervang je hem, dan past het zegel niet meer bij de volgende bladzijde, en die niet meer bij de bladzijde daarna.</p></aside>
 

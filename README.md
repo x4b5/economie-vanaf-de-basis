@@ -8,7 +8,7 @@ van ruilhandel en inflatie tot indexfondsen, blockchain, box 3 en de hypotheek. 
 De site legt uit hoe het werkt. Het is **geen beleggingsadvies** en hij zegt nergens wat jij met je geld moet doen.
 
 Elk hoofdstuk heeft dezelfde opbouw. Het begint met het probleem waarvoor het idee de oplossing is. Daarna komen het idee in gewone taal,
-een vergelijking uit het dagelijks leven, een interactief lab met een opdracht (en een uitklapbaar antwoord) en een korte toets.
+een uitgewerkt voorbeeld *uit het leven* met echte bedragen en een tekening, een vergelijking uit het dagelijks leven, een interactief lab met een opdracht (en een uitklapbaar antwoord) en een korte toets.
 Wie de rekensom wil zien, klapt het blok *De formule erachter* open.
 
 ## Wat je zelf kunt proberen
@@ -60,7 +60,7 @@ GitHub de bestanden ongewijzigd.
 ## De tekst aanpassen
 
 De hoofdstukken staan los in `bron/h01.html` tot en met `bron/h21.html`, de omlijsting in `bron/basis.html`.
-De vaste diagrammen worden gemaakt door de scripts in `bron/gen/` en komen in `bron/diagram/` terecht.
+De vaste diagrammen worden gemaakt door de scripts in `bron/gen/` en komen in `bron/diagram/` terecht. De tekeningen bij de voorbeelden *uit het leven* (`vb-*.svg`) komen allemaal uit `bron/gen/gen_voorbeelden.py`.
 Na een wijziging bouw je `index.html` opnieuw:
 
 ```bash
