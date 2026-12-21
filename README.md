@@ -7,8 +7,8 @@ van ruilhandel en inflatie tot indexfondsen, blockchain, box 3 en de hypotheek. 
 
 De site legt uit hoe het werkt. Het is **geen beleggingsadvies** en hij zegt nergens wat jij met je geld moet doen.
 
-Elk hoofdstuk heeft dezelfde opbouw. Het begint met het probleem waarvoor het idee de oplossing is. Daarna komen het idee in gewone taal,
-een uitgewerkt voorbeeld *uit het leven* met echte bedragen en een tekening, een vergelijking uit het dagelijks leven, een interactief lab met een opdracht (en een uitklapbaar antwoord) en een korte toets.
+Elk hoofdstuk heeft dezelfde opbouw. Het begint met het probleem waarvoor het idee de oplossing is. Daarna komen het idee in gewone taal, het verhaal van hoe het zo gekomen is (*Hoe het zo gekomen is*: van de VOC in 1602 tot het Kerstarrest over box 3),
+een uitgewerkt voorbeeld *uit het leven* met echte bedragen en een tekening, een vergelijking uit het dagelijks leven, een interactief lab met een opdracht (en een uitklapbaar antwoord), een kaartje *Wist je dat?* met een verrassend feitje en een korte toets.
 Wie de rekensom wil zien, klapt het blok *De formule erachter* open.
 
 ## Wat je zelf kunt proberen
@@ -20,7 +20,7 @@ Wie de rekensom wil zien, klapt het blok *De formule erachter* open.
 | 3 · Crypto en blockchain | een kasboek bij één bank tegenover een netwerk, een echte hashmachine (SHA-256), een ketting van blokken die je kunt vervalsen, zelf een nonce zoeken, een 51%-race, rode vlaggen van oplichting herkennen |
 | 4 · Nederlandse praktijk | sparen of beleggen per tijdshorizon, je box 3-belasting uitrekenen, hoeveel werkenden één AOW'er dragen, annuïteit tegenover lineair aflossen |
 
-Het slothoofdstuk zet alles op één kaart. Je koppelt er problemen aan hun oplossing en ziet hoe de hoofdstukken op elkaar ingrijpen.
+Het slothoofdstuk zet alles op één kaart. Je koppelt er problemen aan hun oplossing en ziet hoe de hoofdstukken op elkaar ingrijpen. Een tijdlijn zet alle verhalen uit de geschiedenis op een rij.
 Verder ontkracht het acht veelgehoorde mythes, zet het sparen, beleggen en crypto naast elkaar en zet het alle samenvattingen op een rij als spiekbriefje.
 Je vindt er ook bronnen om verder te leren, een woordenlijst en een herhaaltoets waarin vragen die je eerder fout had vaker terugkomen.
 

@@ -29,6 +29,13 @@
   <p>Over de hele wereld zoeken gespecialiseerde computers tegelijk naar de volgende nonce. Wie als eerste een goede vindt, stuurt zijn blok rond, en de rest controleert het en bouwt erop verder. De winnaar krijgt een beloning: een aantal nieuwe bitcoins plus de transactiekosten van de betalingen in het blok. Zo komen nieuwe munten in omloop, net zoals bij een goudmijn; vandaar de naam mining.</p>
   <p>De moeilijkheid past zich elke twee weken aan, zodat er gemiddeld elke tien minuten een blok wordt gevonden, hoeveel computers er ook meedoen. De beloning per blok halveert ongeveer elke vier jaar. Sinds april 2024 is die 3,125 bitcoin. Daardoor komen er nooit meer dan 21 miljoen bitcoins.</p>
 
+  <aside class="block geschiedenis" aria-labelledby="gs-mining">
+    <div class="gs-kop"><p class="gs-jaar">1997</p><p class="gs-tag">Hoe het zo gekomen is</p><h2 id="gs-mining">Een rekenpuzzel tegen spam</h2></div>
+    <p>Proof of work werd niet voor geld bedacht, maar tegen spam. In 1992 kwamen de onderzoekers Cynthia Dwork en Moni Naor op het idee: laat de computer van de afzender voor elke mail eerst een kleine rekenpuzzel oplossen. Voor één mail is dat een fractie van een seconde. Voor een miljoen spammails is het onbetaalbaar.</p>
+    <p>In 1997 maakte de Britse cryptograaf Adam Back er <b>Hashcash</b> van: zoek een getal waarmee de hash van je bericht met een rij nullen begint. Dat is de nonce-puzzel uit het lab. Wie de puzzel heeft opgelost, kan dat met één hash bewijzen. Het plan voor bitcoin noemt Hashcash als bron.</p>
+    <p class="gs-brug">Knoeien zo duur maken dat het niet loont: dat was tegen spam al het doel. Bitcoin gebruikte hetzelfde trucje om een kasboek te beschermen.</p>
+  </aside>
+
   <section class="block voorbeeld" aria-labelledby="vb-nullen">
     <p class="vb-tag">Uit het leven</p>
     <h2 id="vb-nullen">Hoe lang zoekt jouw laptop?</h2>
@@ -77,6 +84,11 @@
     <p class="mono">kans = (q / p)^(z + 1) als q &lt; p, en anders 1</p>
     <p>Met q = 0,3 en z = 6: (0,3 / 0,7)⁷ ≈ 0,003. Dit is dezelfde wiskunde als die van een gokker die tegen een casino speelt.</p>
   </div></details>
+
+  <aside class="weetje" aria-label="Wist je dat?"><div>
+    <p class="wj-tag">Wist je dat?</p>
+    <p>Op 22 mei 2010 betaalde de Amerikaanse programmeur Laszlo Hanyecz 10.000 bitcoin voor twee pizza’s, toen zo’n 41 dollar. Bij latere koersen waren die bitcoins honderden miljoenen dollars waard. Dezelfde Hanyecz was een van de eersten, waarschijnlijk de allereerste, die bitcoin minede met de videokaart van zijn computer in plaats van met de processor.</p>
+  </div></aside>
 
   <div class="block onthoud"><h2>Dit weet je nu</h2><ul>
     <li>Proof of work: een blok telt pas als je door gokken een nonce vindt waarbij de hash met genoeg nullen begint. Vinden is zwaar, controleren is makkelijk.</li>
