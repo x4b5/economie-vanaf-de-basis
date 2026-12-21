@@ -31,6 +31,13 @@
   <p>Een <span class="mark">blockchain</span> zet de betalingen in blokken: bladzijden van het kasboek. Elk blok bevat drie dingen: een paar betalingen, de hash van het vorige blok, en zijn eigen hash, berekend over alles wat erin staat. Omdat de hash van het vorige blok erin staat, hangt elk blok vast aan het vorige. Zo ontstaat een ketting: een <i>chain</i> van <i>blocks</i>.</p>
   <p>Verandert iemand een betaling in blok 2, dan krijgt blok 2 een andere hash. Maar blok 3 verwijst nog naar de oude hash. De ketting is gebroken, en iedereen die controleert, ziet het meteen. Je hoeft niet elke regel te vergelijken: alleen de laatste hash.</p>
 
+  <aside class="block geschiedenis" aria-labelledby="gs-blockchain">
+    <div class="gs-kop"><p class="gs-jaar">1991</p><p class="gs-tag">Hoe het zo gekomen is</p><h2 id="gs-blockchain">De oudste blockchain staat in de krant</h2></div>
+    <p>In 1991 wilden de onderzoekers Stuart Haber en Scott Stornetta een probleem oplossen: hoe bewijs je dat een digitaal document op een bepaalde dag al bestond en sindsdien niet is veranderd? Hun idee: maak van elk document een hash en reken die mee in de hash van het volgende document. Zo ontstaat een ketting. Wie één schakel verandert, breekt alle schakels erna.</p>
+    <p>Om te zorgen dat niemand de hele ketting stiekem opnieuw kon uitrekenen, liet hun bedrijf vanaf 1995 elke week de nieuwste hash afdrukken tussen de kleine advertenties van The New York Times. Een krant die in duizenden bibliotheken ligt, kan niemand achteraf veranderen. Satoshi Nakamoto noemde drie artikelen van Haber en Stornetta in het plan voor bitcoin.</p>
+    <p class="gs-brug">Het zegel onderaan elke bladzijde uit de vergelijking verderop is dus ouder dan bitcoin. Nieuw was dat bitcoin er een kasboek van maakte.</p>
+  </aside>
+
   <section class="block voorbeeld" aria-labelledby="vb-ketting">
     <p class="vb-tag">Uit het leven</p>
     <h2 id="vb-ketting">Drie blokken, met echte hashes</h2>
@@ -67,6 +74,11 @@
     <p class="mono">hashₙ = SHA-256( n | hashₙ₋₁ | betalingen )</p>
     <p>Daardoor hangt hashₙ af van alle blokken ervoor. De hash heeft 2²⁵⁶ mogelijke waarden: een getal met 78 cijfers. Twee verschillende teksten met dezelfde hash vinden, is in de praktijk onmogelijk.</p>
   </div></details>
+
+  <aside class="weetje" aria-label="Wist je dat?"><div>
+    <p class="wj-tag">Wist je dat?</p>
+    <p>In het allereerste blok van bitcoin, van 3 januari 2009, staat een krantenkop: ‘The Times 03/Jan/2009 Chancellor on brink of second bailout for banks’. De Britse minister van Financiën stond op het punt banken voor de tweede keer te redden. De kop bewijst dat het blok niet van vóór die dag is. Veel mensen lezen er ook een sneer naar de banken in, al heeft Satoshi dat nooit gezegd.</p>
+  </div></aside>
 
   <div class="block onthoud"><h2>Dit weet je nu</h2><ul>
     <li>Een hash is een vingerafdruk van tekst: altijd even lang, bij één letter verschil totaal anders, en niet terug te rekenen.</li>
