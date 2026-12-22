@@ -54,18 +54,45 @@
 <!-- ======================= START ======================= -->
 <noscript><p class="melding fout" style="margin:16px">Deze site heeft JavaScript nodig voor de hoofdstukken, de labs en de toetsen. Zet JavaScript aan om verder te lezen.</p></noscript>
 <section class="view" data-view="start">
-  <div class="hero">
-    <div class="hero-tekst">
+  <div class="reis">
+    <div class="reis-beeld" data-toneel="geld"><div class="toneel-vak" aria-hidden="true"></div></div>
+    <div class="reis-stappen">
+      <div class="reis-stap hero" data-scene="geld"><div class="reis-tekst">
       <p class="kicker">21 hoofdstukken · geen voorkennis nodig</p>
       <h1>Geld is een <em>afspraak</em> die iedereen nakomt.</h1>
       <p class="lede">Vanuit dat ene idee bouw je hier stap voor stap op. Van ruilhandel en prijzen tot rente, banken, aandelen, crypto en je eigen pensioen.</p>
-      <div class="row"><a class="btn primair" href="#geld" id="start-knop">Begin bij hoofdstuk 1</a></div>
-    </div>
-    <div class="hero-viz">
-      <div id="hero-viz"></div>
-      <p>Eén munt gaat de kring rond. Elke stap is een ruil: de munt gaat de ene kant op, het product de andere. Zonder munt moest elke ruil precies passen. Waarom dat zo lastig is, lees je in hoofdstuk 1.</p>
+      <div class="row"><a class="btn primair" href="#geld" id="start-knop">Begin bij hoofdstuk 1</a><button class="btn" type="button" id="naar-leerpad">Bekijk het leerpad</button></div>
+      </div></div>
+      <section class="reis-stap" data-scene="prijzen"><div class="reis-tekst">
+        <h2>Een prijs is een ontmoeting</h2>
+        <p>Kopers willen weinig betalen, verkopers willen veel vangen. Waar hun lijnen elkaar kruisen, wordt er gehandeld.</p>
+        <a href="#prijzen">Hoofdstuk 2: vraag en aanbod</a>
+      </div></section>
+      <section class="reis-stap" data-scene="banken"><div class="reis-tekst">
+        <h2>Banken maken er geld bij</h2>
+        <p>Het meeste geld is nooit gedrukt. Het ontstaat op het moment dat een bank iemand een lening geeft.</p>
+        <a href="#banken">Hoofdstuk 5: hoe banken geld maken</a>
+      </div></section>
+      <section class="reis-stap" data-scene="rente-op-rente"><div class="reis-tekst">
+        <h2>Tijd laat groei groeien</h2>
+        <p>Rendement kan zelf ook weer rendement opleveren. In het begin zie je er weinig van, aan het eind het meest. Zeker is het niet: koersen dalen ook.</p>
+        <a href="#rente-op-rente">Hoofdstuk 10: rente-op-rente</a>
+      </div></section>
+      <section class="reis-stap" data-scene="blockchain"><div class="reis-tekst">
+        <h2>Kan het ook zonder bank?</h2>
+        <p>Een blockchain is een kasboek dat iedereen samen bijhoudt. Elke bladzijde zit vast aan de vorige, zodat vervalsen opvalt.</p>
+        <a href="#blockchain">Hoofdstuk 14: de blockchain</a>
+      </div></section>
+      <section class="reis-stap" data-scene="lenen"><div class="reis-tekst">
+        <h2>En dan je eigen geld</h2>
+        <p>Sparen of beleggen, box 3, pensioen en een huis kopen. Het laatste deel gaat over hoe het in Nederland werkt.</p>
+        <a href="#sparen-beleggen">Hoofdstuk 17: sparen of beleggen?</a>
+      </div></section>
     </div>
   </div>
+
+  <h2 id="leerpad-kop" tabindex="-1">Het leerpad</h2>
+  <div class="route" id="route"></div>
 
   <h2>Zo is elk hoofdstuk opgebouwd</h2>
   <ol class="recept">
@@ -81,9 +108,6 @@
   <p>Elk hoofdstuk heeft ook een kaartje <b>Wist je dat?</b> met een verrassend feitje. Dat is voor de lol: het komt niet terug in de toets.</p>
   <div class="block let-op"><h2>Uitleg, geen advies</h2>
     <p>Deze site legt uit hoe geld, beleggen en crypto werken. Hij zegt niet wat jij met je geld moet doen. De bedragen en koersen in de labs zijn verzonnen voorbeelden, geen voorspellingen. Regels voor belasting en pensioen veranderen; waar ze genoemd worden, staat erbij van wanneer ze zijn.</p></div>
-
-  <h2>Het leerpad</h2>
-  <div class="route" id="route"></div>
 </section>
 
 <!-- HOOFDSTUKKEN -->
@@ -92,6 +116,8 @@
 </div>
 <script src="quiz.js"></script>
 <script src="core.js"></script>
+<script src="toneel.js"></script>
+<script src="scenes.js"></script>
 <script src="viz-geld.js"></script>
 <script src="viz-beleggen.js"></script>
 <script src="viz-crypto.js"></script>
