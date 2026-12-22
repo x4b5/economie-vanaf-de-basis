@@ -68,6 +68,7 @@ GitHub de bestanden ongewijzigd.
 | `viz-geld.js`, `viz-beleggen.js`, `viz-crypto.js`, `viz-praktijk.js` | De labs van deel 1 tot en met 4 |
 | `meester.js` | De meesterproef in het slothoofdstuk |
 | `sw.js`, `manifest.webmanifest` | Offline gebruik en installeren als app |
+| `foto/` | De foto's bij *Hoe het zo gekomen is*, van Wikimedia Commons. Maker en licentie staan in het onderschrift en moeten daar blijven staan |
 | `favicon.svg`, `icon-*.png`, `og.png` | Pictogrammen en deelafbeelding |
 
 ## De tekst aanpassen
