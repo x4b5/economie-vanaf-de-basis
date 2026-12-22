@@ -12,13 +12,13 @@
     const N = GOED.length, PRIJS = 10, MAX = 400;
     const STANDAARD = [1, 0, 3, 4, 5, 6, 7, 2]; // één paar dat elkaar zoekt, en een kring van zes
     const nauw = smal(), W = nauw ? 340 : 560, H = nauw ? 400 : 340, cx = W / 2, cy = H / 2;
-    const rx = nauw ? 118 : 210, ry = nauw ? 150 : 118, bw = nauw ? 92 : 104;
+    const rx = nauw ? 118 : 210, ry = nauw ? 150 : 118, bw = nauw ? 82 : 104;
     const s = svg('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'plot', role: 'img', 'aria-label': 'Acht handelaren in een kring, elk met wat ze hebben en wat ze willen. Lijnen tonen wie elkaar tegenkomt.' }, $('#ruil-plot'));
     const pos = GOED.map((g, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / N; return [cx + rx * Math.cos(a), cy + ry * Math.sin(a)]; });
     const lijnen = svg('g', {}, s);
     const kaart = pos.map(p => {
       const g = svg('g', {}, s);
-      const r = svg('rect', { x: p[0] - bw / 2, y: p[1] - 30, width: bw, height: 60, rx: 7, class: 'f-surface s-ink', 'stroke-width': 1.5 }, g);
+      const r = svg('rect', { x: p[0] - bw / 2, y: p[1] - 30, width: bw, height: 60, class: 'f-surface s-ink', 'stroke-width': 1.5 }, g);
       const t1 = svg('text', { x: p[0], y: p[1] - 11, 'text-anchor': 'middle', class: 'lbl' }, g);
       const t2 = svg('text', { x: p[0], y: p[1] + 6, 'text-anchor': 'middle', style: '--fs:12px' }, g);
       const t3 = svg('text', { x: p[0], y: p[1] + 22, 'text-anchor': 'middle', class: 'axl' }, g);
@@ -241,7 +241,7 @@
       let d = '';
       rente.forEach((r, i) => { d += (i ? ' L' : 'M') + P.sx(i) + ' ' + P.sy(r) + ' L' + P.sx(i + 1) + ' ' + P.sy(r); });
       if (d) svg('path', { d, class: 's-ink f-none', 'stroke-width': 2 }, P.s);
-      if (t < N) svg('path', { d: 'M' + P.sx(t) + ' ' + P.sy(nu) + ' L' + P.sx(t + 1) + ' ' + P.sy(nu), class: 's-ink f-none', 'stroke-width': 2, 'stroke-dasharray': '4 3' }, P.s);
+      if (t < N) svg('path', { d: 'M' + P.sx(t) + ' ' + P.sy(nu) + ' L' + P.sx(t + 1) + ' ' + P.sy(nu), class: 's-ink f-none', 'stroke-width': 2, opacity: 0.5 }, P.s);
       [['infl', 'loss'], ['groei', 'a']].forEach(([k, kl]) => {
         svg('path', { d: u.map((x, i) => (i ? 'L' : 'M') + P.sx(i).toFixed(1) + ' ' + P.sy(Math.max(-3, Math.min(10, x[k]))).toFixed(1)).join(' '), class: 's-' + kl + ' f-none', 'stroke-width': 2.5 }, P.s);
         u.forEach((x, i) => { if (x.groei < 0 && k === 'groei') svg('circle', { cx: P.sx(i), cy: P.sy(x.groei), r: 4, class: 'f-loss' }, P.s); });
@@ -334,7 +334,7 @@
     const stip = [];
     for (let i = 0; i < N; i++) {
       const x = 20 + dx * (i % kol) + dx / 2, y = 20 + dy * Math.floor(i / kol) + 10;
-      stip.push(svg(GROOT.includes(i) ? 'rect' : 'circle', GROOT.includes(i) ? { x: x - 8, y: y - 8, width: 16, height: 16, rx: 3 } : { cx: x, cy: y, r: 8 }, s));
+      stip.push(svg(GROOT.includes(i) ? 'rect' : 'circle', GROOT.includes(i) ? { x: x - 8, y: y - 8, width: 16, height: 16 } : { cx: x, cy: y, r: 8 }, s));
     }
     const kasLijn = svg('text', { x: 20, y: H - 8, class: 'axl' }, s);
     let weg;
@@ -429,11 +429,11 @@
     const s = svg('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'plot', role: 'img', 'aria-label': 'Twintig beleggers als staafjes naar hoeveel eigen geld ze inlegden, en een balk met hoe ver de prijs is gezakt.' }, $('#ket-plot'));
     const bw = (W - 40) / N;
     svg('text', { x: 20, y: 16, class: 'axl', text: 'eigen geld per belegger' }, s);
-    const staaf = Array.from({ length: N }, (x, i) => svg('rect', { x: 20 + i * bw + 2, width: bw - 4, rx: 2 }, s));
+    const staaf = Array.from({ length: N }, (x, i) => svg('rect', { x: 20 + i * bw + 2, width: bw - 4 }, s));
     svg('line', { x1: 14, x2: W - 14, y1: voet, y2: voet, class: 's-ink', 'stroke-width': 1.5 }, s);
     svg('text', { x: 20, y: 206, class: 'axl', text: 'prijsdaling' }, s);
-    svg('rect', { x: 20, y: 214, width: W - 40, height: 22, rx: 4, class: 'f-surface s-ink', 'stroke-width': 1.5 }, s);
-    const balk = svg('rect', { x: 20, y: 214, height: 22, rx: 4, class: 'f-loss' }, s);
+    svg('rect', { x: 20, y: 214, width: W - 40, height: 22, class: 'f-surface s-ink', 'stroke-width': 1.5 }, s);
+    const balk = svg('rect', { x: 20, y: 214, height: 22, class: 'f-loss' }, s);
     [0, 10, 20, 30].forEach(v => { svg('text', { x: 20 + v / 30 * (W - 40), y: 254, 'text-anchor': v ? (v === 30 ? 'end' : 'middle') : 'start', class: 'axl', text: (v ? '−' : '') + v + '%' }, s); });
     const lo = svg('text', { 'text-anchor': 'middle', class: 'axl' }, s), hi = svg('text', { 'text-anchor': 'middle', class: 'axl' }, s);
     function teken() {

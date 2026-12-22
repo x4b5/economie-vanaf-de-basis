@@ -9,6 +9,8 @@ import os
 
 HIER = os.path.join(os.path.dirname(__file__), '..', 'diagram')
 BREED, SMAL = 640, 340
+# lichte vlakken krijgen een arcering uit stijl/plaat.js, per soort een andere
+LICHT = {'a': 'licht', 'muted': 'vlak', 'loss': 'half', 'good': 'accent', 'b': 'accent'}
 TEKEN = {'lbl': 7.0, 'mono': 6.7, 'big': 8.2}   # geschatte breedte van één teken, voor het afbreken van regels
 
 
@@ -58,8 +60,9 @@ def legenda(items, W, y):
         b = 26 + len(t) * 7.0
         if x + b > W - 4 and x > 6:
             x, y = 6, y + 20
-        s += blokje(x, y - 10, 14, 12, k, stijl)
-        s += tekst(x + 20, y, t, None)
+        if k:
+            s += blokje(x, y - 10, 14, 12, k, stijl)
+        s += tekst(x + (20 if k else 0), y, t, None)
         x += b + 16
     return s, y + 10
 
@@ -68,7 +71,7 @@ def blokje(x, y, w, h, k, stijl='vol'):
     if w <= 0:
         return ''
     if stijl == 'licht':
-        return (f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" style="fill:{kleur(k)}" opacity=".28"/>'
+        return (f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" style="fill:url(#ets-{LICHT.get(k, 'licht')})"/>'
                 f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" class="f-none" style="stroke:{kleur(k)}" stroke-width="1"/>')
     if stijl == 'leeg':
         return (f'<rect x="{x + .75:.1f}" y="{y + .75:.1f}" width="{max(0, w - 1.5):.1f}" height="{h - 1.5:.1f}" class="f-none" '
@@ -101,8 +104,8 @@ def paneel_regels(p, binnen):
 
 def teken_paneel(x, y, w, h, p, regels):
     k = p.get('kleur', 'a')
-    s = f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="6" class="f-surface" style="stroke:{kleur(p.get("rand", "line"))}" stroke-width="1.5"/>'
-    s += f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="5" rx="2.5" style="fill:{kleur(k)}"/>'
+    s = f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" class="f-surface" style="stroke:{kleur(p.get("rand", "line"))}" stroke-width="1.5"/>'
+    s += f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="5" style="fill:{kleur(k)}"/>'
     yy = y + 10
     for soort, t, hh in regels:
         yy += hh
@@ -264,7 +267,7 @@ def tabel(koppen, rijen, W, smal, y0):
             s += f'<path d="M6 {y:.1f} H{W - 6}" class="s-muted" stroke-width=".8"/>'
             for i, c in enumerate(cellen):
                 if i:
-                    s += f'<rect x="{xs[i] + 6:.1f}" y="{y + 6:.1f}" width="4" height="{h - 12:.1f}" rx="2" style="fill:{kleur(rij[i][1])}"/>'
+                    s += f'<rect x="{xs[i] + 6:.1f}" y="{y + 6:.1f}" width="4" height="{h - 12:.1f}" style="fill:{kleur(rij[i][1])}"/>'
                 for j, t in enumerate(c):
                     s += tekst(xs[i] + (16 if i else 0), y + 20 + j * 16, t, 'lbl', stijl='font-weight:600' if i == 0 else '')
             y += h
@@ -278,8 +281,8 @@ def tabel(koppen, rijen, W, smal, y0):
         h = max(len(c) for c in cellen) * 16 + 28
         for i in (1, 2):
             x = 6 + (i - 1) * (cw + 8)
-            s += f'<rect x="{x:.1f}" y="{y:.1f}" width="{cw:.1f}" height="{h:.1f}" rx="5" class="f-surface" style="stroke:var(--line)" stroke-width="1.2"/>'
-            s += f'<rect x="{x + 6:.1f}" y="{y + 6:.1f}" width="4" height="{h - 12:.1f}" rx="2" style="fill:{kleur(rij[i][1])}"/>'
+            s += f'<rect x="{x:.1f}" y="{y:.1f}" width="{cw:.1f}" height="{h:.1f}" class="f-surface" style="stroke:var(--line)" stroke-width="1.2"/>'
+            s += f'<rect x="{x + 6:.1f}" y="{y + 6:.1f}" width="4" height="{h - 12:.1f}" style="fill:{kleur(rij[i][1])}"/>'
             s += tekst(x + 16, y + 17, koppen[i].lower(), None, stijl='--fs:10.5px')
             for j, t in enumerate(cellen[i - 1]):
                 s += tekst(x + 16, y + 34 + j * 16, t, 'lbl')
@@ -460,13 +463,13 @@ def _spreid(W, smal, mk, y):
     def raster(x, yy, groot):
         t = ''
         if groot:
-            t += f'<rect x="{x}" y="{yy}" width="150" height="150" rx="4" style="fill:var(--loss)"/>'
+            t += f'<rect x="{x}" y="{yy}" width="150" height="150" style="fill:var(--loss)"/>'
             t += tekst(x + 75, yy + 82, 'failliet', 'lbl', 'middle', 'fill:var(--surface);font-weight:600')
             return t
         for i in range(100):
             r, c = divmod(i, 10)
             k = 'loss' if i == 37 else 'a'
-            t += f'<rect x="{x + c * 15}" y="{yy + r * 15}" width="13" height="13" rx="2" style="fill:var(--{k})" {"" if k == "loss" else 'opacity=".55"'}/>'
+            t += f'<rect x="{x + c * 15}" y="{yy + r * 15}" width="13" height="13" style="fill:var(--{k})" {"" if k == "loss" else 'opacity=".55"'}/>'
         return t
     vakken = [('Wim: alles in één bedrijf', True, f'{euro(-10000)}', 'alles kwijt'),
               ('Yara: verdeeld over 100 bedrijven', False, f'{euro(-100)}', f'1 van de 100: nog {euro(9900)} over')]
@@ -553,7 +556,7 @@ NULLEN = [(3, '0,01 seconde', '4.096'), (5, '3,5 seconde', '1 miljoen'), (8, '4 
 svg('nullen', 'Hoe lang een laptop die 300.000 hashes per seconde uitrekent gemiddeld zoekt naar een hash die met een aantal '
     'nullen begint. Drie nullen: een honderdste seconde. Vijf: 3,5 seconde. Acht: 4 uur. Tien: 42 dagen. Twaalf: 30 jaar. '
     'Twintig nullen, ongeveer de echte bitcoinpuzzel: 128 miljard jaar, negen keer de leeftijd van het heelal.',
-    met_legenda([('b', 'elke nul erbij: 16 keer zo lang zoeken (de balk groeit met een vaste stap)', 'vol')],
+    met_legenda([('b', 'elke nul erbij: 16 keer zo lang zoeken', 'vol'), (None, 'de balk groeit met een vaste stap', None)],
                 [lambda W, smal, mk, y: staven([dict(titel='Je laptop zoekt een hash die begint met …', rijen=[
                     dict(label=f'{z} nullen', sub=f'± {p} pogingen', vet=z == 20, segs=[(z, 'loss' if z == 20 else 'b')], tekst=t)
                     for z, t, p in NULLEN])], W, smal, y)]))

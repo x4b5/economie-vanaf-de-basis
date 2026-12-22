@@ -16,10 +16,10 @@ def svg(W, cls, smal):
         for i, (nr, kop, sub, k) in enumerate(TREDEN):
             y = H - 8 - (i + 1) * 62
             x = 8 + i * 24
-            s += f'<rect x="{x}" y="{y}" width="{W - 8 - x}" height="56" rx="6" style="fill:var(--{k})" opacity=".16"/>'
-            s += f'<rect x="{x}" y="{y}" width="6" height="56" rx="3" style="fill:var(--{k})"/>'
-            s += f'<text x="{x + 16}" y="{y + 24}" class="lbl" style="font-weight:600">{nr}. {kop}</text>'
-            s += f'<text x="{x + 16}" y="{y + 43}" class="axl">{sub}</text>'
+            s += f'<rect x="{x}" y="{y}" width="{W - 8 - x}" height="56" class="f-surface s-ink" stroke-width="1.4"/>'
+            s += f'<rect x="{x}" y="{y}" width="10" height="56" style="fill:var(--{k})"/>'
+            s += f'<text x="{x + 20}" y="{y + 24}" class="lbl" style="font-weight:600">{nr}. {kop}</text>'
+            s += f'<text x="{x + 20}" y="{y + 43}" class="axl">{sub}</text>'
         return s + '</svg>'
     H = 250
     bw = (W - 20) / 4
@@ -28,10 +28,10 @@ def svg(W, cls, smal):
         x = 10 + i * bw
         h = 70 + i * 50
         y = H - 10 - h
-        s += f'<rect x="{x + 2:.1f}" y="{y}" width="{bw - 4:.1f}" height="{h}" rx="6" style="fill:var(--{k})" opacity=".16"/>'
-        s += f'<rect x="{x + 2:.1f}" y="{y}" width="{bw - 4:.1f}" height="6" rx="3" style="fill:var(--{k})"/>'
-        s += f'<text x="{x + 12:.1f}" y="{y + 30}" class="lbl" style="font-weight:600">{nr}. {kop}</text>'
-        s += f'<text x="{x + 12:.1f}" y="{y + 48}" class="axl">{sub}</text>'
+        s += f'<rect x="{x + 2:.1f}" y="{y}" width="{bw - 4:.1f}" height="{h}" class="f-surface s-ink" stroke-width="1.4"/>'
+        s += f'<rect x="{x + 2:.1f}" y="{y}" width="{bw - 4:.1f}" height="14" style="fill:var(--{k})"/>'
+        s += f'<text x="{x + 12:.1f}" y="{y + 38}" class="lbl" style="font-weight:600">{nr}. {kop}</text>'
+        s += f'<text x="{x + 12:.1f}" y="{y + 56}" class="axl">{sub}</text>'
     return s + '</svg>'
 
 

@@ -11,7 +11,7 @@ DOOS = [('Bank', 'sparen en lenen', 'rente, buffers, garantie', 'hfst 4, 5, 17, 
 
 
 def doos(x, y, w, h, kop, r1, r2, r3, k):
-    s = f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" style="fill:var(--surface)" stroke="var(--{k})" stroke-width="2.5"/>'
+    s = f'<rect x="{x}" y="{y}" width="{w}" height="{h}" style="fill:var(--surface)" stroke="var(--{k})" stroke-width="2.5"/>'
     s += f'<text x="{x + 12}" y="{y + 22}" class="lbl" style="font-weight:600;fill:var(--{k})">{kop}</text>'
     s += f'<text x="{x + 12}" y="{y + 40}" class="axl">{r1}</text>'
     s += f'<text x="{x + 12}" y="{y + 55}" class="axl">{r2}</text>'
@@ -28,7 +28,7 @@ def svg(W, cls, mk, smal):
     if not smal:
         H = 360
         s = f'<svg class="{cls}" viewBox="0 0 {W} {H}" role="img" aria-label="{LABEL}">' + defs
-        s += f'<rect x="4" y="4" width="{W - 8}" height="{H - 8}" rx="14" style="fill:var(--accent-soft)"/>'
+        s += f'<rect x="4" y="4" width="{W - 8}" height="{H - 8}" style="fill:var(--accent-soft)"/>'
         s += f'<text x="20" y="30" class="lbl" style="font-weight:600;fill:var(--accent)">De economie</text>'
         s += f'<text x="20" y="48" class="axl">geld, prijzen, inflatie, rente, banken en crises · hfst 1 tot 6</text>'
         w, h = 200, 84
@@ -44,7 +44,7 @@ def svg(W, cls, mk, smal):
     w, h, g = W - 40, 84, 14
     H = 64 + 74 + 4 * (h + g) + 10
     s = f'<svg class="{cls}" viewBox="0 0 {W} {H}" role="img" aria-label="{LABEL}">' + defs
-    s += f'<rect x="4" y="4" width="{W - 8}" height="{H - 8}" rx="14" style="fill:var(--accent-soft)"/>'
+    s += f'<rect x="4" y="4" width="{W - 8}" height="{H - 8}" style="fill:var(--accent-soft)"/>'
     s += f'<text x="20" y="30" class="lbl" style="font-weight:600;fill:var(--accent)">De economie</text>'
     s += f'<text x="20" y="48" class="axl">geld, prijzen, inflatie, rente,</text><text x="20" y="62" class="axl">banken en crises · hfst 1 tot 6</text>'
     cy = 104

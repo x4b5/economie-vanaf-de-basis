@@ -69,9 +69,9 @@
       rijen.forEach(([naam, v, kleur], i) => {
         const y = 22 + i * 54, w = Math.abs(v) * schaal, x = v >= 0 ? x0 : x0 - w;
         svg('text', { x: l, y: y - 5, class: 'axl', text: naam }, s);
-        svg('rect', { x, y, width: Math.max(1, w), height: 26, rx: 3, style: 'fill:' + kleur }, s);
+        svg('rect', { x, y, width: Math.max(1, w), height: 26, style: 'fill:' + kleur }, s);
         const binnen = w > 90, tx = v >= 0 ? (binnen ? x + w - 6 : x + w + 6) : (binnen ? x + 6 : x - 6);
-        svg('text', { x: tx, y: y + 18, 'text-anchor': (v >= 0) === binnen ? 'end' : 'start', class: 'lbl', style: binnen ? 'fill:var(--surface);font-weight:600' : 'font-weight:600', text: euro(v) }, s);
+        svg('text', { x: tx, y: y + 18, 'text-anchor': (v >= 0) === binnen ? 'end' : 'start', class: 'lbl', style: 'font-weight:600', text: euro(v) }, s);
       });
       $('#b3-uit').textContent = euro(belasting) + ' belasting';
       $('#b3-uit2').textContent = G <= HV * partners ? 'Je vermogen blijft onder het heffingsvrij vermogen van ' + euro(HV * partners) + '.' : 'Fictief rendement ' + nl(perc * 100, 2) + '% over ' + euro(grond) + ' boven het heffingsvrij vermogen, daarvan 36%.';
