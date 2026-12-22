@@ -66,6 +66,7 @@ GitHub de bestanden ongewijzigd.
 | `scenes.js` | De scènes zelf, één per hoofdstuk |
 | `quiz.js` | De toetsvragen |
 | `viz-geld.js`, `viz-beleggen.js`, `viz-crypto.js`, `viz-praktijk.js` | De labs van deel 1 tot en met 4 |
+| `meester.js` | De meesterproef in het slothoofdstuk |
 | `sw.js`, `manifest.webmanifest` | Offline gebruik en installeren als app |
 | `favicon.svg`, `icon-*.png`, `og.png` | Pictogrammen en deelafbeelding |
 
