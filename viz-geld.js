@@ -6,47 +6,6 @@
   const plusmin = v => (Math.round(v) > 0 ? '+' : Math.round(v) < 0 ? '−' : '') + Math.abs(Math.round(v));
   const pct = v => nl(v, Math.round(v * 100) % 10 ? 2 : Math.round(v * 100) % 100 ? 1 : 0) + '%';
 
-  /* ------- startpagina: één munt gaat de kring rond ------- */
-  lab('start', () => {
-    // de kolom op de startpagina is ongeveer 320 breed; op 360 getekend blijft de tekst leesbaar zonder te groeien
-    const W = 360, H = 300, cx = W / 2, cy = 150, R = 112, OVAAL = 100;
-    const MENSEN = ['bakker', 'kapper', 'visser', 'boer', 'smid', 'kleermaker'];
-    const s = svg('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'plot', role: 'img', 'aria-label': 'Zes mensen in een kring. Een munt gaat van de een naar de volgende, en elke keer gaat er een product de andere kant op.' }, $('#hero-viz'));
-    const pos = MENSEN.map((m, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / MENSEN.length; return [cx + R * 1.28 * Math.cos(a), cy + R * Math.sin(a)]; });
-    pos.forEach((p, i) => {
-      const q = pos[(i + 1) % pos.length];
-      svg('path', { d: 'M' + p[0] + ' ' + p[1] + ' L' + q[0] + ' ' + q[1], class: 's-muted f-none', 'stroke-dasharray': '3 5' }, s);
-    });
-    pos.forEach((p, i) => {
-      svg('rect', { x: p[0] - OVAAL / 2, y: p[1] - 15, width: OVAAL, height: 30, rx: 15, class: 'f-surface s-ink', 'stroke-width': 1.5 }, s);
-      svg('text', { x: p[0], y: p[1] + 5, 'text-anchor': 'middle', class: 'lbl', text: MENSEN[i] }, s);
-    });
-    const teller = svg('text', { x: cx, y: cy + 6, 'text-anchor': 'middle', class: 'big', text: '' }, s);
-    const sub = svg('text', { x: cx, y: cy + 26, 'text-anchor': 'middle', class: 'axl', text: 'met één munt' }, s);
-    const product = svg('rect', { width: 14, height: 14, rx: 3, class: 'f-a' }, s);
-    const munt = svg('g', {}, s);
-    svg('circle', { r: 12, style: 'fill:var(--marker)', stroke: 'var(--ink)', 'stroke-width': 1.5 }, munt);
-    svg('text', { y: 5, 'text-anchor': 'middle', style: 'font-weight:600;fill:var(--on-marker)', text: '€' }, munt);
-    let i = 0, n = 0, t0 = null, raf = null;
-    const zet = (k, f) => {
-      const a = pos[k], b = pos[(k + 1) % pos.length], e = f < 0.5 ? 2 * f * f : 1 - 2 * (1 - f) * (1 - f);
-      munt.setAttribute('transform', 'translate(' + (a[0] + (b[0] - a[0]) * e) + ' ' + (a[1] + (b[1] - a[1]) * e - 8) + ')');
-      product.setAttribute('x', b[0] + (a[0] - b[0]) * e - 7); product.setAttribute('y', b[1] + (a[1] - b[1]) * e + 2);
-    };
-    teller.textContent = '0 ruilen'; sub.textContent = 'met één munt';
-    function stap(t) {
-      if (t0 === null) t0 = t;
-      const f = Math.min(1, (t - t0) / 1100);
-      zet(i, f);
-      if (f >= 1) { n++; i = (i + 1) % pos.length; t0 = t + 350; teller.textContent = n + (n === 1 ? ' ruil' : ' ruilen'); }
-      raf = requestAnimationFrame(stap);
-    }
-    function start() { if (reduced()) { zet(0, 0.5); teller.textContent = 'elke stap een ruil'; return; } if (!raf) { t0 = null; raf = requestAnimationFrame(stap); } }
-    function stop() { if (raf) cancelAnimationFrame(raf); raf = null; }
-    start();
-    return { start, stop };
-  });
-
   /* ------- hoofdstuk 1: een dag op de ruilmarkt ------- */
   lab('geld', () => {
     const GOED = ['brood', 'kaas', 'vis', 'appels', 'wol', 'melk', 'hout', 'zeep'];
