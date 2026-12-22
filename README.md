@@ -36,7 +36,7 @@ Je kunt de site op je telefoon of computer installeren als app. Na één bezoek 
 
 Door de hele site reist één groep van 360 munten mee. Op de startpagina vertellen ze al scrollend het verhaal in zes stappen.
 Elk hoofdstuk opent met een eigen scène, en aan het eind staat de scène van het volgende hoofdstuk al klaar.
-Onder elke scène zit één schuif waarmee je het idee zelf bedient. Rond je een hoofdstuk af, dan licht het op in de route van het slothoofdstuk.
+Onder elke scène zit één schuif waarmee je het idee zelf bedient, met een opdracht erbij (`proef` in `scenes.js`). Rond je een hoofdstuk af, dan licht het op in de route van het slothoofdstuk.
 Met de pauzeknop zet je de beweging stil. Wie op het apparaat minder beweging heeft ingesteld, krijgt stilstaande beelden.
 Elk lab kan op het hele scherm, met de opdracht ernaast. Het leerpad kun je op een breed scherm verbergen.
 
