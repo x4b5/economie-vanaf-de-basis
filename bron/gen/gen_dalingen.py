@@ -21,7 +21,7 @@ def svg(W, cls, smal):
         y = t + i * rh
         s += f'<text x="{l - 10}" y="{y + 18}" text-anchor="end" class="lbl" style="fill:var(--{k})">{naam}</text>'
         s += f'<text x="{l - 10}" y="{y + 33}" text-anchor="end" class="axl">{jaren}</text>'
-        s += f'<rect x="{X(0):.1f}" y="{y + 8}" width="{X(p) - X(0):.1f}" height="26" rx="3" style="fill:var(--{k})" opacity=".9"/>'
+        s += f'<rect x="{X(0):.1f}" y="{y + 8}" width="{X(p) - X(0):.1f}" height="26" style="fill:var(--{k})" opacity=".9"/>'
         s += f'<text x="{X(p) + 6:.1f}" y="{y + 26}" class="lbl">−{p}%</text>'
     s += f'<text x="{W - 4}" y="{H - 2}" text-anchor="end" class="axl">daling van de top tot het laagste punt</text>'
     return s + '</svg>'

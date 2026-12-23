@@ -34,13 +34,20 @@ Je kunt de site op je telefoon of computer installeren als app. Na één bezoek 
 
 ## Het beeld
 
-Door de hele site reist één groep van 360 munten mee. Op de startpagina vertellen ze al scrollend het verhaal in zes stappen.
-Elk hoofdstuk opent met een eigen scène, en aan het eind staat de scène van het volgende hoofdstuk al klaar.
-Onder elke scène zit één schuif waarmee je het idee zelf bedient, met een opdracht erbij (`proef` in `scenes.js`). Rond je een hoofdstuk af, dan licht het op in de route van het slothoofdstuk.
+De site ziet eruit als een oude encyclopedie: warm papier, inkt en groen als enige accentkleur. Dat is de gedeelde stijl
+van *Vanaf de basis*. De basis staat in `stijl/` en is een kopie uit [x4b5/vanaf-de-basis](https://github.com/x4b5/vanaf-de-basis/tree/main/stijl).
+Verander `stijl/plaat.css` en `stijl/plaat.js` daar, en zet daarna een nieuwe kopie hier neer.
+
+Elk hoofdstuk opent met een gearceerde doorsnede, zoals een opengewerkte bank of een slot met pinnen. Klik op een cijfer voor uitleg over dat onderdeel.
+Onder elke plaat zit één schuif waarmee je het idee zelf bedient, met een opdracht erbij (`proef` in `scenes.js`).
+Op de startpagina bewegen vijf platen mee met het scrollen. Rond je een hoofdstuk af, dan kleurt de halte op de berg in het slothoofdstuk.
 Met de pauzeknop zet je de beweging stil. Wie op het apparaat minder beweging heeft ingesteld, krijgt stilstaande beelden.
 Elk lab kan op het hele scherm, met de opdracht ernaast. Het leerpad kun je op een breed scherm verbergen.
 
-Een scène aanpassen of toevoegen doe je in `scenes.js`: geef de deeltjes een plek in een vlak van 100 bij 100.
+Soorten in een grafiek verschillen door arcering en streep, niet door kleur. Dat regelt het blok «soorten» in `style.css`:
+`--a` en `--loss` zijn inkt, `--b` en `--good` zijn groen.
+
+Een plaat aanpassen of toevoegen doe je in `scenes.js`, in een vlak van 640 bij 440. Bovenaan dat bestand staat hoe.
 
 ## Lokaal bekijken
 
@@ -62,8 +69,9 @@ GitHub de bestanden ongewijzigd.
 | `index.html` | Alle hoofdstukken, samengesteld uit `bron/` |
 | `style.css` | Vormgeving, licht en donker thema, telefoon en print |
 | `core.js` | Navigatie, voortgang, toetsen en de uitleg bij vaktermen |
-| `toneel.js` | Het bewegende beeld: één groep deeltjes die zich per hoofdstuk verbouwt, en het scrollverhaal op de startpagina |
-| `scenes.js` | De scènes zelf, één per hoofdstuk |
+| `stijl/` | De gedeelde stijl: papier, letters, arcering en genummerde labels |
+| `toneel.js` | De platen op hun plek zetten: schuif, opdracht, uitleg bij de cijfers en meebewegen met het scrollen |
+| `scenes.js` | De platen zelf, één per hoofdstuk |
 | `quiz.js` | De toetsvragen |
 | `viz-geld.js`, `viz-beleggen.js`, `viz-crypto.js`, `viz-praktijk.js` | De labs van deel 1 tot en met 4 |
 | `meester.js` | De meesterproef in het slothoofdstuk |
@@ -75,6 +83,7 @@ GitHub de bestanden ongewijzigd.
 
 De hoofdstukken staan los in `bron/h01.html` tot en met `bron/h21.html`, de omlijsting in `bron/basis.html`.
 De vaste diagrammen worden gemaakt door de scripts in `bron/gen/` en komen in `bron/diagram/` terecht. De tekeningen bij de voorbeelden *uit het leven* (`vb-*.svg`) komen allemaal uit `bron/gen/gen_voorbeelden.py`.
+Verander je een `.css`- of `.js`-bestand, verhoog dan het nummer achter `?v=` in `bron/basis.html`.
 Na een wijziging bouw je `index.html` opnieuw:
 
 ```bash

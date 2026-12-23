@@ -7,7 +7,7 @@ LABEL = ('Twee schema’s. Zonder geld: de bakker wil een knipbeurt van de kappe
 MENSEN = [('bakker', 'heeft brood'), ('kapper', 'heeft knipbeurt'), ('visser', 'heeft vis')]
 WIL = ['wil knipbeurt', 'wil vis', 'wil brood']
 # een vakje is breed genoeg voor de langste regel («heeft knipbeurt», 15 tekens van 6,6 breed)
-VB, VH, RADIUS = 116, 46, 8
+VB, VH = 116, 46
 HB, HH = VB / 2, VH / 2          # halve breedte en hoogte
 MUNT = 22                        # straal van de munt
 LOS = 5                          # ruimte tussen een pijl en het vakje waar hij begint of eindigt
@@ -15,7 +15,7 @@ LOS = 5                          # ruimte tussen een pijl en het vakje waar hij 
 
 def vak(x, y, i):
     naam, heeft = MENSEN[i]
-    return (f'<rect x="{x - HB:.0f}" y="{y - HH:.0f}" width="{VB}" height="{VH}" rx="{RADIUS}" class="f-surface s-ink" stroke-width="1.5"/>'
+    return (f'<rect x="{x - HB:.0f}" y="{y - HH:.0f}" width="{VB}" height="{VH}" class="f-surface s-ink" stroke-width="1.5"/>'
             f'<text x="{x}" y="{y - 3}" text-anchor="middle" class="lbl">{naam}</text>'
             f'<text x="{x}" y="{y + 13}" text-anchor="middle">{heeft}</text>')
 

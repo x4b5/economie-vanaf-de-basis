@@ -15,7 +15,7 @@
 
   /* Letters in een tekening krimpen mee als de tekening smaller wordt getoond dan hij getekend is.
      --min-letter is de lettergrootte die op het scherm precies MIN_LETTER punten toont; de stijl gebruikt hem als ondergrens. */
-  const MIN_LETTER = 11, MAX_KRIMP = 1.5;
+  const MIN_LETTER = 13, MAX_KRIMP = 1.5;
   function zetMinLetter(s) {
     const vb = s.viewBox && s.viewBox.baseVal, breed = s.getBoundingClientRect().width;
     if (!vb || !vb.width || !breed) return; // verborgen: de wachter meldt zich weer zodra de tekening zichtbaar wordt
@@ -795,10 +795,10 @@
       // de opening van het hoofdstuk: titel naast de scène (zie toneel.js)
       const kop = $('.ch-head', c.el);
       kop.setAttribute('data-toneel', c.id);
-      kop.appendChild(h('div', { class: 'toneel-vak', 'aria-hidden': 'true' }));
+      kop.appendChild(h('div', { class: 'toneel-vak' }));
       const vorige = hoofdstukken[i - 1], volgende = hoofdstukken[i + 1];
       if (volgende) c.el.appendChild(h('aside', { class: 'vooruit', 'data-toneel': volgende.id }, [
-        h('div', { class: 'toneel-vak', 'aria-hidden': 'true' }),
+        h('div', { class: 'toneel-vak' }),
         h('span', { class: 'k-l', text: 'Het volgende probleem' }),
         h('p', { text: volgende.vraag }),
         h('a', { class: 'btn primair', href: '#' + volgende.id, text: 'Naar hoofdstuk ' + volgende.nr + ': ' + volgende.titel })]));
