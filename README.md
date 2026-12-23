@@ -7,9 +7,11 @@ van ruilhandel en inflatie tot indexfondsen, blockchain, box 3 en de hypotheek. 
 
 De site legt uit hoe het werkt. Het is **geen beleggingsadvies** en hij zegt nergens wat jij met je geld moet doen.
 
-Elk hoofdstuk heeft dezelfde opbouw. Het begint met het probleem waarvoor het idee de oplossing is. Daarna komen het idee in gewone taal, het verhaal van hoe het zo gekomen is (*Hoe het zo gekomen is*: van de VOC in 1602 tot het Kerstarrest over box 3),
-een uitgewerkt voorbeeld *uit het leven* met echte bedragen en een tekening, een vergelijking uit het dagelijks leven, een interactief lab met een opdracht (en een uitklapbaar antwoord), een kaartje *Wist je dat?* met een verrassend feitje en een korte toets.
-Wie de rekensom wil zien, klapt het blok *De formule erachter* open.
+De startpagina is één verhaal. Je hebt een marktkraam met dertig appels, en in zeventien momenten kom je ruilhandel, prijzen, inflatie, rente, een bank, aandelen, bitcoin, box 3 en je pensioen tegen.
+Je kiest steeds zelf, ziet wat ervan komt en kunt terug om het anders te doen. Wie meer wil weten, klikt bij een moment door naar het hoofdstuk erachter.
+
+De hoofdstukken hebben geen vaste opbouw. Elk hoofdstuk begint met wat bij het onderwerp past: een proefje, een brief van de belastingdienst, een schip naar Azië of de beurskrach van 1929. Ook de koppen verschillen.
+Een hoofdstuk telt als gelezen zodra je onderaan bent. Er zijn geen toetsen per hoofdstuk; wie zichzelf wil testen, vindt in het slothoofdstuk een vrijwillige herhaaltoets.
 
 ## Wat je zelf kunt proberen
 
@@ -28,7 +30,7 @@ Bedragen en regels over belasting, pensioen en hypotheek gelden **bij het schrij
 regelmatig. Controleer actuele cijfers altijd bij de Belastingdienst, Rijksoverheid of je pensioenfonds.
 
 Alle rekenmodellen draaien in de browser: er wordt niets naar een server gestuurd.
-De voortgang van de toetsen wordt alleen in de browser zelf bewaard.
+Hoe ver je bent, wordt alleen in je eigen browser bewaard.
 
 Je kunt de site op je telefoon of computer installeren als app. Na één bezoek werkt hij ook zonder internet.
 
@@ -38,9 +40,9 @@ De site ziet eruit als een reisaffiche: hemelsblauw en goud, grote kleurvlakken 
 *Vanaf de basis* heeft een eigen stijl. De gedeelde basis staat in `stijl/` en is een kopie uit [x4b5/vanaf-de-basis](https://github.com/x4b5/vanaf-de-basis/tree/main/stijl).
 Verander `plaat.css`, `helder.css` en `helder.js` daar, en zet daarna een nieuwe kopie hier neer.
 
-Elk hoofdstuk opent met een opengewerkte tekening, zoals een bank met een kluis eronder of een slot met pinnen. Klik op een cijfer voor uitleg over dat onderdeel.
-Onder elke plaat zit één schuif waarmee je het idee zelf bedient, met een opdracht erbij (`proef` in `scenes.js`).
-Op de startpagina bewegen vijf platen mee met het scrollen. Rond je een hoofdstuk af, dan kleurt de halte op de berg in het slothoofdstuk.
+Elk hoofdstuk heeft een opengewerkte tekening, zoals een bank met een kluis eronder of een slot met pinnen. Klik op een cijfer voor uitleg over dat onderdeel.
+Bij elke plaat zit één schuif waarmee je het idee zelf bedient, met een opdracht erbij (`proef` in `scenes.js`).
+De tekening op de startpagina verandert mee met wat je in het verhaal kiest. Lees je een hoofdstuk uit, dan kleurt de halte op de berg in het slothoofdstuk.
 Met de pauzeknop zet je de beweging stil. Wie op het apparaat minder beweging heeft ingesteld, krijgt stilstaande beelden.
 Elk lab kan op het hele scherm, met de opdracht ernaast. Het leerpad kun je op een breed scherm verbergen.
 
@@ -48,6 +50,8 @@ In de platen is goud altijd geld en rood wat misgaat. In een grafiek heeft elke 
 Dat regelt het blok «soorten» in `style.css`: `--a` is blauw, `--b` oranje, `--loss` rood en `--good` groen.
 
 Een plaat aanpassen of toevoegen doe je in `scenes.js`, in een vlak van 640 bij 440. Bovenaan dat bestand staat hoe.
+De plaat staat in de kop van het hoofdstuk, of op de plek van `<div class="plaatplek">` als die in het hoofdstuk voorkomt.
+De momenten van de marktkraam staan in `kraam.js`, in de lijst `MOMENTEN`: per moment de tekst, de keuzes, de uitkomst en de tekening.
 
 ## Lokaal bekijken
 
@@ -68,21 +72,22 @@ GitHub de bestanden ongewijzigd.
 |---|---|
 | `index.html` | Alle hoofdstukken, samengesteld uit `bron/` |
 | `style.css` | Vormgeving, licht en donker thema, telefoon en print |
-| `core.js` | Navigatie, voortgang, toetsen en de uitleg bij vaktermen |
+| `core.js` | Navigatie, voortgang en de uitleg bij vaktermen |
 | `stijl/` | De gedeelde stijl: kleuren, letters, bladspiegel en genummerde labels |
 | `toneel.js` | De platen op hun plek zetten: schuif, opdracht, uitleg bij de cijfers en meebewegen met het scrollen |
 | `scenes.js` | De platen zelf, één per hoofdstuk |
-| `quiz.js` | De toetsvragen |
+| `quiz.js` | De vragen van de herhaaltoets |
+| `kraam.js` | Het verhaal van de marktkraam op de startpagina |
 | `viz-geld.js`, `viz-beleggen.js`, `viz-crypto.js`, `viz-praktijk.js` | De labs van deel 1 tot en met 4 |
 | `meester.js` | De meesterproef in het slothoofdstuk |
 | `sw.js`, `manifest.webmanifest` | Offline gebruik en installeren als app |
-| `foto/` | De foto's bij *Hoe het zo gekomen is*, van Wikimedia Commons. Maker en licentie staan in het onderschrift en moeten daar blijven staan |
+| `foto/` | De foto's bij de verhalen uit de geschiedenis, van Wikimedia Commons. Maker en licentie staan in het onderschrift en moeten daar blijven staan |
 | `favicon.svg`, `icon-*.png`, `og.png` | Pictogrammen en deelafbeelding |
 
 ## De tekst aanpassen
 
 De hoofdstukken staan los in `bron/h01.html` tot en met `bron/h21.html`, de omlijsting in `bron/basis.html`.
-De vaste diagrammen worden gemaakt door de scripts in `bron/gen/` en komen in `bron/diagram/` terecht. De tekeningen bij de voorbeelden *uit het leven* (`vb-*.svg`) komen allemaal uit `bron/gen/gen_voorbeelden.py`.
+De vaste diagrammen worden gemaakt door de scripts in `bron/gen/` en komen in `bron/diagram/` terecht. De tekeningen bij de voorbeelden (`vb-*.svg`) komen allemaal uit `bron/gen/gen_voorbeelden.py`.
 Verander je een `.css`- of `.js`-bestand, verhoog dan het nummer achter `?v=` in `bron/basis.html`.
 Na een wijziging bouw je `index.html` opnieuw:
 

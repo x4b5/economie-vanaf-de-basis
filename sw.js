@@ -1,7 +1,7 @@
 /* Offline gebruik: eerst het netwerk proberen (zodat je altijd de nieuwste versie krijgt),
    en alleen als dat niet lukt de bewaarde kopie gebruiken. */
-const CACHE = 'economie-vanaf-de-basis-v10';
-const BESTANDEN = ['./', 'index.html', 'style.css', 'stijl/plaat.css', 'stijl/helder.css', 'stijl/helder.js', 'core.js', 'quiz.js', 'toneel.js', 'scenes.js', 'meester.js', 'viz-geld.js', 'viz-beleggen.js', 'viz-crypto.js', 'viz-praktijk.js',
+const CACHE = 'economie-vanaf-de-basis-v11';
+const BESTANDEN = ['./', 'index.html', 'style.css', 'stijl/plaat.css', 'stijl/helder.css', 'stijl/helder.js', 'core.js', 'quiz.js', 'toneel.js', 'scenes.js', 'kraam.js', 'meester.js', 'viz-geld.js', 'viz-beleggen.js', 'viz-crypto.js', 'viz-praktijk.js',
   'favicon.svg', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest'];
 
 self.addEventListener('install', e => {

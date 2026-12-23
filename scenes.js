@@ -583,4 +583,7 @@
       cijfers: ['1–6', '7–12', '13–16', '17–20'], plek: () => []
     };
   })());
+
+  // dezelfde penselen voor het verhaal op de startpagina (kraam.js)
+  window.VERF = { vlak, vak, rond, ovaal, lijn, stippel, groep, schrift, zon, wolk, boom, munt, stapel, mens, reeks: (n, fn) => Array.from({ length: Math.max(0, Math.round(n)) }, (_, j) => fn(j)).join('') };
 })();
