@@ -1,4 +1,4 @@
-/* Het toneel: de gearceerde platen bij de hoofdstukken en op de startpagina. De platen zelf staan in scenes.js.
+/* Het toneel: de platen bij de hoofdstukken en op de startpagina. De platen zelf staan in scenes.js.
 
    Een plek voor een plaat is een element met data-toneel="scène". Daarbinnen wijst een leeg vak (.toneel-vak)
    aan waar getekend wordt. Er zijn drie soorten plekken:
@@ -98,8 +98,9 @@
     const t = tijd(p, p.v), s = p.S.teken(p.v, t);
     if (s !== p.tekening) p.beeld.innerHTML = p.tekening = s;
     if (p.soort === 'vooruit' || !p.wijdte) return;
-    const maat = Math.max(16, 15.5 * B / p.wijdte), r = maat * 0.82 + 2, nrs = p.S.nummers ? p.S.nummers(p.v, t) : null;
-    const l = p.S.plek(p.v, t).map(([x, y, a, b], i) => { const n = nrs ? nrs[i] : i + 1; return window.Plaat.label({ x: klem(x, r, B - r), y: klem(y, r, H - r), n, naar: [+a.toFixed(1), +b.toFixed(1)], maat, aan: n === p.gekozen + 1 }); }).join('');
+    // op een breed scherm staat de naam in de tekening, op een telefoon alleen het cijfer
+    const maat = Math.max(16, 15 * B / p.wijdte), r = maat * 0.92 + 2, ruim = p.wijdte > 520 && p.S.kort, nrs = p.S.nummers ? p.S.nummers(p.v, t) : null;
+    const l = p.S.plek(p.v, t).map(([x, y, a, b], i) => { const n = nrs ? nrs[i] : i + 1; return window.Helder.bordje({ x: klem(x, r, B - r), y: klem(y, r, H - r), n, naam: ruim ? p.S.kort[n - 1] : '', links: x > B / 2, naar: [a, b], maat, aan: n === p.gekozen + 1 }); }).join('');
     if (l !== p.labels) p.cijfers.innerHTML = p.labels = l;
   }
   const inBeeld = el => { const r = el.getBoundingClientRect(); return r.height > 0 && r.bottom > 0 && r.top < window.innerHeight; };
@@ -135,18 +136,17 @@
     const vel = document.createElement('canvas'), k = vel.getContext('2d'), W = window.innerWidth, h = window.innerHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
     vel.className = 'feest-doek'; vel.width = W * dpr; vel.height = h * dpr; vel.setAttribute('aria-hidden', 'true'); document.body.appendChild(vel);
     const a = van.getBoundingClientRect(), bar = (doelwit || document.querySelector('.voortgang-bar')).getBoundingClientRect(), r = Math.random;
-    const naar = bar.width ? [bar.left + (doelwit ? 24 : bar.width / 2), bar.top + (doelwit ? 12 : 4)] : [W / 2, -30], s = getComputedStyle(document.documentElement);
-    const [papier, inkt] = ['--papier', '--inkt'].map(x => s.getPropertyValue(x).trim());
-    const kleur = document.createElement('i'); kleur.style.color = 'var(--accent)'; document.body.append(kleur); const acc = getComputedStyle(kleur).color; kleur.remove();
+    const naar = bar.width ? [bar.left + (doelwit ? 24 : bar.width / 2), bar.top + (doelwit ? 12 : 4)] : [W / 2, -30];
+    const [goud, rand] = ['#ffb938', '#e8921a'];
     const stuk = Array.from({ length: n || 44 }, () => ({ x: a.left + a.width * r(), y: a.top + a.height * r(), hx: (r() - 0.5) * 320, hy: -90 - r() * 200, s: 6 + r() * 7, w: r() * 0.35, h: r() * 6, c: r() < 0.7 }));
     let t0 = null;
     (function beeldje(nu) {
       if (t0 === null) t0 = nu; const T = (nu - t0) / 1500;
-      k.setTransform(dpr, 0, 0, dpr, 0, 0); k.clearRect(0, 0, W, h); k.strokeStyle = inkt; k.lineWidth = 1.2;
+      k.setTransform(dpr, 0, 0, dpr, 0, 0); k.clearRect(0, 0, W, h); k.strokeStyle = rand; k.lineWidth = 2;
       stuk.forEach(d => {
         const u = zacht((T - d.w) / 0.65), v = 1 - u; if (u >= 1) return;
         const x = v * v * d.x + 2 * v * u * (d.x + d.hx) + u * u * naar[0], y = v * v * d.y + 2 * v * u * (d.y + d.hy) + u * u * naar[1], g = d.s * (1 - u * 0.6), plat = Math.max(0.16, Math.abs(Math.cos(d.h + u * 9)));
-        k.fillStyle = d.c ? acc : papier; k.beginPath(); k.ellipse(x, y, g * plat, g, 0, 0, Math.PI * 2); k.fill(); k.stroke();
+        k.fillStyle = d.c ? goud : '#ffe09a'; k.beginPath(); k.ellipse(x, y, g * plat, g, 0, 0, Math.PI * 2); k.fill(); k.stroke();
       });
       if (T < 1.02) requestAnimationFrame(beeldje); else vel.remove();
     })(performance.now());

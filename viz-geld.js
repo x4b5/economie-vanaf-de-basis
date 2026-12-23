@@ -18,7 +18,7 @@
     const lijnen = svg('g', {}, s);
     const kaart = pos.map(p => {
       const g = svg('g', {}, s);
-      const r = svg('rect', { x: p[0] - bw / 2, y: p[1] - 30, width: bw, height: 60, class: 'f-surface s-ink', 'stroke-width': 1.5 }, g);
+      const r = svg('rect', { x: p[0] - bw / 2, y: p[1] - 30, width: bw, height: 60, rx: 7, class: 'f-surface s-ink', 'stroke-width': 1.5 }, g);
       const t1 = svg('text', { x: p[0], y: p[1] - 11, 'text-anchor': 'middle', class: 'lbl' }, g);
       const t2 = svg('text', { x: p[0], y: p[1] + 6, 'text-anchor': 'middle', style: '--fs:12px' }, g);
       const t3 = svg('text', { x: p[0], y: p[1] + 22, 'text-anchor': 'middle', class: 'axl' }, g);
@@ -334,7 +334,7 @@
     const stip = [];
     for (let i = 0; i < N; i++) {
       const x = 20 + dx * (i % kol) + dx / 2, y = 20 + dy * Math.floor(i / kol) + 10;
-      stip.push(svg(GROOT.includes(i) ? 'rect' : 'circle', GROOT.includes(i) ? { x: x - 8, y: y - 8, width: 16, height: 16 } : { cx: x, cy: y, r: 8 }, s));
+      stip.push(svg(GROOT.includes(i) ? 'rect' : 'circle', GROOT.includes(i) ? { x: x - 8, y: y - 8, width: 16, height: 16, rx: 3 } : { cx: x, cy: y, r: 8 }, s));
     }
     const kasLijn = svg('text', { x: 20, y: H - 8, class: 'axl' }, s);
     let weg;
@@ -429,11 +429,11 @@
     const s = svg('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'plot', role: 'img', 'aria-label': 'Twintig beleggers als staafjes naar hoeveel eigen geld ze inlegden, en een balk met hoe ver de prijs is gezakt.' }, $('#ket-plot'));
     const bw = (W - 40) / N;
     svg('text', { x: 20, y: 16, class: 'axl', text: 'eigen geld per belegger' }, s);
-    const staaf = Array.from({ length: N }, (x, i) => svg('rect', { x: 20 + i * bw + 2, width: bw - 4 }, s));
+    const staaf = Array.from({ length: N }, (x, i) => svg('rect', { x: 20 + i * bw + 2, width: bw - 4, rx: 2 }, s));
     svg('line', { x1: 14, x2: W - 14, y1: voet, y2: voet, class: 's-ink', 'stroke-width': 1.5 }, s);
     svg('text', { x: 20, y: 206, class: 'axl', text: 'prijsdaling' }, s);
-    svg('rect', { x: 20, y: 214, width: W - 40, height: 22, class: 'f-surface s-ink', 'stroke-width': 1.5 }, s);
-    const balk = svg('rect', { x: 20, y: 214, height: 22, class: 'f-loss' }, s);
+    svg('rect', { x: 20, y: 214, width: W - 40, height: 22, rx: 4, class: 'f-surface s-ink', 'stroke-width': 1.5 }, s);
+    const balk = svg('rect', { x: 20, y: 214, height: 22, rx: 4, class: 'f-loss' }, s);
     [0, 10, 20, 30].forEach(v => { svg('text', { x: 20 + v / 30 * (W - 40), y: 254, 'text-anchor': v ? (v === 30 ? 'end' : 'middle') : 'start', class: 'axl', text: (v ? '−' : '') + v + '%' }, s); });
     const lo = svg('text', { 'text-anchor': 'middle', class: 'axl' }, s), hi = svg('text', { 'text-anchor': 'middle', class: 'axl' }, s);
     function teken() {

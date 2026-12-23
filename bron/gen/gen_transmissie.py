@@ -10,7 +10,7 @@ def doos(x, y, w, h, i, accent):
     a, b = STAP[i]
     stijl = 'style="fill:var(--marker)" stroke="var(--ink)" stroke-width="2"' if accent else 'class="f-surface s-ink" stroke-width="1.5"'
     kl = 'style="fill:var(--on-marker)"' if accent else ''
-    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" {stijl}/>'
+    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="7" {stijl}/>'
             f'<text x="{x + w / 2}" y="{y + h / 2 - 4}" text-anchor="middle" class="lbl" {kl}>{a}</text>'
             f'<text x="{x + w / 2}" y="{y + h / 2 + 13}" text-anchor="middle" style="--fs:11.5px{";fill:var(--on-marker)" if accent else ""}">{b}</text>')
 

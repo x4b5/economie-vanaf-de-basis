@@ -67,14 +67,14 @@
         const heeft = gestuurd ? { Ana: 1, Bob: 1, Carla: 1 } : { Ana: 1, Bob: 0, Carla: 0 };
         if (gestuurd) { pijl(s, W / 2 - 30, 85, W * 0.2 + 20, 190, 'var(--b)'); pijl(s, W / 2 + 30, 85, W * 0.8 - 20, 190, 'var(--a)'); }
         Object.entries(pos).forEach(([naam, [x, y]]) => {
-          svg('rect', { x: x - 50, y: y - 32, width: 100, height: 64, style: 'fill:var(--surface)', stroke: 'var(--ink)', 'stroke-width': 1.5 }, s);
+          svg('rect', { x: x - 50, y: y - 32, width: 100, height: 64, rx: 10, style: 'fill:var(--surface)', stroke: 'var(--ink)', 'stroke-width': 1.5 }, s);
           svg('text', { x, y: y - 12, 'text-anchor': 'middle', class: 'lbl', text: naam }, s);
           if (heeft[naam]) munt(s, x, y + 12); else svg('text', { x, y: y + 16, 'text-anchor': 'middle', class: 'axl', text: 'leeg' }, s);
         });
         svg('text', { x: W / 2, y: H - 8, 'text-anchor': 'middle', class: 'axl', text: 'munten in omloop: ' + (gestuurd ? 3 : 1) }, s);
       } else if (modus === 'bank') {
         const x0 = nauw ? 20 : W / 2 - 150, bw = nauw ? 300 : 300;
-        svg('rect', { x: x0, y: 20, width: bw, height: 170, style: 'fill:var(--surface)', stroke: 'var(--ink)', 'stroke-width': 1.5 }, s);
+        svg('rect', { x: x0, y: 20, width: bw, height: 170, rx: 10, style: 'fill:var(--surface)', stroke: 'var(--ink)', 'stroke-width': 1.5 }, s);
         svg('text', { x: x0 + bw / 2, y: 44, 'text-anchor': 'middle', class: 'lbl', text: 'Kasboek van de bank' }, s);
         const saldo = gestuurd ? [['Ana', 0], ['Bob', 1], ['Carla', 0]] : [['Ana', 1], ['Bob', 0], ['Carla', 0]];
         saldo.forEach(([n, v], i) => {
