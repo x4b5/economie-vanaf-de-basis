@@ -34,18 +34,18 @@ Je kunt de site op je telefoon of computer installeren als app. Na één bezoek 
 
 ## Het beeld
 
-De site ziet eruit als een oude encyclopedie: warm papier, inkt en groen als enige accentkleur. Dat is de gedeelde stijl
-van *Vanaf de basis*. De basis staat in `stijl/` en is een kopie uit [x4b5/vanaf-de-basis](https://github.com/x4b5/vanaf-de-basis/tree/main/stijl).
-Verander `stijl/plaat.css` en `stijl/plaat.js` daar, en zet daarna een nieuwe kopie hier neer.
+De site ziet eruit als een reisaffiche: hemelsblauw en goud, grote kleurvlakken zonder omtrek. Elk onderwerp van
+*Vanaf de basis* heeft een eigen stijl. De gedeelde basis staat in `stijl/` en is een kopie uit [x4b5/vanaf-de-basis](https://github.com/x4b5/vanaf-de-basis/tree/main/stijl).
+Verander `plaat.css`, `helder.css` en `helder.js` daar, en zet daarna een nieuwe kopie hier neer.
 
-Elk hoofdstuk opent met een gearceerde doorsnede, zoals een opengewerkte bank of een slot met pinnen. Klik op een cijfer voor uitleg over dat onderdeel.
+Elk hoofdstuk opent met een opengewerkte tekening, zoals een bank met een kluis eronder of een slot met pinnen. Klik op een cijfer voor uitleg over dat onderdeel.
 Onder elke plaat zit één schuif waarmee je het idee zelf bedient, met een opdracht erbij (`proef` in `scenes.js`).
 Op de startpagina bewegen vijf platen mee met het scrollen. Rond je een hoofdstuk af, dan kleurt de halte op de berg in het slothoofdstuk.
 Met de pauzeknop zet je de beweging stil. Wie op het apparaat minder beweging heeft ingesteld, krijgt stilstaande beelden.
 Elk lab kan op het hele scherm, met de opdracht ernaast. Het leerpad kun je op een breed scherm verbergen.
 
-Soorten in een grafiek verschillen door arcering en streep, niet door kleur. Dat regelt het blok «soorten» in `style.css`:
-`--a` en `--loss` zijn inkt, `--b` en `--good` zijn groen.
+In de platen is goud altijd geld en rood wat misgaat. In een grafiek heeft elke soort een eigen kleur, en bij lijnen ook een eigen streep.
+Dat regelt het blok «soorten» in `style.css`: `--a` is blauw, `--b` oranje, `--loss` rood en `--good` groen.
 
 Een plaat aanpassen of toevoegen doe je in `scenes.js`, in een vlak van 640 bij 440. Bovenaan dat bestand staat hoe.
 
@@ -69,7 +69,7 @@ GitHub de bestanden ongewijzigd.
 | `index.html` | Alle hoofdstukken, samengesteld uit `bron/` |
 | `style.css` | Vormgeving, licht en donker thema, telefoon en print |
 | `core.js` | Navigatie, voortgang, toetsen en de uitleg bij vaktermen |
-| `stijl/` | De gedeelde stijl: papier, letters, arcering en genummerde labels |
+| `stijl/` | De gedeelde stijl: kleuren, letters, bladspiegel en genummerde labels |
 | `toneel.js` | De platen op hun plek zetten: schuif, opdracht, uitleg bij de cijfers en meebewegen met het scrollen |
 | `scenes.js` | De platen zelf, één per hoofdstuk |
 | `quiz.js` | De toetsvragen |
