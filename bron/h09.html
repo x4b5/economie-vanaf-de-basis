@@ -3,39 +3,10 @@
   <header class="ch-head"><p class="kicker"></p><h1>Rendement en risico</h1>
     <p class="lede">Op een spaarrekening krijg je rente, de laatste jaren vaak rond een procent, zonder koersrisico. Aandelen leveren op lange termijn gemiddeld meer op, maar in sommige jaren verlies je een derde. Die twee horen bij elkaar: meer rendement is de beloning voor meer risico.</p></header>
 
-  <div class="block probleem"><h2>Voor welk probleem is dit de oplossing?</h2>
-    <p>Stel: de spaarrekening geeft 2 procent per jaar, en aandelen hebben de afgelopen eeuw gemiddeld meer opgeleverd. Waarom zet dan niet iedereen alles in aandelen? En waarom bestaan er nog spaarrekeningen? Als iemand je 15 procent per jaar belooft zonder enig risico, moet je dan blij zijn of op je hoede?</p>
-    <p>Om die vragen te beantwoorden heb je twee woorden nodig, en de afspraak die ze verbindt.</p></div>
-
-  <h2>Het idee</h2>
-  <p><b>Rendement</b> is wat een belegging in een jaar oplevert, als percentage van wat je erin stak. Bij een aandeel is dat de koersstijging plus het dividend. Gaat de koers van € 100 naar € 104 en krijg je € 2 dividend, dan is je rendement 6 procent. Daalt de koers, dan is het rendement negatief.</p>
-  <p><b>Risico</b> betekent bij beleggen: hoe ver de uitkomst kan afwijken van wat je verwachtte. Een spaarrekening heeft bijna geen risico: je weet vooraf wat je krijgt. Een aandeel kan in een goed jaar 30 procent stijgen en in een slecht jaar 30 procent dalen. In 2008 verloor de Amsterdamse AEX-index meer dan de helft van zijn waarde.</p>
-  <p>Nu de afspraak. De meeste mensen vinden zekerheid prettig. Wie geld wil ophalen bij beleggers en risico laat lopen, moet ze daarom gemiddeld méér bieden dan een spaarrekening. Dat extra heet de <span class="mark">risicopremie</span>. Daardoor levert iets met meer risico op lange termijn gemiddeld meer op, maar zonder garantie, en met slechte jaren ertussen.</p>
-  <p>Daartussenin zitten <b>obligaties</b>: leningen aan een overheid of bedrijf, met een vaste rente. Ze schommelen minder dan aandelen, en leveren gemiddeld ook minder op.</p>
-
-  <aside class="block geschiedenis gs-portret" aria-labelledby="gs-risico">
-    <div class="gs-kop"><p class="gs-jaar">1738</p><p class="gs-tag">Hoe het zo gekomen is</p><h2 id="gs-risico">Waarom niemand een oneindige prijs wil</h2></div>
-    <figure class="gs-foto"><img src="foto/risico.jpg" width="613" height="1000" alt="Prent van een man met een lange pruik." loading="lazy"><figcaption>Daniel Bernoulli. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Daniel_Bernoulli_001.jpg">Johann Jakob Haid</a>, publiek domein, bewerkt.</figcaption></figure>
-    <p>Een raadsel uit 1713: je gooit een munt tot hij op kop valt. Kop bij de eerste worp levert € 2 op, bij de tweede € 4, bij de derde € 8, en zo steeds het dubbele. Gemiddeld levert dit spel oneindig veel op, want elke volgende worp telt even zwaar mee. Toch wil bijna niemand er meer dan een paar euro voor betalen. Waarom niet?</p>
-    <p>De Zwitserse wiskundige Daniel Bernoulli, geboren in Groningen, gaf in 1738 een antwoord, in een artikel voor de Academie van Sint-Petersburg. Daarom heet het raadsel de Sint-Petersburgparadox. Zijn idee: elke extra euro is je iets minder waard dan de vorige. Duizend euro erbij betekent veel voor wie niets heeft, en weinig voor een miljonair. Daarom kies je liever zeker € 50 dan een gok op € 0 of € 100.</p>
-    <p class="gs-brug">Dat is de kern van dit hoofdstuk: wie onzekerheid draagt, wil daar iets voor terug. Die beloning heet de risicopremie.</p>
-  </aside>
-
-  <section class="block voorbeeld" aria-labelledby="vb-risico">
-    <p class="vb-tag">Uit het leven</p>
-    <h2 id="vb-risico">Vijf jaar sparen tegenover vijf jaar beleggen</h2>
-    <p>Noor zet € 1.000 op een spaarrekening, haar broer Sem belegt € 1.000 in aandelen. Zo zou het kunnen lopen. De jaren zijn verzonnen, maar zulke uitschieters komen echt voor.</p>
-    <div class="vb-tekening">
-      <!-- DIAGRAM-vb-risico -->
-    </div>
-    <p class="vb-les"><b>Wat je hier ziet.</b> Na vijf jaar heeft Sem € 1.293 en Noor € 1.083: beleggen leverde meer op. Maar in het tweede jaar zag Sem € 142 verdwijnen, en had hij het geld toen nodig gehad, dan had hij met verlies moeten verkopen. Noor wist elk jaar wat ze kreeg. Dat verschil in zekerheid is het risico; het extra rendement is de beloning ervoor.</p>
-  </section>
-
-  <aside class="block analogie"><h2>Vergelijk het met</h2>
-    <p>Een vaste baan of een eigen zaak. In loondienst weet je elke maand wat je krijgt. Met een eigen zaak verdien je gemiddeld misschien meer, maar sommige jaren heel veel en andere jaren niets. Niemand begint een zaak voor hetzelfde gemiddelde als een vast salaris: de onzekerheid moet iets opleveren.</p></aside>
+  <p class="opening">Iemand belooft je 15 procent per jaar, zonder enig risico. Ben je blij, of op je hoede? Trek eerst eens een paar jaren en kijk wat er gebeurt.</p>
 
   <figure class="lab">
-    <div class="lab-head"><span class="lab-tag">Zelf proberen</span><h2>Duizend jaren in één klik</h2></div>
+    <div class="lab-head"><h2>Duizend jaren in één klik</h2></div>
     <div class="lab-body">
       <div id="rr-plot"></div>
       <div class="row"><button class="btn primair" type="button" id="rr-trek">Trek 1.000 jaren</button><button class="btn" type="button" id="rr-een">Trek één jaar</button></div>
@@ -46,26 +17,55 @@
     <figcaption>Verzonnen jaren, getrokken uit een eenvoudig model met gemiddelden en schommelingen die lijken op die van de afgelopen decennia. Geen voorspelling: de toekomst kan beter of slechter uitvallen.</figcaption>
   </figure>
 
-  <h2>Geen gratis lunch</h2>
-  <p>Uit dit alles volgt een nuttige vuistregel: <b>hoog rendement zonder risico bestaat niet</b>. Bestond het wel, dan zou iedereen het kopen, tot de prijs zo hoog was dat het rendement verdween. Belooft iemand je toch een hoog, zeker rendement, dan zijn er twee mogelijkheden: het risico is er wel maar wordt niet verteld, of het is oplichting. Veel oplichters betalen oude klanten uit met het geld van nieuwe, tot er geen nieuwe meer bijkomen. Dat heet een piramidespel.</p>
-  <p>Hoeveel risico je kunt dragen, hangt vooral af van wanneer je het geld nodig hebt. Wie volgend jaar een huis wil kopen, kan zich geen jaar van −30 procent permitteren. Wie spaart voor over dertig jaar, heeft tijd om slechte jaren uit te zitten. Daarover gaat hoofdstuk 17.</p>
+  <p><b>Rendement</b> is wat een belegging in een jaar oplevert, als percentage van wat je erin stak. Bij een aandeel is dat de koersstijging plus het dividend. Gaat de koers van € 100 naar € 104 en krijg je € 2 dividend, dan is je rendement 6 procent. Daalt de koers, dan is het rendement negatief.</p>
 
-  <details class="formule"><summary>De formule erachter</summary><div class="f-body">
+  <p><b>Risico</b> betekent bij beleggen: hoe ver de uitkomst kan afwijken van wat je verwachtte. Een spaarrekening heeft bijna geen risico: je weet vooraf wat je krijgt. Een aandeel kan in een goed jaar 30 procent stijgen en in een slecht jaar 30 procent dalen. In 2008 verloor de Amsterdamse AEX-index meer dan de helft van zijn waarde.</p>
+
+  <details class="formule"><summary>Rendement en schommeling uitrekenen</summary><div class="f-body">
     <p>Het rendement over één jaar:</p>
     <p class="mono">rendement = (koers eind − koers begin + dividend) / koers begin</p>
     <p>Risico meten beleggers meestal met de <b>standaarddeviatie</b>: hoe ver de jaren gemiddeld van het gemiddelde afliggen. In het lab is die voor aandelen 17 procentpunt. Ongeveer twee van de drie jaren vallen dan tussen 7 − 17 = −10% en 7 + 17 = +24%.</p>
   </div></details>
 
-  <aside class="weetje" aria-label="Wist je dat?"><div>
-    <p class="wj-tag">Wist je dat?</p>
+  <section class="block voorbeeld" aria-labelledby="vb-risico">
+    <h2 id="vb-risico">Vijf jaar sparen tegenover vijf jaar beleggen</h2>
+    <p>Noor zet € 1.000 op een spaarrekening, haar broer Sem belegt € 1.000 in aandelen. Zo zou het kunnen lopen. De jaren zijn verzonnen, maar zulke uitschieters komen echt voor.</p>
+    <div class="vb-tekening">
+      <!-- DIAGRAM-vb-risico -->
+    </div>
+    <p class="vb-les"><b>Wat je hier ziet.</b> Na vijf jaar heeft Sem € 1.293 en Noor € 1.083: beleggen leverde meer op. Maar in het tweede jaar zag Sem € 142 verdwijnen, en had hij het geld toen nodig gehad, dan had hij met verlies moeten verkopen. Noor wist elk jaar wat ze kreeg. Dat verschil in zekerheid is het risico; het extra rendement is de beloning ervoor.</p>
+  </section>
+
+  <h2>Waarom iemand die slechte jaren wil</h2>
+
+  <p>Wie in loondienst is, weet elke maand wat er binnenkomt. Met een kraam heb je topjaren en jaren met bijna niets. Niemand begint een kraam om gemiddeld hetzelfde te verdienen als in een vaste baan. De onzekerheid moet iets opleveren.</p>
+
+  <p>Met geld gaat het net zo. De meeste mensen vinden zekerheid prettig. Wie geld wil ophalen bij beleggers en risico laat lopen, moet ze daarom gemiddeld méér bieden dan een spaarrekening. Dat extra heet de <span class="mark">risicopremie</span>. Daardoor levert iets met meer risico op lange termijn gemiddeld meer op, maar zonder garantie, en met slechte jaren ertussen.</p>
+
+  <aside class="block geschiedenis gs-portret" aria-labelledby="gs-risico">
+    <div class="gs-kop"><p class="gs-jaar">1738</p><h2 id="gs-risico">Waarom niemand een oneindige prijs wil</h2></div>
+    <figure class="gs-foto"><img src="foto/risico.jpg" width="613" height="1000" alt="Prent van een man met een lange pruik." loading="lazy"><figcaption>Daniel Bernoulli. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Daniel_Bernoulli_001.jpg">Johann Jakob Haid</a>, publiek domein, bewerkt.</figcaption></figure>
+    <p>Een raadsel uit 1713: je gooit een munt tot hij op kop valt. Kop bij de eerste worp levert € 2 op, bij de tweede € 4, bij de derde € 8, en zo steeds het dubbele. Gemiddeld levert dit spel oneindig veel op, want elke volgende worp telt even zwaar mee. Toch wil bijna niemand er meer dan een paar euro voor betalen. Waarom niet?</p>
+    <p>De Zwitserse wiskundige Daniel Bernoulli, geboren in Groningen, gaf in 1738 een antwoord, in een artikel voor de Academie van Sint-Petersburg. Daarom heet het raadsel de Sint-Petersburgparadox. Zijn idee: elke extra euro is je iets minder waard dan de vorige. Duizend euro erbij betekent veel voor wie niets heeft, en weinig voor een miljonair. Daarom kies je liever zeker € 50 dan een gok op € 0 of € 100.</p>
+    <p class="gs-brug">Wie onzekerheid draagt, wil daar iets voor terug. Die beloning heet de risicopremie.</p>
+  </aside>
+
+  <p>Daartussenin zitten <b>obligaties</b>: leningen aan een overheid of bedrijf, met een vaste rente. Ze schommelen minder dan aandelen, en leveren gemiddeld ook minder op.</p>
+
+  <aside class="weetje"><div>
     <p>Harry Markowitz kreeg in 1990 de Nobelprijs voor zijn wiskunde om rendement en risico zo goed mogelijk af te wegen. Voor zijn eigen pensioenpot koos hij in het begin gewoon de helft aandelen en de helft obligaties. Zijn uitleg: hij wilde zijn spijt later zo klein mogelijk houden.</p>
   </div></aside>
 
-  <div class="block onthoud"><h2>Dit weet je nu</h2><ul>
+  <h2>Dus die 15 procent zonder risico?</h2>
+
+  <p>Wees op je hoede. <b>Hoog rendement zonder risico bestaat niet</b>. Bestond het wel, dan zou iedereen het kopen, tot de prijs zo hoog was dat het rendement verdween. Belooft iemand je toch een hoog, zeker rendement, dan zijn er twee mogelijkheden: het risico is er wel maar wordt niet verteld, of het is oplichting. Veel oplichters betalen oude klanten uit met het geld van nieuwe, tot er geen nieuwe meer bijkomen. Dat heet een piramidespel.</p>
+
+  <p>Hoeveel risico je kunt dragen, hangt vooral af van wanneer je het geld nodig hebt. Wie volgend jaar een huis wil kopen, kan zich geen jaar van −30 procent permitteren. Wie spaart voor over dertig jaar, heeft tijd om slechte jaren uit te zitten. Daarover gaat hoofdstuk 17.</p>
+
+  <ul class="kern" hidden>
     <li>Rendement is wat een belegging per jaar oplevert: koerswinst plus dividend, als percentage.</li>
     <li>Risico is hoe ver de uitkomst kan afwijken, en hoe groot de kans op een slecht jaar is.</li>
     <li>Meer risico gaat gemiddeld samen met meer rendement: de risicopremie. Gemiddeld, niet gegarandeerd.</li>
-    <li>Hoog rendement zonder risico bestaat niet. Wie het belooft, verzwijgt iets of liegt.</li></ul></div>
-  <div class="quiz" data-quiz="risico"></div>
+    <li>Hoog rendement zonder risico bestaat niet. Wie het belooft, verzwijgt iets of liegt.</li></ul>
 </section>
 

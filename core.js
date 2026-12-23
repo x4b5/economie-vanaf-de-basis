@@ -92,7 +92,8 @@
     a.textContent = open.length ? n + ' van ' + alle.length + ' opdrachten gelukt, naar de volgende' : 'Alle ' + alle.length + ' opdrachten gelukt';
     if (open.length) a.href = '#' + open[0]; else a.removeAttribute('href');
   }
-  const klaar = v => { const qs = (window.QUIZ || {})[v] || []; return qs.length > 0 && qs.every((q, i) => state.quiz[v + ':' + i]); };
+  // afgerond: het hoofdstuk uitgelezen, of alle vragen goed uit de tijd dat elk hoofdstuk nog een toets had
+  const klaar = v => { if ((state.gelezen || {})[v]) return true; const qs = (window.QUIZ || {})[v] || []; return qs.length > 0 && qs.every((q, i) => state.quiz[v + ':' + i]); };
 
   /* ------- labs ------- */
   const labs = {};      // view -> [initfuncties]
@@ -101,10 +102,10 @@
 
   /* ------- opbouw ------- */
   const DELEN = {
-    1: ['Geld en economie', 'Wat is geld eigenlijk, wie bepaalt prijzen, en waarom gaat het soms flink mis?'],
-    2: ['Aandelen en beleggen', 'Wat koop je als je een aandeel koopt, en waarom levert het op lange termijn meestal meer op dan sparen, met meer risico?'],
-    3: ['Crypto en blockchain', 'Kun je geld maken zonder bank? Welk probleem lost een blockchain op, en wat zijn de risico’s?'],
-    4: ['De Nederlandse praktijk', 'Hoe werkt het hier: sparen of beleggen, belasting in box 3, pensioen en een hypotheek.']
+    1: ['Op het plein', 'Geld, prijzen, rente en banken. Alles wat er om je kraam heen gebeurt.'],
+    2: ['Je fabriek op de beurs', 'Aandelen, risico en geduld. Wat er gebeurt als anderen meedoen, en als jij ergens in meedoet.'],
+    3: ['De klant met bitcoin', 'Kan geld zonder bank? Hoe dat werkt, en wat er mis kan gaan.'],
+    4: ['Je eigen geld', 'Sparen of beleggen, box 3, een huis en je pensioen. Zo is het in Nederland geregeld.']
   };
   let hoofdstukken = [];
   let views = {};
@@ -170,18 +171,15 @@
     $('#voortgang-tekst').textContent = n + ' van ' + hoofdstukken.length + ' hoofdstukken afgerond';
     $('#voortgang-bar').style.transform = 'scaleX(' + (n / hoofdstukken.length) + ')';
     toonProeven();
-    $('#voortgang-wis').hidden = Object.keys(state.quiz).length === 0 && Object.keys(state.proef || {}).length === 0 && Object.keys(state.eigen || {}).length === 0;
+    $('#voortgang-wis').hidden = Object.keys(state.quiz).length === 0 && Object.keys(state.proef || {}).length === 0 && Object.keys(state.eigen || {}).length === 0 && Object.keys(state.gelezen || {}).length === 0 && !state.kraam;
     zetStartKnop();
     markeerNav();
   }
-  // de startknop gaat naar het laatst bezochte hoofdstuk, of anders naar het eerste dat nog niet af is
+  // de link onder het verhaal gaat naar het hoofdstuk waar je gebleven was
   function zetStartKnop() {
-    const n = hoofdstukken.filter(c => klaar(c.id)).length;
-    const laatst = hoofdstukken.find(c => c.id === state.laatst);
-    const doel = laatst && !klaar(laatst.id) ? laatst : hoofdstukken.find(c => !klaar(c.id));
-    const knop = $('#start-knop');
-    if (doel && (n > 0 || laatst)) { knop.href = '#' + doel.id; knop.textContent = 'Ga verder bij hoofdstuk ' + doel.nr; }
-    else { knop.href = '#' + hoofdstukken[0].id; knop.textContent = 'Begin bij hoofdstuk 1'; }
+    const laatst = hoofdstukken.find(c => c.id === state.laatst), knop = $('#start-knop');
+    knop.hidden = !laatst || klaar(laatst.id);
+    if (laatst) { knop.href = '#' + laatst.id; knop.textContent = 'Lees verder in ' + laatst.titel; }
   }
   function markeerNav() {
     const v = huidige();
@@ -196,9 +194,8 @@
     kopjes = [];
     const link = $('[data-nav="' + v + '"]');
     if (!link) return;
-    const doelen = $$(':scope > h2, :scope > .voorbeeld > h2, :scope > figure.lab > .lab-head > h2, :scope > .quiz', views[v]).map(k =>
-      k.classList.contains('quiz') ? { el: k, tekst: 'Toets jezelf' }
-        : k.closest('.lab-head') ? { el: k.closest('figure'), tekst: k.textContent, lab: true } : { el: k, tekst: k.textContent });
+    const doelen = $$(':scope > h2, :scope > .voorbeeld > h2, :scope > figure.lab > .lab-head > h2', views[v]).map(k =>
+      k.closest('.lab-head') ? { el: k.closest('figure'), tekst: k.textContent, lab: true } : { el: k, tekst: k.textContent });
     if (doelen.length < 2) return;
     const ul = h('ul', { class: 'op-pagina', 'aria-label': 'Op deze pagina' });
     doelen.forEach(d => {
@@ -227,48 +224,6 @@
     kopjes.forEach(d => { if (d === actief) d.knop.setAttribute('aria-current', 'location'); else d.knop.removeAttribute('aria-current'); });
   }
   const huidige = () => { const v = location.hash.slice(1); return views[v] ? v : 'start'; };
-
-  function bouwQuiz(el) {
-    const v = el.getAttribute('data-quiz');
-    const qs = window.QUIZ[v] || [];
-    el.textContent = '';
-    el.appendChild(h('h2', { text: 'Toets jezelf' }));
-    const slot = h('div');
-    qs.forEach((q, i) => {
-      const fb = h('p', { class: 'q-fb', 'aria-live': 'polite' });
-      const opts = h('div', { class: 'q-opts' });
-      // vaste, maar per vraag andere volgorde: de plek van het goede antwoord verraadt niets
-      let zaad = 7; for (const ch of v + ':' + i) zaad = (zaad * 31 + ch.charCodeAt(0)) % 2147483647;
-      const r = rng(zaad + 1), volgorde = q.a.map((t, j) => j);
-      for (let k = volgorde.length - 1; k > 0; k--) { const m = Math.floor(r() * (k + 1)); const t = volgorde[k]; volgorde[k] = volgorde[m]; volgorde[m] = t; }
-      const knoppen = [];
-      volgorde.forEach(j => {
-        const t = q.a[j];
-        const b = h('button', { class: 'opt', type: 'button', text: t });
-        b.dataset.j = j;
-        b.addEventListener('click', () => {
-          if (j === q.c) { goed(); const was = klaar(v); state.quiz[v + ':' + i] = true; save(); bouwNav(); eind(); if (!was && klaar(v)) window.TONEEL.feest(b); }
-          else { state.zwak = state.zwak || {}; state.zwak[v + ':' + i] = Math.min(3, (state.zwak[v + ':' + i] || 0) + 1); save(); b.classList.add('fout'); b.disabled = true; fb.className = 'q-fb fout'; fb.textContent = 'Nog niet. Kijk nog eens naar de uitleg hierboven en probeer een ander antwoord.'; }
-        });
-        opts.appendChild(b); knoppen.push(b);
-      });
-      function goed() {
-        knoppen.forEach(b => { b.disabled = true; if (+b.dataset.j === q.c) b.classList.add('goed'); });
-        fb.className = 'q-fb goed'; fb.textContent = q.why;
-      }
-      el.appendChild(h('div', { class: 'q' }, [h('p', { class: 'q-t' }, [h('span', { class: 'q-n', text: (i + 1) + '.' }), h('span', { text: q.q })]), opts, fb]));
-      if (state.quiz[v + ':' + i]) goed();
-    });
-    el.appendChild(slot);
-    function eind() {
-      slot.textContent = '';
-      if (klaar(v)) {
-        const idx = hoofdstukken.findIndex(c => c.id === v), nx = hoofdstukken[idx + 1];
-        slot.appendChild(h('p', { class: 'klaar', text: nx ? 'Hoofdstuk afgerond. Je bent klaar voor hoofdstuk ' + nx.nr + '.' : 'Hoofdstuk afgerond. Je hebt het hele leerpad doorlopen.' }));
-      }
-    }
-    eind();
-  }
 
   /* ------- herhaaltoets: tien willekeurige vragen uit alle hoofdstukken ------- */
   /* De rode draad: per hoofdstuk het probleem (data-vraag) en de oplossing in één zin. */
@@ -301,7 +256,7 @@
     'digitaal-geld': 'Eén gedeeld kasboek', 'blockchain': 'Een keten van hashes', 'mining': 'Proof of work', 'crypto-risico': 'Een munt met een eigen sleutel',
     'sparen-beleggen': 'Eerst een buffer, dan de horizon', 'box3': 'Belasting op een verondersteld rendement', 'pensioen': 'Drie pijlers', 'lenen': 'Lenen met rente en onderpand'
   };
-  // het beeld uit «Vergelijk het met», kort, als geheugensteun in het spiekbriefje
+  // het beeld bij elk hoofdstuk, kort, als geheugensteun in het spiekbriefje
   const BEELD = {
     'geld': 'festivalmuntjes: niemand wil ze om zichzelf, maar iedereen op het terrein neemt ze aan',
     'prijzen': 'de vismarkt aan het eind van de dag: de prijs zakt tot de bak leeg is',
@@ -325,20 +280,21 @@
     'lenen': 'nu al in het huis wonen en het in stukjes afbetalen, plus huur voor het geleende geld'
   };
 
-  /* spiekbriefje: alle «Dit weet je nu»-lijsten per hoofdstuk, opgehaald uit de hoofdstukken zelf */
+  /* spiekbriefje: de verborgen lijst .kern van elk hoofdstuk, opgehaald uit de hoofdstukken zelf */
   function spiekbriefje() {
     const box = $('#spiek');
     if (!box) return;
     const items = [];
     hoofdstukken.forEach(c => {
-      const ul = $('.onthoud ul', c.el);
+      const ul = $('.kern', c.el);
       if (!ul || c.id === 'overzicht') return;
+      const kern = ul.cloneNode(true); kern.hidden = false;
       const det = h('details', { class: 'spiek-hfst' }, [
         h('summary', {}, [h('span', { class: 'nr', text: c.nr }), document.createTextNode(c.titel)]),
-        h('p', { class: 'spiek-vraag' }, [h('span', { class: 'k-l', text: 'Het probleem' }), document.createTextNode(c.vraag)]),
+        h('p', { class: 'spiek-vraag' }, [h('span', { class: 'k-l', text: 'De vraag' }), document.createTextNode(c.vraag)]),
         BEELD[c.id] ? h('p', { class: 'spiek-beeld' }, [h('span', { class: 'k-l', text: 'Het beeld' }), document.createTextNode(BEELD[c.id].charAt(0).toUpperCase() + BEELD[c.id].slice(1) + '.')]) : null,
-        h('span', { class: 'k-l spiek-ul-l', text: 'Dit weet je nu' }),
-        ul.cloneNode(true),
+        h('span', { class: 'k-l spiek-ul-l', text: 'Om te onthouden' }),
+        kern,
         eigenInSpiek[c.id] = h('p', { class: 'spiek-eigen', hidden: '' }, [h('span', { class: 'k-l', text: 'In je eigen woorden' }), h('span')]),
         h('a', { class: 'spiek-link', href: '#' + c.id, text: 'Naar hoofdstuk ' + c.nr + ' →' })]);
       items.push(det);
@@ -354,46 +310,8 @@
     items.forEach(d => box.appendChild(d));
   }
 
-  /* in je eigen woorden: vóór de samenvatting zelf de kern formuleren (wordt lokaal bewaard) */
+  /* zinnen die lezers eerder zelf schreven, blijven bewaard en staan in het spiekbriefje */
   const eigenInSpiek = {};
-  function eigenWoorden() {
-    state.eigen = state.eigen || {};
-    hoofdstukken.forEach(c => {
-      const ont = $('.onthoud', c.el);
-      if (!ont || !OPLOSSING[c.id]) return;
-      const id = 'eigen-' + c.id;
-      const ta = h('textarea', { id, rows: '3', placeholder: 'Het probleem was … De oplossing is …' });
-      ta.value = state.eigen[c.id] || '';
-      const status = h('span', { class: 'eigen-status', 'aria-live': 'polite' });
-      const kern = h('div', { class: 'eigen-kern', hidden: '' }, [h('span', { class: 'k-l', text: 'De kern volgens dit hoofdstuk' }),
-        h('p', {}, [h('b', { text: 'Probleem: ' }), document.createTextNode(c.vraag)]),
-        h('p', {}, [h('b', { text: 'Oplossing: ' }), document.createTextNode(OPLOSSING[c.id])])]);
-      const knop = h('button', { type: 'button', class: 'btn', 'aria-expanded': 'false', text: 'Vergelijk met de kern' });
-      knop.addEventListener('click', () => {
-        const open = kern.hidden;
-        kern.hidden = !open;
-        knop.setAttribute('aria-expanded', open ? 'true' : 'false');
-        knop.textContent = open ? 'Verberg de kern' : 'Vergelijk met de kern';
-      });
-      let timer = null;
-      ta.addEventListener('input', () => {
-        clearTimeout(timer);
-        timer = setTimeout(() => {
-          const t = ta.value.trim();
-          if (t) state.eigen[c.id] = t; else delete state.eigen[c.id];
-          save();
-          status.textContent = t ? 'Bewaard op dit apparaat.' : '';
-          vulEigenInSpiek(c.id);
-        }, 400);
-      });
-      ont.parentNode.insertBefore(h('aside', { class: 'block eigen' }, [
-        h('h2', {}, [h('label', { for: id, text: 'In je eigen woorden' })]),
-        h('p', { text: 'Leg in één of twee zinnen uit welk probleem de techniek uit dit hoofdstuk oplost, en hoe. Doe alsof je het aan een vriend vertelt: wat je zelf onder woorden brengt, onthoud je beter. Klik daarna op «Vergelijk met de kern» en kijk wat je mist.' }),
-        ta,
-        h('div', { class: 'row' }, [knop, status]),
-        kern]), ont);
-    });
-  }
   function vulEigenInSpiek(id) {
     const p = eigenInSpiek[id];
     if (!p) return;
@@ -449,39 +367,15 @@
     hoofdstukken.filter(c => OPLOSSING[c.id]).forEach(c => {
       ol.appendChild(h('li', null, [
         h('a', { class: 'k-nr', href: '#' + c.id, text: 'Hoofdstuk ' + c.nr, 'aria-label': 'Hoofdstuk ' + c.nr + ': ' + c.titel }),
-        h('p', { class: 'k-prob' }, [h('span', { class: 'k-l', text: 'Probleem' }), h('span', { text: c.vraag })]),
+        h('p', { class: 'k-prob' }, [h('span', { class: 'k-l', text: 'Vraag' }), h('span', { text: c.vraag })]),
         h('span', { class: 'k-pijl', 'aria-hidden': 'true', html: teken('rechts') }),
-        h('p', { class: 'k-opl' }, [h('span', { class: 'k-l', text: 'Oplossing' }), h('span', { text: OPLOSSING[c.id] })])
+        h('p', { class: 'k-opl' }, [h('span', { class: 'k-l', text: 'Antwoord' }), h('span', { text: OPLOSSING[c.id] })])
       ]));
     });
   }
 
   // leestijd in woorden: «ongeveer 50 minuten» of «ongeveer 1,5 uur»
   const duur = m => m < 90 ? 'ongeveer ' + (Math.round(m / 5) * 5) + ' minuten' : 'ongeveer ' + nl(Math.round(m / 30) / 2, Math.round(m / 30) % 2 ? 1 : 0) + ' uur';
-
-  /* tussenstop aan het eind van deel 1 en 2: wat je in dit deel hebt opgebouwd, als één keten */
-  function tussenstops() {
-    const TUSSEN = {
-      1: 'Elk hoofdstuk loste een probleem op dat het vorige liet liggen. Samen vormen ze het verhaal van geld: wat het is, hoe het zijn waarde krijgt en verliest, en waarom het systeem soms wankelt:',
-      2: 'Samen vormen deze hoofdstukken de kern van beleggen: wat je koopt, hoe de prijs ontstaat, waarom er risico bij hoort en hoe je dat risico klein houdt:',
-      3: 'Zo past crypto in elkaar: een probleem van digitaal geld, een gedeeld kasboek, een manier om af te spreken wie erin schrijft, en de risico’s die overblijven:'
-    };
-    [1, 2, 3].forEach(d => {
-      const deel = hoofdstukken.filter(c => c.deel === d && KORT[c.id]);
-      const laatste = deel[deel.length - 1], volgend = DELEN[d + 1];
-      if (!laatste) return;
-      const plek = $('.vooruit', laatste.el) || $('.pager', laatste.el);
-      const rij = h('ol', { class: 'tussen-rij' });
-      deel.forEach(c => rij.appendChild(h('li', null, [h('a', { href: '#' + c.id, text: KORT[c.id] })])));
-      laatste.el.insertBefore(h('aside', { class: 'tussenstop', 'aria-labelledby': 'tussen-' + d }, [
-        h('span', { class: 'k-l', text: 'Tussenstop' }),
-        h('h2', { id: 'tussen-' + d, text: 'Deel ' + d + ' zit erop: ' + DELEN[d][0].toLowerCase() }),
-        h('p', { text: TUSSEN[d] }),
-        rij,
-        h('p', { class: 'tussen-verder', text: 'Hierna komt deel ' + (d + 1) + ', ' + volgend[0] + '. ' + volgend[1] })
-      ]), plek);
-    });
-  }
 
   /* ------- zoeken in alle hoofdstukken ------- */
   function zoeken() {
@@ -490,7 +384,7 @@
     const plat = t => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
     const blokken = [];
     hoofdstukken.forEach(c => $$('p, li, dd, dt, h1, h2, figcaption', c.el).forEach(el => {
-      if (el.closest('.lab-body, .quiz, .pager, .vooruit, .herhaal, .koppel, .spiek, .eigen, .tussenstop')) return;
+      if (el.closest('.lab-body, .pager, .vooruit, .herhaal, .koppel, .spiek, .kern')) return;
       const t = el.textContent.replace(/\s+/g, ' ').trim();
       if (t) blokken.push({ c, el, t, p: plat(t) });
     }));
@@ -651,7 +545,7 @@
       if (c.id === 'overzicht') return;
       const gehad = new Set();
       $$('p, li', c.el).forEach(blok => {
-        if (blok.closest('.lab, .quiz, .ch-head, .pager, .vooruit, dl, table, figcaption, .route')) return;
+        if (blok.closest('.lab, .kern, .ch-head, .pager, .vooruit, dl, table, figcaption, .route')) return;
         const loper = document.createTreeWalker(blok, NodeFilter.SHOW_TEXT, {
           acceptNode: n => n.parentElement.closest('a, b, strong, button, code, .term') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
         });
@@ -779,42 +673,42 @@
       titel: s.getAttribute('data-title'), vraag: s.getAttribute('data-vraag'), el: s
     }));
     hoofdstukken.forEach((c, i) => {
-      // tijd: lopende tekst bij 180 woorden per minuut, drie minuten per opdracht, één per toetsvraag
+      // tijd: lopende tekst bij 180 woorden per minuut, drie minuten per opdracht
       // woorden tellen zonder het hoofdstuk te kopiëren: labs, toetsen, uitklapblokken en tekeningen overslaan
       let aantal = 0;
       const loper = document.createTreeWalker(c.el, NodeFilter.SHOW_TEXT, {
-        acceptNode: n => n.parentElement.closest('.lab-body, .quiz, details, svg') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
+        acceptNode: n => n.parentElement.closest('.lab-body, .kern, details, svg') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
       });
       while (loper.nextNode()) aantal += loper.currentNode.nodeValue.split(/\s+/).filter(Boolean).length;
-      const min = Math.max(5, Math.round(aantal / 180 + $$('.opdracht', c.el).length * 3 + ((window.QUIZ || {})[c.id] || []).length));
+      const min = Math.max(5, Math.round(aantal / 180 + $$('.opdracht', c.el).length * 3));
       c.min = min;
       const kicker = $('.kicker', c.el);
-      kicker.textContent = 'Deel ' + c.deel + '\u00a0· ' + DELEN[c.deel][0] + '\u00a0· Hoofdstuk ' + c.nr + ' van ' + hoofdstukken.length + '\u00a0· ± ' + min + '\u00a0minuten';
+      kicker.textContent = 'Hoofdstuk ' + c.nr + '\u00a0· ± ' + min + '\u00a0minuten';
       const ik = icoon(c.id);
       if (ik) { ik.className = 'kicker-icoon'; kicker.insertBefore(ik, kicker.firstChild); }
-      // de opening van het hoofdstuk: titel naast de scène (zie toneel.js)
-      const kop = $('.ch-head', c.el);
-      kop.setAttribute('data-toneel', c.id);
-      kop.appendChild(h('div', { class: 'toneel-vak' }));
+      // de plaat staat in de kop, tenzij het hoofdstuk hem zelf ergens neerzet (.plaatplek)
+      const kop = $('.ch-head', c.el), bij = window.KRAAM.bij(c.id);
+      if (!$('.plaatplek', c.el)) { kop.setAttribute('data-toneel', c.id); kop.appendChild(h('div', { class: 'toneel-vak' })); }
       const vorige = hoofdstukken[i - 1], volgende = hoofdstukken[i + 1];
+      const terug = h('a', { class: 'btn', href: '#start', text: 'Terug naar je kraam' });
+      terug.addEventListener('click', () => window.KRAAM.ga(bij));
       if (volgende) c.el.appendChild(h('aside', { class: 'vooruit', 'data-toneel': volgende.id }, [
         h('div', { class: 'toneel-vak' }),
-        h('span', { class: 'k-l', text: 'Het volgende probleem' }),
         h('p', { text: volgende.vraag }),
-        h('a', { class: 'btn primair', href: '#' + volgende.id, text: 'Naar hoofdstuk ' + volgende.nr + ': ' + volgende.titel })]));
-      c.el.appendChild(h('div', { class: 'pager' }, [
-        h('a', { class: 'btn', href: '#' + (vorige ? vorige.id : 'start'), text: vorige ? '← ' + vorige.nr + '. ' + vorige.titel : '← Naar het leerpad' }),
-        volgende ? null : h('a', { class: 'btn primair', href: '#start', text: 'Terug naar het leerpad' })]));
+        h('div', { class: 'row' }, [h('a', { class: 'btn primair', href: '#' + volgende.id, text: volgende.titel }), terug])]));
+      const pager = h('div', { class: 'pager' }, [
+        vorige ? h('a', { class: 'btn', href: '#' + vorige.id, text: '← ' + vorige.titel }) : h('span'), volgende ? null : terug]);
+      c.el.appendChild(pager);
+      // uitgelezen: het eind van het hoofdstuk komt in beeld nadat je zelf hebt gescrold
+      if (window.IntersectionObserver) new IntersectionObserver(l => {
+        if (!l.some(x => x.isIntersecting) || c.el.hidden || window.scrollY < 600 || klaar(c.id)) return;
+        state.gelezen = state.gelezen || {}; state.gelezen[c.id] = true; save(); bouwNav();
+      }).observe(pager);
     });
-    const totaal = hoofdstukken.reduce((t, c) => t + (c.min || 0), 0), sk = $('[data-view="start"] .kicker');
-    if (sk) sk.textContent = hoofdstukken.length + ' hoofdstukken · samen ' + duur(totaal) + ' · geen voorkennis nodig';
-    $$('.quiz').forEach(bouwQuiz);
     spiekbriefje();
     termen();
-    eigenWoorden();
     herhaaltoets();
     keten();
-    tussenstops();
     koppel();
     kopieerKnoppen();
     grootLab();
@@ -826,14 +720,12 @@
       return !!(state.proef || {})[id];
     };
     window.TONEEL.start();
+    window.KRAAM.start(state.kraam, s => { state.kraam = s; save(); $('#voortgang-wis').hidden = false; });
     zoeken();
     bouwNav();
     $('#nav-toggle').addEventListener('click', () => {
       const open = $('#rail').classList.toggle('open');
       $('#nav-toggle').setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-    $('#naar-leerpad').addEventListener('click', () => {
-      const k = $('#leerpad-kop'); k.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' }); k.focus({ preventScroll: true });
     });
     onthoudPlek();
     leesbalk();
@@ -841,12 +733,10 @@
     // overslaan-link: springt naar de inhoud zonder de hash (en dus het hoofdstuk) te veranderen
     $('#overslaan').addEventListener('click', e => { e.preventDefault(); $('#main').focus(); });
     $('#voortgang-wis').addEventListener('click', () => {
-      if (!window.confirm('Alle antwoorden, opdrachten, je eigen zinnen en afgeronde hoofdstukken wissen?')) return;
+      if (!window.confirm('Je kraam, alle opdrachten, antwoorden en afgeronde hoofdstukken wissen?')) return;
       state = { quiz: {} }; save(); window.TONEEL.ververs();
-      $$('.eigen textarea').forEach(t => { t.value = ''; });
-      $$('.eigen-status').forEach(t => { t.textContent = ''; });
       Object.keys(eigenInSpiek).forEach(vulEigenInSpiek);
-      $$('.quiz').forEach(bouwQuiz); bouwNav();
+      window.KRAAM.wis(); bouwNav();
     });
     // bladeren met de pijltjestoetsen, behalve in invoervelden, schuiven en knoppengroepen
     // «/» springt naar het zoekveld, zoals op veel sites
@@ -989,5 +879,5 @@
     window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => { /* dan maar zonder */ }); });
   }
 
-  window.ECO = { $, $$, svg, h, rng, nl, euro, cssv, reduced, plot, lab, seg, start, smal };
+  window.ECO = { $, $$, svg, h, rng, nl, euro, cssv, reduced, plot, lab, seg, start, smal, titel: id => (hoofdstukken.find(c => c.id === id) || {}).titel };
 })();

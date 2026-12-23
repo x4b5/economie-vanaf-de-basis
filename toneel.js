@@ -1,9 +1,8 @@
-/* Het toneel: de platen bij de hoofdstukken en op de startpagina. De platen zelf staan in scenes.js.
+/* Het toneel: de platen bij de hoofdstukken. De platen zelf staan in scenes.js.
 
    Een plek voor een plaat is een element met data-toneel="scène". Daarbinnen wijst een leeg vak (.toneel-vak)
-   aan waar getekend wordt. Er zijn drie soorten plekken:
-   - de opening van een hoofdstuk en van de startpagina: plaat met cijfers, uitleg, schuif en opdracht;
-   - een stap van het verhaal op de startpagina: de plaat beweegt mee met het scrollen;
+   aan waar getekend wordt. Er zijn twee soorten plekken:
+   - in een hoofdstuk, in de kop of verderop (.plaatplek): plaat met cijfers, uitleg, schuif en opdracht;
    - de vooruitblik op het volgende hoofdstuk: alleen de tekening. */
 (function () {
   'use strict';
@@ -21,7 +20,7 @@
 
   function bouw(el) {
     const id = el.dataset.toneel, S = SCENES[id], K = S.knop, vak = el.querySelector('.toneel-vak');
-    const soort = el.classList.contains('vooruit') ? 'vooruit' : el.classList.contains('reis-stap') && !el.classList.contains('hero') ? 'stap' : 'vol';
+    const soort = el.classList.contains('vooruit') ? 'vooruit' : 'vol';
     const p = { el, id, S, K, soort, t: S.begin || 0, v: 0, doel: null, nul: 0, gekozen: 0, wijdte: 0, tekening: '', labels: '', nr: ++teller };
     const beginV = () => !K ? 0 : K.tijd ? klem(((S.rust == null ? K.tijd[1] : S.rust) - K.tijd[0]) / (K.tijd[1] - K.tijd[0]), 0, 1) : K.v == null ? 0 : K.v;
     p.v = beginV();
@@ -104,8 +103,6 @@
     if (l !== p.labels) p.cijfers.innerHTML = p.labels = l;
   }
   const inBeeld = el => { const r = el.getBoundingClientRect(); return r.height > 0 && r.bottom > 0 && r.top < window.innerHeight; };
-  // hoe ver een stap van het verhaal al langs is geschoven: 0 onderaan het scherm, 1 als de plaat bovenaan staat
-  const langs = p => { const r = p.fig.getBoundingClientRect(), h = window.innerHeight; return klem((h * 0.8 - r.top) / (h * 0.75), 0, 1); };
   const beweegt = p => p.S.loopt || p.K && p.K.tijd && p.doel == null && p.soort === 'vol' || p.doel != null && Math.abs(p.doel - p.v) > 0.0005;
   function lus(nu) {
     raf = null;
@@ -126,7 +123,7 @@
   let wacht = false;
   function bijScroll() {
     if (wacht) return; wacht = true;
-    requestAnimationFrame(() => { wacht = false; platen.forEach(p => { if (p.soort === 'stap' && !rustig() && inBeeld(p.fig)) { p.v = langs(p); teken(p); } }); start_(); });
+    requestAnimationFrame(() => { wacht = false; start_(); });
   }
   function meet() { platen.forEach(p => { p.wijdte = p.svg.getBoundingClientRect().width; teken(p); }); }
 
