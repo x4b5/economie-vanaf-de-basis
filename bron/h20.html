@@ -1,9 +1,9 @@
 <!-- ======================= 20 ======================= -->
 <section class="view chapter" data-view="lenen" data-part="4" data-title="Lenen en hypotheek" data-vraag="Wat kost geld lenen, en hoe werkt een hypotheek?" hidden>
   <header class="ch-head"><p class="kicker"></p><h1>Lenen en hypotheek</h1>
-    <p class="lede">Lenen is geld van later nu uitgeven, en daarvoor betaal je rente. Voor een huis is dat bijna onvermijdelijk: niemand spaart drie ton bij elkaar voor zijn dertigste. Voor een telefoon of een vakantie is het vaak een dure manier om ongeduldig te zijn.</p></header>
+    <p class="lede">Lenen is geld van later nu uitgeven, en daarvoor betaal je rente. Bij een huis is dat voor de meeste kopers onvermijdelijk. Bij kleine leningen is de rente vaak zo hoog dat de aankoop merkbaar duurder wordt.</p></header>
 
-  <p class="opening">Je tekent voor een huis. Dertig jaar lang gaat er elke maand geld naar de bank. De adviseur vraagt: elke maand hetzelfde bedrag, of eerst veel en later weinig? Zet ze naast elkaar.</p>
+  <p class="opening">Een hypotheek van € 300.000 kan op twee manieren in dertig jaar worden afgelost: met een vaste maandlast, of met een vaste aflossing en een dalende maandlast. De tweede kost in totaal minder rente, maar is in het begin zwaarder.</p>
 
   <figure class="lab">
     <div class="lab-head"><h2>Annuïteit of lineair?</h2></div>
@@ -19,8 +19,8 @@
         <div class="readout"><span class="groot" id="hy-uit">–</span><span id="hy-uit2"></span></div>
       </div>
     </div>
-    <p class="opdracht"><b>Opdracht.</b> Een hypotheek van € 300.000 over dertig jaar, tegen 4% rente. Hoeveel is je eerste maandlast bij annuïteit, en bij lineair? Hoeveel rente betaal je in totaal? Zet de rente daarna op 2% en op 6%.</p>
-    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Bij 4% begint annuïteit op ongeveer € 1.430 per maand, en dat blijft zo. Lineair begint op ruim € 1.830, maar zakt elk jaar, en na zo'n twaalf jaar betaal je minder dan bij annuïteit. In totaal betaal je bij annuïteit ongeveer € 215.000 rente, bij lineair ongeveer € 180.000, omdat je schuld sneller kleiner wordt. Hoe hoger de rente, hoe groter het verschil.</p></details>
+    <p class="opdracht"><b>Om te proberen.</b> Een hypotheek van € 300.000 over dertig jaar, tegen 4% rente. Hoeveel is je eerste maandlast bij annuïteit, en bij lineair? Hoeveel rente betaal je in totaal? Zet de rente daarna op 2% en op 6%.</p>
+    <details class="antwoord"><summary>Uitkomst en verklaring</summary><p>Bij 4% begint annuïteit op ongeveer € 1.430 per maand, en dat blijft zo. Lineair begint op ruim € 1.830, maar zakt elk jaar, en na zo'n twaalf jaar betaal je minder dan bij annuïteit. In totaal betaal je bij annuïteit ongeveer € 215.000 rente, bij lineair ongeveer € 180.000, omdat je schuld sneller kleiner wordt. Hoe hoger de rente, hoe groter het verschil.</p></details>
     <figcaption>Bruto maandlasten, zonder hypotheekrenteaftrek, kosten en verzekeringen, met dezelfde rente gedurende dertig jaar. In werkelijkheid ligt de rente vast voor een aantal jaar en daarna opnieuw.</figcaption>
   </figure>
 
@@ -31,15 +31,17 @@
     <li><b>Lineair:</b> elke maand los je hetzelfde bedrag af, plus de rente over wat er nog openstaat. In het begin betaal je dus meer, maar je maandlast daalt elke maand.</li>
   </ul>
 
-  <p>Denk aan een berg zand die je moet wegscheppen, terwijl er elke dag een beetje bij stroomt: de rente. Schep je elke dag even hard, dan gaat in het begin het meeste op aan wat erbij kwam. Haal je elke dag evenveel van de berg af, dan werk je eerst harder, maar er stroomt sneller minder bij.</p>
+  <p>Het verschil komt doordat rente over de openstaande schuld wordt berekend. Bij annuïteit gaat in het begin het grootste deel van de maandlast op aan rente, zodat de schuld langzaam daalt. Bij lineair daalt de schuld sneller, en daarmee ook de rente die er elke maand bij komt.</p>
 
-  <details class="formule"><summary>De maandlast uitgerekend</summary><div class="f-body">
-    <p>Met lening <i>L</i>, maandrente <i>i</i> (jaarrente / 12) en <i>n</i> maanden is de vaste maandlast bij annuïteit:</p>
-    <p class="mono">maandlast = L × i / (1 − (1 + i)⁻ⁿ)</p>
-    <p>Bij lineair is de aflossing elke maand L / n, en de rente i maal de schuld die nog openstaat. Voorbeeld: € 300.000 tegen 4% over 360 maanden. Annuïteit: 300.000 × 0,00333 / (1 − 1,00333⁻³⁶⁰) ≈ € 1.432. Lineair, eerste maand: € 833 aflossing + € 1.000 rente = € 1.833.</p>
+  <details class="diep"><summary>De maandlast uitgerekend, en wat rente met de leencapaciteit doet</summary><div class="diep-in">
+    <div class="formule"><math display="block"><mrow><mi>A</mi><mo>&#x0003D;</mo><mi>L</mi><mspace width="0.167em" /><mfrac><mrow><mi>i</mi></mrow><mrow><mn>1</mn><mo>&#x02212;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>i</mi><msup><mo stretchy="false">&#x00029;</mo><mrow><mo>&#x02212;</mo><mi>n</mi></mrow></msup></mrow></mfrac></mrow></math><p><i>A</i> is de vaste maandlast bij een lening <i>L</i>, maandrente <i>i</i> en <i>n</i> maanden. Bij € 300.000, 4 procent en 360 maanden is dat € 1.432.</p></div>
+    <div class="formule"><math display="block"><mrow><msub><mi>A</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>L</mi></mrow><mrow><mi>n</mi></mrow></mfrac><mo>&#x0002B;</mo><mi>i</mi><mspace width="0.167em" /><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mi>L</mi><mo>&#x02212;</mo><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mfrac><mrow><mi>L</mi></mrow><mrow><mi>n</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math><p>Bij lineair aflossen is dit de last in maand <i>t</i>: de vaste aflossing plus rente over wat er nog openstaat. De eerste maand is € 833 plus € 1.000, samen € 1.833.</p></div>
+    <p>De eerste formule omgekeerd geeft het bedrag dat iemand bij een gegeven maandlast kan lenen.</p>
+    <div class="model" data-model="ruimte"></div>
+    <p>Zo werkt rentebeleid door in huizenprijzen: bij een vast aanbod van woningen bieden kopers wat ze kunnen lenen. De werkelijke leennormen houden ook rekening met inkomen, energielabel en de aftrek van rente, en die laat het model weg.</p>
   </div></details>
 
-  <h2>Waarom de bank het aandurft</h2>
+  <h2>Het huis als onderpand</h2>
 
   <p>Een <span class="mark">hypotheek</span> is een lening met je huis als onderpand. Kun je niet meer betalen, dan mag de bank het huis verkopen om haar geld terug te krijgen. Omdat dat de bank zekerheid geeft, is de rente lager dan bij andere leningen. Hoeveel je mag lenen, hangt af van je inkomen, de rente en de waarde van het huis; er zijn landelijke regels voor, zodat mensen niet meer lenen dan ze kunnen dragen. Meestal leg je de rente voor een aantal jaar vast, de <b>rentevaste periode</b>.</p>
 
@@ -49,17 +51,28 @@
 
   <p>Bij een hypotheek tot € 470.000 (de grens in 2026) kun je <b>Nationale Hypotheek Garantie</b> (NHG) krijgen. Daarvoor betaal je eenmalig 0,4 procent. Moet je je huis verkopen door bijvoorbeeld werkloosheid of een scheiding, en blijft er een schuld over, dan kan NHG die overnemen. Omdat de bank minder risico loopt, krijg je met NHG meestal een lagere rente.</p>
 
-  <h2>Een dijk die nog steeds rente geeft</h2>
+  <details class="diep"><summary>Wat inflatie met een schuld doet</summary><div class="diep-in">
+    <div class="formule"><math display="block"><mrow><mtext>reële&#x000A0;last&#x000A0;in&#x000A0;jaar&#x000A0;</mtext><mi>t</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>A</mi></mrow><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>&#x003C0;</mi><msup><mo stretchy="false">&#x00029;</mo><mrow><mi>t</mi></mrow></msup></mrow></mfrac></mrow></math><p>Een vaste maandlast <i>A</i> wordt in koopkracht elk jaar kleiner bij inflatie <math display="inline"><mrow><mi>&#x003C0;</mi></mrow></math>.</p></div>
+    <p>Bij 2 procent inflatie voelt een maandlast van € 1.432 na dertig jaar als € 790 in prijzen van nu. Omdat geldverstrekkers dat ook weten, zit de verwachte inflatie al in de rente. Voordeel heeft een lener alleen als de inflatie hoger uitvalt dan verwacht én de rente vaststaat. Dat gebeurde in 2022 bij huishoudens met een lange rentevaste periode.</p>
+    <p>De keuze tussen annuïteit en lineair is daarmee niet alleen een kwestie van totale rente. Wie lineair aflost, spaart in feite in het eigen huis tegen de hypotheekrente. Of dat gunstig is, hangt af van wat het geld elders zou opleveren, na belasting en bij vergelijkbaar risico.</p>
+  </div></details>
+
+  <h2>Een lening zonder einde</h2>
 
   <aside class="block geschiedenis" aria-labelledby="gs-lenen">
-    <div class="gs-kop"><p class="gs-jaar">1648</p><h2 id="gs-lenen">Een lening die nooit afloopt</h2></div>
+    <div class="gs-kop"><p class="gs-jaar">1648</p><h2 id="gs-lenen">De obligatie van de Lekdijk</h2></div>
     <figure class="gs-foto"><img src="foto/lenen.jpg" width="1000" height="655" alt="Een rivier met een dijk, een grote boom en in de verte een dorp." loading="lazy"><figcaption>De Lek bij Ameide, gezien vanaf de dijk. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Ameide_gezien_vanaf_de_Lekdijk_met_de_altijd_machtige_rivier_de_Lek.jpg">Jan dijkstra</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, bewerkt.</figcaption></figure>
     <p>In 1648 moest het hoogheemraadschap Lekdijk Bovendams een dijk langs de Lek herstellen. Het leende daarvoor 1000 gulden, tegen 5 procent rente en zonder einddatum. Zo’n eeuwigdurende lening los je nooit af: je betaalt alleen rente, voor altijd.</p>
     <p>Het papier bestaat nog. In 2003 kocht de Amerikaanse Yale-universiteit het, en in 2015 liet de universiteit de opvolger, het waterschap De Stichtse Rijnlanden, twaalf jaar achterstallige rente uitbetalen: 136 euro. Tegenwoordig levert het ongeveer 11 euro per jaar op.</p>
     <p class="gs-brug">Dit is het uiterste: alleen rente, nooit aflossen. Zo werkte ook de aflossingsvrije hypotheek. Sinds 2013 mag je de rente van een nieuwe hypotheek alleen aftrekken als je hem binnen dertig jaar helemaal aflost.</p>
   </aside>
 
-  <h2>Klein lenen: de dure kant</h2>
+  <details class="diep"><summary>Hypotheken en crises</summary><div class="diep-in">
+    <p>Òscar Jordà, Moritz Schularick en Alan Taylor brachten de balansen van banken in zeventien landen sinds 1870 in kaart. Het aandeel hypotheken in de kredietverlening steeg in de twintigste eeuw van ongeveer 30 naar ongeveer 60 procent. Sinds de Tweede Wereldoorlog hangen bankencrises en diepe recessies vooral samen met groei van hypotheekkrediet.</p>
+    <p>Atif Mian en Amir Sufi vergeleken Amerikaanse postcodegebieden. Tussen 2002 en 2005 groeide het hypotheekkrediet juist het hardst in gebieden waar de inkomens achterbleven, wat wijst op een ruimer aanbod van krediet en niet op betere vooruitzichten. In die gebieden vielen daarna de meeste wanbetalingen. Latere studies geven middengroepen en verwachtingen over huizenprijzen een grotere rol.</p>
+  </div></details>
+
+  <h2>Consumptief krediet</h2>
 
   <p>Er zijn veel vormen van lenen die niet als lenen voelen: rood staan, een creditcard, een doorlopend krediet, kopen op afbetaling, of achteraf betalen bij een webwinkel. De rente is veel hoger dan bij een hypotheek, en de bedragen zijn klein genoeg om ze te vergeten. De meeste leningen worden geregistreerd bij het <b>BKR</b>, het Bureau Krediet Registratie. Een bank kijkt daar bij een hypotheekaanvraag naar: een lopende lening verlaagt hoeveel je kunt lenen voor een huis, en een betalingsachterstand blijft jaren zichtbaar.</p>
 
@@ -74,12 +87,25 @@
 
   <p>Hoe langer en hoe meer je leent, hoe meer rente. En de rente-op-rente uit hoofdstuk 10 werkt nu tegen je: een schuld waarop je niet aflost, groeit. Bij een creditcard of rood staan betaal je vaak meer dan 10 procent per jaar. Niet voor niets moet elke reclame voor consumptief krediet de zin «Let op! Geld lenen kost geld» bevatten.</p>
 
+  <details class="diep"><summary>Waarom sommige mensen helemaal geen lening krijgen</summary><div class="diep-in">
+    <p>Als er meer vraag naar krediet is dan aanbod, zou de rente moeten stijgen. Banken wijzen in plaats daarvan aanvragers af. Joseph Stiglitz en Andrew Weiss verklaarden dat in 1981 met ongelijke informatie. Een hogere rente schrikt juist de voorzichtige leners af en verleidt de rest tot riskantere plannen.</p>
+    <div class="formule"><math display="block"><mrow><mi>&#x003C1;</mi><mo stretchy="false">&#x00028;</mo><mi>r</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">(</mo><mn>1</mn><mo>&#x02212;</mo><mi>q</mi><mo stretchy="false">&#x00028;</mo><mi>r</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">)</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>r</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mn>1</mn></mrow></math><p>Het verwachte rendement <math display="inline"><mrow><mi>&#x003C1;</mi></mrow></math> van de bank hangt af van de rente <i>r</i> en van de kans <i>q</i> op wanbetaling, die zelf met <i>r</i> stijgt. Voor het gemak is de opbrengst bij wanbetaling hier nul.</p></div>
+    <p>Vanaf een bepaald punt verlaagt een hogere rente de opbrengst. De bank stopt daar en rantsoeneert. Een kredietregistratie zoals het BKR en een onderpand verkleinen het informatieprobleem, en verklaren waarom een hypotheek goedkoper is dan roodstaan.</p>
+  </div></details>
+
   <aside class="weetje"><div>
     <p>De Stadsbank van Lening in Amsterdam leent al sinds 1614 geld uit tegen onderpand: je brengt een sieraad of een fiets, en krijgt een lening mee. Hij bestaat nog steeds en is een van de oudste financiële instellingen van Nederland.</p>
   </div></aside>
 
   <div class="block">
     <p>Hypotheekregels, grenzen en aftrekpercentages veranderen bijna elk jaar. De bedragen in dit hoofdstuk gelden bij het schrijven, voor 2026. Voor een echte hypotheek kun je advies vragen aan een erkend adviseur; de meeste mensen doen dat.</p></div>
+
+  <details class="diep literatuur"><summary>Literatuur, en waarom je die zou lezen</summary><div class="diep-in"><ul>
+    <li>J. Stiglitz en A. Weiss (1981), Credit Rationing in Markets with Imperfect Information, <i>American Economic Review</i> 71(3), 393–410. Waarom de kredietmarkt geen gewone markt is.</li>
+    <li>Ò. Jordà, M. Schularick en A. Taylor (2016), The Great Mortgaging, <i>Economic Policy</i> 31(85), 107–152. Hoe banken hypotheekbanken werden.</li>
+    <li>A. Mian en A. Sufi (2009), The Consequences of Mortgage Credit Expansion, <i>Quarterly Journal of Economics</i> 124(4), 1449–1496. De aanloop naar 2008 op postcodeniveau.</li>
+    <li>W. Goetzmann en K.G. Rouwenhorst (red.) (2005), <i>The Origins of Value</i>. Met een hoofdstuk over de eeuwigdurende obligatie van de Lekdijk.</li>
+  </ul></div></details>
 
   <ul class="kern" hidden>
     <li>Rente is de prijs van geld van later. Bij hoge rente en zonder aflossen groeit een schuld snel.</li>

@@ -127,7 +127,7 @@
 
     $('#dg-stuur').addEventListener('click', () => {
       gestuurd = true; $('#dg-stuur').disabled = true;
-      if (modus === 'bestand') { teken(); zeg('Gelukt, en dat is het probleem. Ana stuurde een kopie naar Bob en een kopie naar Carla, en heeft er zelf ook nog een. Er zijn nu drie munten.', 'fout'); }
+      if (modus === 'bestand') { teken(); zeg('Dit lukt, en dat is het probleem. Ana stuurde een kopie naar Bob en een kopie naar Carla, en heeft er zelf ook nog een. Er zijn nu drie munten.', 'fout'); }
       else if (modus === 'bank') { teken(); zeg('De bank zag dat Ana haar munt al aan Bob had gegeven en weigerde de tweede betaling. Dat werkt, zolang je de bank vertrouwt.', 'goed'); }
       else { bereken(); tNu = 0; speel(); }
     });
@@ -137,7 +137,7 @@
     return { redraw: teken, stop };
   });
 
-  // ---------- 14. De hash-machine ----------
+  // ---------- 14. SHA-256 ----------
   lab('blockchain', () => {
     const inp = $('#hs-in'), uit = $('#hs-uit'), msg = $('#hs-msg');
     let laatste = null;   // de hash van vóór de laatste wijziging
@@ -246,7 +246,7 @@
     return { stop };
   });
 
-  // ---------- 15. De race van de valsspeler ----------
+  // ---------- 15. De race van de aanvaller ----------
   lab('mining', () => {
     const sq = $('#rc-q'), sz = $('#rc-z'), msg = $('#rc-msg'), knop = $('#rc-start');
     let eerlijk = 0, vals = 0, timer = null, ronde = 0, r = rng(5), geschiedenis = [];
@@ -256,12 +256,12 @@
       $('#rc-q-out').textContent = sq.value + '%'; $('#rc-z-out').textContent = sz.value;
       const k = kans();
       $('#rc-kans').textContent = k >= 1 ? 'zeker' : k < 0.0001 ? '< 0,01%' : nl(k * 100, k < 0.01 ? 2 : 1) + '%';
-      $('#rc-kans2').textContent = 'kans dat de valsspeler de eerlijke ketting ooit inhaalt';
+      $('#rc-kans2').textContent = 'kans dat de aanvaller de eerlijke ketting ooit inhaalt';
       const box = $('#rc-plot'); box.textContent = '';
       const z = +sz.value, top = z + 13, X = Math.max(150, Math.ceil((geschiedenis.length - 1) / 50) * 50);
-      const P = plot(box, { W: smal() ? 400 : 560, H: 240, xmin: 0, xmax: X, ymin: -2, ymax: top, xt: [0, 50, 100, 150, 200, 250, 300, 350, 400].filter(v => v <= X), yt: [0, z, z + 12], xl: 'nieuwe blokken sinds de start', yl: 'achterstand', label: 'De achterstand van de valsspeler per nieuw blok. Onder de nullijn heeft hij gewonnen.', m: { l: 48 } });
+      const P = plot(box, { W: smal() ? 400 : 560, H: 240, xmin: 0, xmax: X, ymin: -2, ymax: top, xt: [0, 50, 100, 150, 200, 250, 300, 350, 400].filter(v => v <= X), yt: [0, z, z + 12], xl: 'nieuwe blokken sinds de start', yl: 'achterstand', label: 'De achterstand van de aanvaller per nieuw blok. Onder de nullijn heeft hij gewonnen.', m: { l: 48 } });
       svg('rect', { x: P.sx(0), y: P.sy(0), width: P.sx(X) - P.sx(0), height: P.sy(-2) - P.sy(0), style: 'fill:var(--loss)', opacity: 0.15 }, P.s);
-      svg('text', { x: P.sx(X) - 4, y: P.sy(-1) + 4, 'text-anchor': 'end', class: 'axl', style: 'fill:var(--loss)', text: 'valsspeler voor: hij wint' }, P.s);
+      svg('text', { x: P.sx(X) - 4, y: P.sy(-1) + 4, 'text-anchor': 'end', class: 'axl', style: 'fill:var(--loss)', text: 'aanvaller voor: hij wint' }, P.s);
       svg('line', { x1: P.sx(0), x2: P.sx(X), y1: P.sy(0), y2: P.sy(0), class: 's-ink', 'stroke-width': 1.5 }, P.s);
       if (geschiedenis.length > 1) svg('path', { d: geschiedenis.map((v, k) => (k ? 'L' : 'M') + P.sx(k).toFixed(1) + ' ' + P.sy(Math.min(v, top)).toFixed(1)).join(' '), class: 's-b f-none', 'stroke-width': 2.5 }, P.s);
       if (geschiedenis.length) { const k = geschiedenis.length - 1, v = geschiedenis[k]; const yv = P.sy(Math.min(v, top)); svg('circle', { cx: P.sx(k), cy: yv, r: 5, style: 'fill:var(--b)', stroke: 'var(--ink)', 'stroke-width': 1.5 }, P.s); svg('text', { x: P.sx(k) + (k > X * 0.75 ? -9 : 9), y: v > top - 3 ? yv + 18 : yv - 9, 'text-anchor': k > X * 0.75 ? 'end' : 'start', class: 'lbl halo', text: v > 0 ? v + ' achter' : v === 0 ? 'gelijk' : 'voor!' }, P.s); }
@@ -275,9 +275,9 @@
         if (r() < q) vals++; else eerlijk++;
         geschiedenis.push(eerlijk - vals);
         teken();
-        if (vals > eerlijk) { stop(); zeg('De valsspeler heeft de eerlijke ketting ingehaald na ' + (eerlijk + vals - +sz.value) + ' nieuwe blokken. Iedereen stapt over op zijn ketting, en de betaling is teruggedraaid.', 'fout'); }
-        else if (q < 0.5 && eerlijk - vals >= +sz.value + 12) { stop(); zeg('De valsspeler staat nu ' + (eerlijk - vals) + ' blokken achter en geeft op: hij raakt alleen maar verder achter. Al die stroom was voor niets.', 'goed'); }
-        else if (eerlijk + vals - +sz.value >= (q < 0.5 ? 150 : 400)) { stop(); zeg('Na ' + (q < 0.5 ? 150 : 400) + ' blokken staat de valsspeler ' + (eerlijk - vals) + ' blokken achter. Hij geeft op: al die stroom was voor niets.', 'goed'); }
+        if (vals > eerlijk) { stop(); zeg('De aanvaller heeft de eerlijke ketting ingehaald na ' + (eerlijk + vals - +sz.value) + ' nieuwe blokken. Iedereen stapt over op zijn ketting, en de betaling is teruggedraaid.', 'fout'); }
+        else if (q < 0.5 && eerlijk - vals >= +sz.value + 12) { stop(); zeg('De aanvaller staat nu ' + (eerlijk - vals) + ' blokken achter en geeft op: hij raakt alleen maar verder achter.', 'goed'); }
+        else if (eerlijk + vals - +sz.value >= (q < 0.5 ? 150 : 400)) { stop(); zeg('Na ' + (q < 0.5 ? 150 : 400) + ' blokken staat de aanvaller ' + (eerlijk - vals) + ' blokken achter. Hij geeft op.', 'goed'); }
       }, reduced() ? 15 : 60);
     });
     [sq, sz].forEach(x => x.addEventListener('input', () => { if (!timer) { eerlijk = 0; vals = 0; geschiedenis = []; zeg(''); } teken(); }));

@@ -584,12 +584,12 @@ svg('verdeling', 'Noor heeft 14.000 euro. Ze verdeelt het volgens de trap. 4000 
 
 # 18 · box 3: drie mensen, drie aanslagen
 svg('box3', 'Box 3 over 2026 voor drie alleenstaanden. Daan heeft 30.000 euro spaargeld: dat valt onder het heffingsvrij '
-    'vermogen van 59.357 euro, hij betaalt niets. Opa Kees heeft 80.000 euro spaargeld en betaalt 95 euro. Fatima heeft '
+    'vermogen van 59.357 euro, hij betaalt niets. Kees heeft 80.000 euro spaargeld en betaalt 95 euro. Fatima heeft '
     '20.000 euro spaargeld en 80.000 euro beleggingen en betaalt 740 euro, omdat beleggingen met een hoger fictief rendement tellen.',
     met_legenda([('muted', 'heffingsvrij (€ 59.357)', 'licht'), ('a', 'belast: spaargeld', 'vol'), ('b', 'belast: deels beleggingen', 'vol')],
                 [lambda W, smal, mk, y: staven([dict(titel='Box 3 over 2026, zonder partner', rijen=[
                     dict(label='Daan', sub='€ 30.000 spaargeld', segs=[(30000, 'muted', 'licht')], tekst=f'{euro(0)} belasting'),
-                    dict(label='Opa Kees', sub='€ 80.000 spaargeld', segs=[(59357, 'muted', 'licht'), (20643, 'a')], tekst=f'{euro(95)} belasting'),
+                    dict(label='Kees', sub='€ 80.000 spaargeld', segs=[(59357, 'muted', 'licht'), (20643, 'a')], tekst=f'{euro(95)} belasting'),
                     dict(label='Fatima', sub='€ 20.000 sparen, € 80.000 beleggen', segs=[(59357, 'muted', 'licht'), (40643, 'b')], tekst=f'{euro(740)} belasting'),
                 ])], W, smal, y)]))
 

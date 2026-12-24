@@ -1,15 +1,15 @@
 <!-- ======================= 3 ======================= -->
 <section class="view chapter" data-view="inflatie" data-part="1" data-title="Inflatie: waarom alles duurder wordt" data-vraag="Waarom wordt alles steeds duurder?" hidden>
   <header class="ch-head"><p class="kicker"></p><h1>Inflatie: waarom alles duurder wordt</h1>
-    <p class="lede">Je opa betaalde vroeger een paar gulden voor iets waar jij nu tientallen euro’s voor neertelt. Prijzen stijgen bijna altijd een beetje. Soms heel snel. Wat betekent dat voor het geld dat je hebt?</p></header>
+    <p class="lede">Prijzen stijgen in de meeste jaren met een paar procent, en soms veel sneller. Daardoor daalt wat je met een vast bedrag kunt kopen. Dit hoofdstuk laat zien hoe je dat meet, waar het vandaan komt en waarom centrale banken niet op nul mikken.</p></header>
 
-  <p class="opening">Je legt € 100 in een la en vergeet het. Tien jaar later vind je het terug. Er is niets af, en toch kun je er minder van kopen.</p>
+  <p class="opening">Een bedrag van € 100 in contanten is over tien jaar nog steeds € 100. Toch kun je er dan minder van kopen. Het verschil tussen het bedrag en wat je ermee kunt kopen, is de kern van inflatie.</p>
 
   <figure class="lab">
-    <div class="lab-head"><h2>Wat is je € 100 later nog waard?</h2></div>
+    <div class="lab-head"><h2>Koopkracht van € 100</h2></div>
     <div class="lab-body">
       <div id="inf-plot"></div>
-      <div class="legenda lijnen"><span><i class="stip loss"></i>in een la: koopkracht</span><span><i class="stip"></i>op een spaarrekening: koopkracht</span><span><i class="stip open"></i>dunne streepjes: bedrag op de rekening</span></div>
+      <div class="legenda lijnen"><span><i class="stip loss"></i>contant: koopkracht</span><span><i class="stip"></i>op een spaarrekening: koopkracht</span><span><i class="stip open"></i>dunne streepjes: bedrag op de rekening</span></div>
       <div class="cols">
         <div class="ctls">
           <label class="ctl" for="inf-i"><span>Inflatie per jaar: <output id="inf-i-out">2%</output></span>
@@ -20,24 +20,22 @@
         <div class="readout"><span class="groot" id="inf-uit">–</span><span id="inf-uit2"></span></div>
       </div>
     </div>
-    <p class="opdracht"><b>Opdracht.</b> Hoeveel is € 100 uit de la na 30 jaar nog waard bij 2% inflatie? Zet de spaarrente daarna op 2%: wat gebeurt er met de doorgetrokken lijn? En wat als de inflatie een paar jaar lang 10% is, zoals in 2022?</p>
-    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Bij 2% inflatie koop je met € 100 na 30 jaar nog wat nu € 55 kost. Is de spaarrente even hoog als de inflatie, dan blijft de doorgetrokken lijn vlak op € 100: het bedrag groeit, maar je kunt er precies evenveel mee kopen als nu. Pas wat harder groeit dan de inflatie, wint koopkracht. Bij 10% inflatie halveert je koopkracht in ruim zeven jaar.</p></details>
-    <figcaption>Koopkracht gemeten in prijzen van nu. Wat de streepjeslijn zegt: met het geld uit de la kun je dan nog kopen wat vandaag zoveel kost. De bedragen zijn rekenvoorbeelden; echte inflatie en rente veranderen elk jaar.</figcaption>
+    <p class="opdracht"><b>Om te proberen.</b> Hoeveel is € 100 contant na 30 jaar nog waard bij 2% inflatie? Zet de spaarrente daarna op 2%: wat gebeurt er met de doorgetrokken lijn? En wat als de inflatie een paar jaar lang 10% is, zoals in 2022?</p>
+    <details class="antwoord"><summary>Uitkomst en verklaring</summary><p>Bij 2% inflatie koop je met € 100 na 30 jaar nog wat nu € 55 kost. Is de spaarrente even hoog als de inflatie, dan blijft de doorgetrokken lijn vlak op € 100: het bedrag groeit, maar je kunt er precies evenveel mee kopen als nu. Pas wat harder groeit dan de inflatie, wint koopkracht. Bij 10% inflatie halveert je koopkracht in ruim zeven jaar.</p></details>
+    <figcaption>Koopkracht gemeten in prijzen van nu. Wat de streepjeslijn zegt: met het contante geld kun je dan nog kopen wat vandaag zoveel kost. De bedragen zijn rekenvoorbeelden; echte inflatie en rente veranderen elk jaar.</figcaption>
   </figure>
 
-  <p>Het gaat zoals een fietsband die langzaam leegloopt. Per dag merk je niets, na een maand fiets je op de velg.</p>
+  <p>Per maand is het verlies nauwelijks merkbaar. Over een loopbaan is het groot: bij 2 procent inflatie verliest een vast bedrag in dertig jaar bijna de helft van zijn koopkracht.</p>
 
-  <details class="formule"><summary>Uitrekenen wat je geld later waard is</summary><div class="f-body">
-    <p>Na <i>n</i> jaar inflatie <i>i</i> is een bedrag in koopkracht van nu nog waard:</p>
-    <p class="mono">koopkracht = bedrag / (1 + i)ⁿ</p>
-    <p>Bij 2% en 30 jaar: 100 / 1,02³⁰ = 100 / 1,81 ≈ € 55.</p>
-    <p>Krijg je rente <i>r</i>, dan groeit je bedrag met (1 + r)ⁿ. Wat telt, is de <b>reële rente</b>: ongeveer rente min inflatie. Bij 1,5% rente en 2% inflatie is die −0,5%: je bedrag groeit, maar je koopkracht krimpt.</p>
-    <p>Een handige vuistregel is de <b>regel van 72</b>: deel 72 door het percentage, dan weet je ongeveer na hoeveel jaar iets verdubbelt of halveert. Bij 2% inflatie halveert je koopkracht in ongeveer 36 jaar; bij 6% in ongeveer 12 jaar.</p>
+  <details class="diep"><summary>Reële rente en de vergelijking van Fisher</summary><div class="diep-in">
+    <div class="formule"><math display="block"><mrow><mtext>koopkracht</mtext><mo>&#x0003D;</mo><mfrac><mrow><mi>B</mi></mrow><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>&#x003C0;</mi><msup><mo stretchy="false">&#x00029;</mo><mi>n</mi></msup></mrow></mfrac></mrow></math><p>Een bedrag <i>B</i> is na <i>n</i> jaar inflatie <math display="inline"><mrow><mi>&#x003C0;</mi></mrow></math> nog dit waard in prijzen van nu. Bij 2 procent en 30 jaar wordt € 100 ongeveer € 55.</p></div>
+    <div class="formule"><math display="block"><mrow><mn>1</mn><mo>&#x0002B;</mo><mi>r</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn><mo>&#x0002B;</mo><mi>i</mi></mrow><mrow><mn>1</mn><mo>&#x0002B;</mo><mi>&#x003C0;</mi></mrow></mfrac></mrow></math><math display="block"><mrow><mi>r</mi><mo>&#x02248;</mo><mi>i</mi><mo>&#x02212;</mo><mi>&#x003C0;</mi></mrow></math><p>De reële rente <i>r</i> is wat je nominale rente <i>i</i> oplevert in koopkracht. Bij 1,5 procent rente en 2 procent inflatie is dat ongeveer −0,5 procent.</p></div>
+    <p>Voor beslissingen telt de verwachte inflatie, want de werkelijke is pas achteraf bekend. Is de inflatie hoger dan verwacht, dan verschuift er vermogen van wie heeft uitgeleend naar wie heeft geleend. Dat maakt onverwachte inflatie schadelijker dan voorspelbare.</p>
   </div></details>
 
-  <h2>Hoe meet je hoeveel duurder ‘alles’ wordt?</h2>
+  <h2>Hoe inflatie wordt gemeten</h2>
 
-  <p>Het ene product wordt duurder, het andere goedkoper. Daarom volg je niet één prijs, maar een hele mand.</p>
+  <p>Het ene product wordt duurder, het andere goedkoper. Statistiekbureaus volgen daarom niet één prijs, maar een vast pakket.</p>
 
   <p>Neem een vaste <b>boodschappenmand</b>: een lijst met wat een gemiddeld huishouden in een jaar koopt, van brood en huur tot stroom en een bioscoopkaartje. Kijk elke maand wat die hele mand kost. Stijgt de mand in een jaar van € 1.000 naar € 1.030, dan is de <span class="mark">inflatie</span> 3 procent. In Nederland doet het CBS dat, met de consumentenprijsindex (CPI).</p>
 
@@ -50,21 +48,30 @@
     <p class="vb-les"><b>Wat je hier ziet.</b> Niet alles werd evenveel duurder: de huur steeg met 4%, de energie met 58%. Samen werd Noors maand 10% duurder. Dat is háár inflatie. Verdient ze nog precies hetzelfde, dan kan ze van haar loon 10% minder kopen.</p>
   </section>
 
+  <details class="diep"><summary>Bereken je eigen inflatie, met vijf uitgavenposten</summary><div class="diep-in">
   <figure class="lab">
-    <div class="lab-head"><h2>Jouw eigen inflatie</h2></div>
+    <div class="lab-head"><h2>Inflatie per huishouden</h2></div>
     <div class="lab-body">
       <p class="peil">Rechts: hoeveel duurder elke post werd, in een verzonnen jaar met dure energie. Schuif hoe jij je geld verdeelt.</p>
       <div class="mand" id="mand"></div>
       <div class="readout"><span class="groot" id="mand-uit">–</span><span id="mand-uit2"></span></div>
     </div>
-    <p class="opdracht"><b>Opdracht.</b> Verdeel je uitgaven met de schuifjes. Wie huurt met een vaste huur en weinig energie gebruikt, en wie in een slecht geïsoleerd huis woont: hoeveel verschilt hun inflatie?</p>
-    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Het CBS-cijfer is een gemiddelde over alle huishoudens. Je eigen inflatie hangt af van waar jij je geld aan uitgeeft. Gaat een groot deel naar energie, dan kan jouw inflatie twee keer zo hoog zijn als het gemiddelde. Geef je weinig uit aan energie, dan merk je van zo’n jaar veel minder.</p></details>
+    <p class="opdracht"><b>Om te proberen.</b> Verdeel je uitgaven met de schuifjes. Wie huurt met een vaste huur en weinig energie gebruikt, en wie in een slecht geïsoleerd huis woont: hoeveel verschilt hun inflatie?</p>
+    <details class="antwoord"><summary>Uitkomst en verklaring</summary><p>Het CBS-cijfer is een gemiddelde over alle huishoudens. Je eigen inflatie hangt af van waar jij je geld aan uitgeeft. Gaat een groot deel naar energie, dan kan jouw inflatie twee keer zo hoog zijn als het gemiddelde. Geef je weinig uit aan energie, dan merk je van zo’n jaar veel minder.</p></details>
     <figcaption>De inflatie is een gewogen gemiddelde: elke prijsstijging telt mee naar het deel van je uitgaven dat eraan opgaat.</figcaption>
   </figure>
+  </div></details>
 
-  <p>Inflatie is geen prijsstijging van één product, maar van het geheel. Als alleen tomaten duurder worden door een slechte oogst, is dat vraag en aanbod uit hoofdstuk 2. Als bijna alles tegelijk duurder wordt, is dat inflatie. De andere kant van dezelfde munt: je geld wordt minder waard. Wat je met een bedrag kunt kopen, heet je <b>koopkracht</b>.</p>
+  <details class="diep"><summary>Waarom een vaste mand de inflatie overschat</summary><div class="diep-in">
+    <div class="formule"><math display="block"><mrow><mi>L</mi><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>k</mi></munder><msub><mi>s</mi><mi>k</mi></msub><mspace width="0.167em" /><mfrac><mrow><msubsup><mi>p</mi><mi>k</mi><mrow><mn>1</mn></mrow></msubsup></mrow><mrow><msubsup><mi>p</mi><mi>k</mi><mrow><mn>0</mn></mrow></msubsup></mrow></mfrac></mrow></math><math display="block"><mrow><mi>P</mi><mo>&#x0003D;</mo><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><msub><mo>&#x02211;</mo><mi>k</mi></msub><msubsup><mi>s</mi><mi>k</mi><mrow><mn>1</mn></mrow></msubsup><mspace width="0.167em" /><mfrac><mrow><msubsup><mi>p</mi><mi>k</mi><mrow><mn>0</mn></mrow></msubsup></mrow><mrow><msubsup><mi>p</mi><mi>k</mi><mrow><mn>1</mn></mrow></msubsup></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup></mrow></math><p><i>L</i> is de index van Laspeyres, met de oude uitgavendelen <math display="inline"><mrow><msub><mi>s</mi><mi>k</mi></msub></mrow></math>. <i>P</i> is die van Paasche, met de nieuwe. <math display="inline"><mrow><msubsup><mi>p</mi><mi>k</mi><mn>0</mn></msubsup></mrow></math> en <math display="inline"><mrow><msubsup><mi>p</mi><mi>k</mi><mn>1</mn></msubsup></mrow></math> zijn de prijzen van product <i>k</i> voor en na.</p></div>
+    <p>Mensen kopen minder van wat duurder wordt. Een vaste mand negeert dat en overschat de stijging. De mand van na de stijging onderschat haar.</p>
+    <div class="model" data-model="index"></div>
+    <p>Statistiekbureaus vernieuwen de mand daarom elk jaar. Er blijven twee lastige punten: nieuwe producten en kwaliteit. Kost een telefoon evenveel als vorig jaar maar kan hij meer, dan is hij in feite goedkoper geworden, en hoeveel is een schatting. De Boskin-commissie vond in 1996 dat de Amerikaanse index de inflatie met ongeveer 1,1 procentpunt per jaar overschatte. De methoden zijn sindsdien aangepast.</p>
+  </div></details>
 
-  <h2>Waar komt het vandaan?</h2>
+  <p>Inflatie is geen prijsstijging van één product, maar van het geheel. Als alleen tomaten duurder worden door een slechte oogst, is dat vraag en aanbod uit hoofdstuk 2. Als bijna alles tegelijk duurder wordt, is dat inflatie. Hetzelfde anders gezegd: geld wordt minder waard. Wat je met een bedrag kunt kopen, heet je <b>koopkracht</b>.</p>
+
+  <h2>Drie oorzaken</h2>
 
   <p>Meestal uit een van drie bronnen:</p>
 
@@ -74,23 +81,42 @@
     <li><b>Verwachtingen.</b> Verwacht iedereen hogere prijzen, dan vragen werknemers hogere lonen en verhogen bedrijven alvast hun prijzen. Dan wordt de verwachting vanzelf werkelijkheid.</li>
   </ul>
 
+  <details class="diep"><summary>Wat de inflatie van 2022 veroorzaakte</summary><div class="diep-in">
+    <p>Een prijsgolf heeft zelden één oorzaak, en welke het zwaarst woog bepaalt het beleid. Onderzoekers van de ECB berekenden in 2024 dat energieschokken ongeveer een kwart verklaren van de stijging van de kerninflatie in de eurozone tot de piek begin 2023. Gas was goed voor ongeveer de helft daarvan. Verstoorde toeleveringsketens speelden ook een aanzienlijke rol.</p>
+    <p>Kerninflatie laat energie en voeding zelf weg. Het gaat hier dus om doorwerking: bakkers en vervoerders die hun hogere energierekening doorberekenen. Zulke uitkomsten hangen af van het gekozen model, en andere studies leggen meer nadruk op de vraag, bijvoorbeeld door overheidssteun na de coronacrisis. Voor de Verenigde Staten weegt die vraagkant in de meeste studies zwaarder dan voor Europa.</p>
+    <p>Bron: <a href="https://www.ecb.europa.eu/press/research-publications/resbull/2024/html/ecb.rb240319~ea06781467.en.html" target="_blank" rel="noopener">ECB Research Bulletin, 19 maart 2024</a>.</p>
+  </div></details>
+
   <aside class="block geschiedenis" aria-labelledby="gs-inflatie">
-    <div class="gs-kop"><p class="gs-jaar">1545</p><h2 id="gs-inflatie">Een berg vol zilver</h2></div>
+    <div class="gs-kop"><p class="gs-jaar">1545</p><h2 id="gs-inflatie">Het zilver van Potosí</h2></div>
     <figure class="gs-foto"><img src="foto/inflatie.jpg" width="330" height="242" alt="Oude prent van een kegelvormige berg met een stad ervoor." loading="lazy"><figcaption>De zilverberg van Potosí, in een boek uit 1553. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Cerro_de_Potos%C3%AD._Grabado_en_madera,_del_libro_Cr%C3%B3nica_del_Per%C3%BA,_1552,_de_Pedro_Cieza_de_Le%C3%B3n.jpg">Pedro Cieza de León</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, bewerkt.</figcaption></figure>
-    <p>In 1545 vonden Spanjaarden in Potosí, hoog in de Andes in het huidige Bolivia, een berg vol zilver. Inheemse dwangarbeiders moesten het er onder levensgevaarlijke omstandigheden uithalen. Jarenlang voeren de schepen ermee naar Spanje, en van daaruit verspreidde het zilver zich over Europa.</p>
+    <p>In 1545 vonden Spanjaarden in Potosí, hoog in de Andes in het huidige Bolivia, een berg met grote zilveraders. Inheemse dwangarbeiders moesten het er onder levensgevaarlijke omstandigheden uithalen. Decennialang voeren schepen ermee naar Spanje, en van daaruit verspreidde het zilver zich over Europa.</p>
     <p>Er kwam veel meer geld in omloop, maar niet veel meer brood, wol of hout. Aan het eind van de zestiende eeuw waren de prijzen in Europa drie à vier keer zo hoog als aan het begin. Historici noemen het de prijsrevolutie. Het zilver was niet de enige oorzaak, want de bevolking groeide ook, maar wel een belangrijke.</p>
-    <p class="gs-brug">Het is de eerste oorzaak uit het rijtje, te veel vraag, maar dan doordat er te veel geld bij kwam voor dezelfde hoeveelheid spullen.</p>
+    <p class="gs-brug">Het is de eerste oorzaak uit het rijtje, te veel vraag, maar dan doordat er meer geld bij kwam dan goederen.</p>
   </aside>
 
-  <h2>Waarom niet gewoon nul procent?</h2>
+  <h2>Waarom het doel 2 procent is en niet nul</h2>
 
-  <p>De Europese Centrale Bank streeft naar ongeveer <b>2 procent</b> inflatie, niet naar nul. Dat lijkt vreemd: waarom zou je willen dat geld minder waard wordt? Omdat het omgekeerde, <b>deflatie</b>, gevaarlijker is. Als prijzen dalen, stellen mensen aankopen uit: volgend jaar is het goedkoper. Bedrijven verkopen minder, ontslaan mensen, die kopen weer minder. Een beetje inflatie houdt afstand van die afgrond. En het maakt aanpassingen makkelijker: een loon dat een jaar gelijk blijft, daalt dan een beetje in koopkracht, zonder dat iemand het loon hoeft te verlagen.</p>
+  <p>De Europese Centrale Bank streeft naar ongeveer <b>2 procent</b> inflatie, niet naar nul. Dat lijkt vreemd: waarom zou je willen dat geld minder waard wordt? Omdat het omgekeerde, <b>deflatie</b>, gevaarlijker is. Als prijzen dalen, stellen mensen aankopen uit: volgend jaar is het goedkoper. Bedrijven verkopen minder, ontslaan mensen, die kopen weer minder. Een lage maar positieve inflatie houdt daar afstand van. En het maakt aanpassingen makkelijker: een loon dat een jaar gelijk blijft, daalt dan een beetje in koopkracht, zonder dat iemand het loon hoeft te verlagen.</p>
 
   <p>Heel hoge inflatie is het andere uiterste. In Duitsland in 1923 en in Zimbabwe rond 2008 verdubbelden prijzen soms binnen dagen. Mensen gaven hun loon direct uit voor het weer minder waard was, en ruilden weer spullen. Geld verloor zijn functie als oppotmiddel en daarna als rekeneenheid.</p>
+
+  <details class="diep"><summary>Hyperinflatie: het model van Cagan</summary><div class="diep-in">
+    <div class="formule"><math display="block"><mrow><mfrac><mrow><mi>M</mi></mrow><mrow><mi>P</mi></mrow></mfrac><mo>&#x0003D;</mo><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mi>&#x003B1;</mi><mspace width="0.167em" /><msup><mi>&#x003C0;</mi><mrow><mi>e</mi></mrow></msup></mrow></msup></mrow></math><p>De reële geldhoeveelheid <math display="inline"><mrow><mi>M</mi><mo>&#x0002F;</mo><mi>P</mi></mrow></math> die mensen willen aanhouden, daalt als de verwachte inflatie <math display="inline"><mrow><msup><mi>&#x003C0;</mi><mi>e</mi></msup></mrow></math> stijgt. <math display="inline"><mrow><mi>&#x003B1;</mi></mrow></math> geeft aan hoe gevoelig ze zijn.</p></div>
+    <p>Een overheid die haar tekort met nieuw geld betaalt, haalt daar koopkracht mee binnen. Economen noemen dat de inflatiebelasting. Hoe hoger de inflatie, hoe sneller mensen hun geld uitgeven en hoe kleiner de grondslag. Boven een inflatie van <math display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mi>&#x003B1;</mi></mrow></math> daalt de opbrengst, en drukken levert steeds minder op. Phillip Cagan definieerde hyperinflatie in 1956 als meer dan 50 procent per maand.</p>
+    <p>Thomas Sargent liet in 1982 zien dat vier hyperinflaties uit de jaren twintig binnen enkele maanden stopten toen de begroting werd hersteld en de centrale bank onafhankelijk werd. Verwachtingen kunnen dus snel omslaan als het beleid geloofwaardig verandert.</p>
+  </div></details>
 
   <aside class="weetje"><div>
     <p>De hoogste inflatie ooit gemeten was in Hongarije, in 1946. Op het ergste moment, in juli, verdubbelden de prijzen ongeveer elke vijftien uur. Het biljet met de hoogste waarde dat ooit in omloop kwam, was een Hongaars biljet van 100 triljoen (een 1 met twintig nullen) pengő.</p>
   </div></aside>
+
+  <details class="diep literatuur"><summary>Literatuur, en waarom je die zou lezen</summary><div class="diep-in"><ul>
+    <li>P. Cagan (1956), The Monetary Dynamics of Hyperinflation, in M. Friedman (red.), <i>Studies in the Quantity Theory of Money</i>. De klassieke analyse van zeer hoge inflatie.</li>
+    <li>T. Sargent (1982), The Ends of Four Big Inflations, in R. Hall (red.), <i>Inflation: Causes and Effects</i>. Hoe hyperinflaties eindigen; leest als geschiedenis.</li>
+    <li>B. Bernanke en O. Blanchard (2023), <i>What Caused the U.S. Pandemic-Era Inflation?</i> Ontleding van de Amerikaanse prijsgolf, later voor elf economieën herhaald.</li>
+    <li><a href="https://www.cbs.nl/nl-nl/visualisaties/dashboard-consumentenprijzen" target="_blank" rel="noopener">Het CBS</a> publiceert de inflatie elke maand, met uitleg over de samenstelling van de mand.</li>
+  </ul></div></details>
 
   <ul class="kern" hidden>
     <li>Inflatie is de stijging van de prijs van een vaste mand met alles wat een huishouden koopt. In Nederland meet het CBS dat.</li>

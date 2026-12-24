@@ -1,9 +1,9 @@
 <!-- ======================= 8 ======================= -->
 <section class="view chapter" data-view="koers" data-part="2" data-title="Hoe een koers ontstaat" data-vraag="Wat is een aandeel waard als niemand het precies weet?" hidden>
   <header class="ch-head" data-kaal><p class="kicker"></p><h1>Hoe een koers ontstaat</h1>
-    <p class="lede">De koers van een aandeel springt elke seconde een beetje op en neer. Achter dat ene getal zit een lange lijst met kopers en verkopers die het niet met elkaar eens zijn.</p></header>
+    <p class="lede">De koers van een aandeel verandert voortdurend. Achter dat ene getal zit een lijst met kopers en verkopers die het over de waarde oneens zijn, en een vaste regel die bepaalt wanneer zij handelen.</p></header>
 
-  <p class="opening">Kwart over tien, de beurs is een uur open. Niemand weet hoeveel winst Waddenzuivel de komende jaren maakt. Iedereen heeft er wel een mening over, en een bedrag bij.</p>
+  <p class="opening">Kwart over tien, de beurs is een uur open. Niemand weet hoeveel winst Waddenzuivel de komende jaren maakt. Er zijn alleen verschillende verwachtingen, en elke verwachting hoort bij een bedrag.</p>
 
   <p>De beurs houdt per aandeel een <span class="mark">orderboek</span> bij: een lijst van iedereen die wil kopen en iedereen die wil verkopen, met de prijs die ze ervoor over hebben.</p>
 
@@ -24,10 +24,10 @@
 
   <p>Er komt pas een ruil als iemand de prijs van de andere kant accepteert: een koper die bereid is de laagste laat te betalen, of een verkoper die het hoogste bod aanneemt. De prijs van die ruil is de nieuwe <b>koers</b>. De koers is dus geen oordeel van een deskundige over wat het bedrijf waard is. Het is de prijs waarvoor de laatste koper en verkoper het eens werden.</p>
 
-  <h2>Ga er zelf tussen staan</h2>
+  <h2>Orders plaatsen in het boek</h2>
 
   <figure class="lab">
-    <div class="lab-head"><h2>Het orderboek</h2></div>
+    <div class="lab-head"><h2>Een klein orderboek</h2></div>
     <div class="lab-body">
       <div class="ob-grid">
         <div class="ob-boek" id="ob-boek"></div>
@@ -45,34 +45,60 @@
       <div class="row"><button class="btn" type="button" id="ob-goed">Goed nieuws over het bedrijf</button><button class="btn" type="button" id="ob-slecht">Slecht nieuws</button><button class="btn" type="button" id="ob-reset">Begin opnieuw</button></div>
       <div class="melding" id="ob-msg" aria-live="polite"></div>
     </div>
-    <p class="opdracht"><b>Opdracht.</b> Koop eerst 300 aandelen direct. Wat betaal je, en wat wordt de koers? Koop dan 2.000 aandelen direct: wat gebeurt er met de gemiddelde prijs? Probeer daarna een limietorder: koop 500 aandelen voor hoogstens € 19,50. Wat gebeurt er? Kijk ten slotte wat goed en slecht nieuws doen.</p>
-    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Je 300 aandelen kosten € 20,10: de laagste laat. De koers wordt € 20,10. Een grote marktorder van 2.000 stuks eet zich door het boek heen: je koopt ook voor € 20,20, € 20,40 en meer, en de koers springt omhoog. Je limietorder van € 19,50 wordt niet uitgevoerd; hij komt bij de bieders te staan en wacht op een verkoper. Bij goed nieuws bieden kopers ineens meer, nemen ze de goedkope laten weg en stijgt de koers.</p></details>
+    <p class="opdracht"><b>Om te proberen.</b> Koop eerst 300 aandelen direct. Wat betaal je, en wat wordt de koers? Koop dan 2.000 aandelen direct: wat gebeurt er met de gemiddelde prijs? Probeer daarna een limietorder: koop 500 aandelen voor hoogstens € 19,50. Wat gebeurt er? Kijk ten slotte wat goed en slecht nieuws doen.</p>
+    <details class="antwoord"><summary>Uitkomst en verklaring</summary><p>Je 300 aandelen kosten € 20,10: de laagste laat. De koers wordt € 20,10. Een grote marktorder van 2.000 stuks verbruikt meerdere regels van het boek: je koopt ook voor € 20,20, € 20,40 en meer, en de koers springt omhoog. Je limietorder van € 19,50 wordt niet uitgevoerd; hij komt bij de bieders te staan en wacht op een verkoper. Bij goed nieuws bieden kopers ineens meer, nemen ze de goedkope laten weg en stijgt de koers.</p></details>
     <figcaption>Een verzonnen aandeel met een klein orderboek. Op een echte beurs staan er duizenden orders, en zetten computers ze binnen milliseconden tegen elkaar weg.</figcaption>
   </figure>
 
   <p>Als je zelf een order geeft, kies je tussen twee soorten. Met een <b>marktorder</b> koop of verkoop je direct, tegen de beste prijs die er op dat moment is. Met een <b>limietorder</b> geef je een grens op. Is er nu niemand die zo goedkoop wil verkopen, dan komt je order in het boek te staan en wacht hij.</p>
 
-  <h2>Om elf uur komt er nieuws</h2>
+  <details class="diep"><summary>Waarom er een spread is</summary><div class="diep-in">
+    <p>Partijen die voortdurend bieden en vragen, heten marktmakers. Een deel van de spread dekt hun kosten. Lawrence Glosten en Paul Milgrom toonden in 1985 dat er ook zonder kosten een spread zou zijn, door een verschil in kennis.</p>
+    <div class="formule"><math display="block"><mrow><mi>s</mi><mo>&#x0003D;</mo><mi>&#x003BC;</mi><mspace width="0.167em" /><mo stretchy="false">&#x00028;</mo><msub><mi>V</mi><mi>H</mi></msub><mo>&#x02212;</mo><msub><mi>V</mi><mi>L</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math><p>Het aandeel is <math display="inline"><mrow><msub><mi>V</mi><mi>H</mi></msub></mrow></math> of <math display="inline"><mrow><msub><mi>V</mi><mi>L</mi></msub></mrow></math> waard, met gelijke kansen. Een deel <math display="inline"><mrow><mi>&#x003BC;</mi></mrow></math> van de handelaren weet welke van de twee. <i>s</i> is de spread waarbij de marktmaker gemiddeld niets verdient en niets verliest.</p></div>
+    <p>Een marktmaker verliest structureel van wie meer weet, en haalt dat terug bij de rest. De spread is groter bij kleine, weinig gevolgde aandelen en vlak voor bedrijfscijfers. Ook volgt hieruit dat elke aankooporder informatie bevat: de koers stijgt al door de order zelf, los van het nieuws erachter.</p>
+  </div></details>
+
+  <h2>Wat nieuws met een koers doet</h2>
 
   <div class="plaatplek" data-toneel="koers"><div class="toneel-vak"></div></div>
 
   <p>Vermenigvuldig de koers met het aantal aandelen, en je krijgt de <b>beurswaarde</b> van het bedrijf: wat alle aandelen samen op dit moment kosten. Die waarde kan op één dag met tientallen procenten bewegen, terwijl er in het bedrijf zelf niets verandert: de fabrieken staan er nog, de mensen werken nog. Wat er verandert, zijn de verwachtingen van beleggers. Goed nieuws over toekomstige winst laat kopers meer bieden; slecht nieuws laat verkopers lager vragen.</p>
 
-  <p>Op korte termijn is een koers daarom vooral een peiling van de stemming. Op lange termijn volgt hij meestal de winst die het bedrijf echt maakt.</p>
+  <p>Op korte termijn beweegt een koers daardoor vooral met verwachtingen. Op lange termijn hangt hij sterk samen met de winst die het bedrijf werkelijk maakt.</p>
+
+  <details class="diep"><summary>Wat een aandeel waard zou moeten zijn</summary><div class="diep-in">
+    <div class="formule"><math display="block"><mrow><mi>P</mi><mo>&#x0003D;</mo><munderover><mo>&#x02211;</mo><mrow><mi>t</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mo>&#x0221E;</mo></mrow></munderover><mfrac><mrow><msub><mi>D</mi><mi>t</mi></msub></mrow><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>r</mi><msup><mo stretchy="false">&#x00029;</mo><mi>t</mi></msup></mrow></mfrac></mrow></math><math display="block"><mrow><mi>P</mi><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>D</mi><mn>1</mn></msub></mrow><mrow><mi>r</mi><mo>&#x02212;</mo><mi>g</mi></mrow></mfrac></mrow></math><p>De waarde <i>P</i> is de som van alle toekomstige dividenden <math display="inline"><mrow><msub><mi>D</mi><mi>t</mi></msub></mrow></math>, teruggerekend met het vereiste rendement <i>r</i>. Groeit het dividend eeuwig met <i>g</i> per jaar, dan blijft de tweede, korte formule over, die van Gordon.</p></div>
+    <div class="model" data-model="gordon"></div>
+    <p>De waarde hangt af van het verschil tussen twee onzekere getallen. Daarom kan een koers met tientallen procenten bewegen bij een kleine bijstelling van de verwachte groei of de rente, en daarom daalden in 2022 vooral aandelen van snelgroeiende bedrijven. De formule werkt alleen bij <math display="inline"><mrow><mi>r</mi><mo>&#x0003E;</mo><mi>g</mi></mrow></math>; geen bedrijf kan eeuwig harder groeien dan de economie.</p>
+  </div></details>
+
+  <details class="diep"><summary>Zijn koersen juist? De discussie over efficiënte markten</summary><div class="diep-in">
+    <p>Eugene Fama formuleerde in 1970 de hypothese dat koersen alle beschikbare informatie bevatten. Dan zijn toekomstige koersveranderingen onvoorspelbaar, afgezien van een beloning voor risico. Veel voorspellingen daarvan houden stand: actieve fondsen verslaan hun index zelden (hoofdstuk 12), en koersen reageren binnen minuten op nieuws.</p>
+    <p>Robert Shiller vergeleek in 1981 aandelenkoersen met de dividenden die er later werkelijk op volgden. De koersen schommelden vele malen sterker dan die dividenden konden rechtvaardigen. Volgens Shiller spelen stemmingen mee. Volgens Fama verandert vooral het rendement dat beleggers eisen.</p>
+    <p>Elke toets van efficiëntie is tegelijk een toets van een model voor normaal rendement; mislukt hij, dan is niet te zeggen welke van de twee fout is. Er is ook een logische grens. Sanford Grossman en Joseph Stiglitz wezen er in 1980 op dat niemand informatie zou verzamelen als koersen al volledig juist waren. Fama en Shiller deelden in 2013 de Nobelprijs, met Lars Peter Hansen.</p>
+  </div></details>
 
   <aside class="weetje"><div>
-    <p>Op 6 mei 2010 viel de belangrijkste Amerikaanse beursindex binnen een paar minuten met bijna 9 procent. Een kwartier later was het meeste verlies alweer goedgemaakt. Volgens het officiële onderzoek begon het met één grote, automatische verkooporder die computers razendsnel doorgaven aan elkaar. Het heet sindsdien de flash crash.</p>
+    <p>Op 6 mei 2010 viel de belangrijkste Amerikaanse beursindex binnen een paar minuten met bijna 9 procent. Een kwartier later was het meeste verlies alweer goedgemaakt. Volgens het officiële onderzoek begon het met één grote, automatische verkooporder die handelscomputers in hoog tempo aan elkaar doorverkochten. Het heet sindsdien de flash crash.</p>
   </div></aside>
 
-  <h2>In 1688 was het al chaos</h2>
+  <h2>Een oude handelsvorm</h2>
 
   <aside class="block geschiedenis" aria-labelledby="gs-koers">
     <div class="gs-kop"><p class="gs-jaar">1688</p><h2 id="gs-koers">Verwarring der verwarringen</h2></div>
     <figure class="gs-foto"><img src="foto/koers.jpg" width="1000" height="776" alt="Oude prent van een binnenplaats vol handelaren, van boven gezien." loading="lazy"><figcaption>De Amsterdamse beurs in 1612, van boven gezien. Hier werd in VOC-aandelen gehandeld. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Bird%27s-eye_view_of_the_Beurs_van_Hendrick_de_Keyser_by_Claes_Jansz._Visscher_(II)_1612_Stadsarchief_Amsterdam_010001000620.jpg">Claes Jansz. Visscher</a>, publiek domein, bewerkt.</figcaption></figure>
     <p>In 1688 schreef Joseph de la Vega, een Sefardisch-Joodse koopman in Amsterdam, een boek met de titel <i>Confusión de Confusiones</i>: verwarring der verwarringen. Het is in het Spaans geschreven, als gesprek tussen een filosoof, een koopman en een aandeelhouder. Het geldt als het oudste boek over de beurshandel.</p>
-    <p>De la Vega beschrijft de handel in VOC-aandelen in Amsterdam, en die blijkt al verrassend modern. Handelaren sloten afspraken om later te kopen of te verkopen tegen een vaste prijs, kochten opties en kochten aandelen met geleend geld. Geruchten over schepen die wel of niet terugkwamen, lieten de koers op en neer gaan. Het was een drukke, rommelige markt, en dat vond hij zelf ook.</p>
-    <p class="gs-brug">Hoe verwarrend het er ook uitzag: onder al die drukte zat hetzelfde orderboek. Wie wil kopen, wie wil verkopen, en voor hoeveel?</p>
+    <p>De la Vega beschrijft de handel in VOC-aandelen in Amsterdam, en die blijkt al verrassend modern. Handelaren sloten afspraken om later te kopen of te verkopen tegen een vaste prijs, kochten opties en kochten aandelen met geleend geld. Geruchten over schepen die wel of niet terugkwamen, lieten de koers op en neer gaan. De titel van zijn boek geeft aan hoe ondoorzichtig hij die markt vond.</p>
+    <p class="gs-brug">De handel ging toen mondeling, maar de grondvorm is gelijk gebleven: biedingen aan de ene kant, vraagprijzen aan de andere, en een ruil waar ze elkaar raken.</p>
   </aside>
+
+  <details class="diep literatuur"><summary>Literatuur, en waarom je die zou lezen</summary><div class="diep-in"><ul>
+    <li>E. Fama (1970), Efficient Capital Markets, <i>Journal of Finance</i> 25(2), 383–417. Het standaardoverzicht van de hypothese.</li>
+    <li>R. Shiller (1981), Do Stock Prices Move Too Much to be Justified by Subsequent Changes in Dividends?, <i>American Economic Review</i> 71(3), 421–436. De bekendste aanval erop.</li>
+    <li>S. Grossman en J. Stiglitz (1980), On the Impossibility of Informationally Efficient Markets, <i>American Economic Review</i> 70(3), 393–408. Waarom volledige efficiëntie zichzelf tegenspreekt.</li>
+    <li>L. Glosten en P. Milgrom (1985), Bid, Ask and Transaction Prices in a Specialist Market, <i>Journal of Financial Economics</i> 14(1), 71–100. De oorsprong van de spread.</li>
+    <li>A. Kirilenko, A. Kyle, M. Samadi en T. Tuzun (2017), The Flash Crash, <i>Journal of Finance</i> 72(3), 967–998. Reconstructie op basis van alle afzonderlijke orders.</li>
+  </ul></div></details>
 
   <ul class="kern" hidden>
     <li>Het orderboek bevat alle biedingen van kopers en alle laten van verkopers.</li>

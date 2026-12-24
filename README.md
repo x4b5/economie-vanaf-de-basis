@@ -7,18 +7,27 @@ van ruilhandel en inflatie tot indexfondsen, blockchain, box 3 en de hypotheek. 
 
 De site legt uit hoe het werkt. Het is **geen beleggingsadvies** en hij zegt nergens wat jij met je geld moet doen.
 
-De startpagina is één verhaal. Je hebt een marktkraam met dertig appels, en in zeventien momenten kom je ruilhandel, prijzen, inflatie, rente, een bank, aandelen, bitcoin, box 3 en je pensioen tegen.
+De startpagina volgt één onderneming, van marktkraam tot pensioen. In zeventien momenten kom je ruilhandel, prijzen, inflatie, rente, een bank, aandelen, bitcoin, box 3 en je pensioen tegen.
 Je kiest steeds zelf, ziet wat ervan komt en kunt terug om het anders te doen. Wie meer wil weten, klikt bij een moment door naar het hoofdstuk erachter.
 
 De hoofdstukken hebben geen vaste opbouw. Elk hoofdstuk begint met wat bij het onderwerp past: een proefje, een brief van de belastingdienst, een schip naar Azië of de beurskrach van 1929. Ook de koppen verschillen.
 Een hoofdstuk telt als gelezen zodra je onderaan bent. Er zijn geen toetsen per hoofdstuk; wie zichzelf wil testen, vindt in het slothoofdstuk een vrijwillige herhaaltoets.
+
+## Hoofdlijn en verdieping
+
+Elk hoofdstuk heeft twee lagen. De hoofdlijn staat open, is zakelijk van toon, vraagt geen voorkennis en bevat geen formules. Ze is ook compleet als je alle verdieping weglaat.
+De verdieping zit in uitklapblokken (`<details class="diep">`): formules met een gewone zin eronder, rekenmodellen, meetgegevens, uitzonderingen en vakliteratuur, tot universitair niveau.
+De titel van een blok zegt wat erin staat. Eén knop bovenaan elk hoofdstuk klapt alles op de site open of dicht, en de browser onthoudt die keuze.
+
+De rekenmodellen staan in `verdieping.js`, in de lijst `MODELLEN`. Een hoofdstuk plaatst er een met `<div class="model" data-model="naam">`. Ze worden pas getekend als het blok opengaat.
+Formules zijn MathML en staan rechtstreeks in de hoofdstukken.
 
 ## Wat je zelf kunt proberen
 
 | Deel | Labs |
 |---|---|
 | 1 · Geld en economie | een dag op de ruilmarkt, vraag en aanbod op de ijsjesmarkt, wat je € 100 later nog waard is, je eigen inflatie, zelf centrale bank zijn, de balans van een bank die geld schept, een gerucht dat een bank run wordt, een huis met geleend geld en een kettingreactie in de crisis |
-| 2 · Aandelen en beleggen | lenen of aandelen verkopen, een orderboek waarin de koers ontstaat, duizend beleggingsjaren in één klik, de sneeuwbal van rente-op-rente, 500 aandelen tegenover een indexfonds, wat kosten en paniekverkoop je kosten |
+| 2 · Aandelen en beleggen | lenen of aandelen verkopen, een orderboek waarin de koers ontstaat, duizend beleggingsjaren in één klik, rente-op-rente, 500 aandelen tegenover een indexfonds, wat kosten en paniekverkoop je kosten |
 | 3 · Crypto en blockchain | een kasboek bij één bank tegenover een netwerk, een echte hashmachine (SHA-256), een ketting van blokken die je kunt vervalsen, zelf een nonce zoeken, een 51%-race, rode vlaggen van oplichting herkennen |
 | 4 · Nederlandse praktijk | sparen of beleggen per tijdshorizon, je box 3-belasting uitrekenen, hoeveel werkenden één AOW'er dragen, annuïteit tegenover lineair aflossen |
 
@@ -77,9 +86,10 @@ GitHub de bestanden ongewijzigd.
 | `toneel.js` | De platen op hun plek zetten: schuif, opdracht, uitleg bij de cijfers en meebewegen met het scrollen |
 | `scenes.js` | De platen zelf, één per hoofdstuk |
 | `quiz.js` | De vragen van de herhaaltoets |
-| `kraam.js` | Het verhaal van de marktkraam op de startpagina |
+| `kraam.js` | De route van marktkraam tot pensioen op de startpagina, met per moment een verdieping (`DIEP`) |
+| `verdieping.js` | De knop voor alle verdieping en de twintig rekenmodellen in de uitklapblokken |
 | `viz-geld.js`, `viz-beleggen.js`, `viz-crypto.js`, `viz-praktijk.js` | De labs van deel 1 tot en met 4 |
-| `meester.js` | De meesterproef in het slothoofdstuk |
+| `meester.js` | De simulatie over dertig jaar in het slothoofdstuk |
 | `sw.js`, `manifest.webmanifest` | Offline gebruik en installeren als app |
 | `foto/` | De foto's bij de verhalen uit de geschiedenis, van Wikimedia Commons. Maker en licentie staan in het onderschrift en moeten daar blijven staan |
 | `favicon.svg`, `icon-*.png`, `og.png` | Pictogrammen en deelafbeelding |

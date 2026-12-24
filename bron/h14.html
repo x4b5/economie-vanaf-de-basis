@@ -1,34 +1,34 @@
 <!-- ======================= 14 ======================= -->
-<section class="view chapter" data-view="blockchain" data-part="3" data-title="De blockchain" data-vraag="Hoe maak je een kasboek waarin niemand stiekem kan knoeien?" hidden>
+<section class="view chapter" data-view="blockchain" data-part="3" data-title="De blockchain" data-vraag="Hoe maak je een kasboek waarin elke wijziging achteraf opvalt?" hidden>
   <header class="ch-head"><p class="kicker"></p><h1>De blockchain</h1>
-    <p class="lede">Een blockchain is een kasboek waarvan de bladzijden aan elkaar vastzitten. Elke bladzijde bevat een digitale vingerafdruk van de vorige. Wie één cijfer verandert, breekt de hele ketting erachter, en iedereen ziet het.</p></header>
+    <p class="lede">Een blockchain is een kasboek in blokken, waarin elk blok een digitale vingerafdruk van het vorige bevat. Wie achteraf iets verandert, breekt het verband met alle latere blokken. Dat maakt vervalsing zichtbaar, maar nog niet onmogelijk.</p></header>
 
-  <p class="opening">Je gaat een kasboek bouwen waarin niemand stiekem kan knoeien. Je hebt één onderdeel nodig: een machine die van elke tekst een code maakt. Typ er maar iets in.</p>
+  <p class="opening">Een kasboek waarin wijzigingen altijd opvallen, vraagt om één bouwsteen: een functie die van elke tekst een korte, vaste code maakt. Hieronder rekent je browser die code uit voor elke tekst die je invoert.</p>
 
   <figure class="lab">
-    <div class="lab-head"><h2>De hash-machine</h2></div>
+    <div class="lab-head"><h2>SHA-256 in de browser</h2></div>
     <div class="lab-body">
       <label class="ctl" for="hs-in"><span>Typ een tekst</span>
         <input type="text" id="hs-in" class="tekstveld" value="Ana betaalt Bob 1 munt" autocomplete="off" spellcheck="false"></label>
       <div class="hash-uit" id="hs-uit" aria-live="polite"></div>
       <div class="melding" id="hs-msg"></div>
     </div>
-    <p class="opdracht"><b>Opdracht.</b> Verander één letter, of maak van de 1 een 2. Hoeveel tekens van de hash blijven er hetzelfde? Typ daarna een heel lange zin. Wordt de hash langer?</p>
-    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Bij één letter verschil verandert bijna de hele hash; alleen een paar tekens blijven toevallig gelijk, ongeveer één op de zestien. De hash blijft altijd 64 tekens lang, hoe lang je tekst ook is.</p></details>
+    <p class="opdracht"><b>Om te proberen.</b> Verander één letter, of maak van de 1 een 2. Hoeveel tekens van de hash blijven er hetzelfde? Typ daarna een heel lange zin. Wordt de hash langer?</p>
+    <details class="antwoord"><summary>Uitkomst en verklaring</summary><p>Bij één letter verschil verandert bijna de hele hash; alleen een paar tekens blijven toevallig gelijk, ongeveer één op de zestien. De hash blijft altijd 64 tekens lang, hoe lang je tekst ook is.</p></details>
     <figcaption>Dit is echte SHA-256, dezelfde rekenmethode die bitcoin gebruikt, uitgerekend in je eigen browser. De hash bestaat uit de cijfers 0 tot en met 9 en de letters a tot en met f.</figcaption>
   </figure>
 
-  <p>De machine heet een <span class="mark">hashfunctie</span>. Dat is een rekenrecept dat van elke tekst, kort of lang, een code maakt van vaste lengte. Bitcoin gebruikt het recept SHA-256, dat altijd 64 tekens oplevert. Die code heet de <b>hash</b>. Een hashfunctie heeft drie eigenschappen die alles mogelijk maken:</p>
+  <p>Zo’n functie heet een <span class="mark">hashfunctie</span>: een rekenvoorschrift dat van elke tekst, kort of lang, een code maakt van vaste lengte. Bitcoin gebruikt SHA-256, dat altijd 64 tekens oplevert. Die code heet de <b>hash</b>. Drie eigenschappen zijn van belang:</p>
 
   <ul>
     <li><b>Altijd hetzelfde.</b> Dezelfde tekst geeft altijd dezelfde hash, op elke computer.</li>
     <li><b>Eén letter verschil, een totaal andere hash.</b> Je kunt aan de hash niet zien dat de tekst bijna gelijk was.</li>
-    <li><b>Niet terug te rekenen.</b> Uit de hash kun je de tekst niet terugvinden. Je kunt alleen gokken en controleren.</li>
+    <li><b>Niet terug te rekenen.</b> Uit de hash kun je de tekst niet terugvinden. Je kunt alleen invoer proberen en vergelijken.</li>
   </ul>
 
-  <h2>Zet elke bladzijde vast aan de vorige</h2>
+  <h2>Van hash naar keten</h2>
 
-  <p>Een <span class="mark">blockchain</span> zet de betalingen in blokken: bladzijden van het kasboek. Elk blok bevat drie dingen: een paar betalingen, de hash van het vorige blok, en zijn eigen hash, berekend over alles wat erin staat. Omdat de hash van het vorige blok erin staat, hangt elk blok vast aan het vorige. Zo ontstaat een ketting: een <i>chain</i> van <i>blocks</i>.</p>
+  <p>Een <span class="mark">blockchain</span> zet de betalingen in blokken. Elk blok bevat drie dingen: een paar betalingen, de hash van het vorige blok, en zijn eigen hash, berekend over alles wat erin staat. Omdat de hash van het vorige blok erin staat, hangt elk blok vast aan het vorige. Zo ontstaat een ketting: een <i>chain</i> van <i>blocks</i>.</p>
 
   <section class="block voorbeeld" aria-labelledby="vb-ketting">
     <h2 id="vb-ketting">Drie blokken, met echte hashes</h2>
@@ -36,51 +36,71 @@
     <div class="vb-tekening">
       <!-- DIAGRAM-vb-ketting -->
     </div>
-    <p class="vb-les"><b>Wat je hier ziet.</b> Carla wil dat het lijkt alsof Bob haar 20 betaalde in plaats van 2. Ze past blok 2 aan, en de hash van dat blok verandert van de15643e in c6f2777b. Blok 3 verwijst nog naar de oude hash, dus iedereen ziet meteen dat er geknoeid is. Om dat te verbergen moet Carla ook blok 3 opnieuw uitrekenen, en alle blokken daarna.</p>
+    <p class="vb-les"><b>Wat je hier ziet.</b> Carla wil dat het lijkt alsof Bob haar 20 betaalde in plaats van 2. Ze past blok 2 aan, en de hash van dat blok verandert van de15643e in c6f2777b. Blok 3 verwijst nog naar de oude hash, dus elke controle laat de wijziging zien. Om dat te verbergen moet Carla ook blok 3 opnieuw uitrekenen, en alle blokken daarna.</p>
   </section>
 
-  <h2>Probeer nu zelf te bedriegen</h2>
+  <h2>Een wijziging achteraf</h2>
 
   <figure class="lab">
-    <div class="lab-head"><h2>Knoeien in de ketting</h2></div>
+    <div class="lab-head"><h2>Een betaling vervalsen</h2></div>
     <div class="lab-body">
       <div class="keten" id="kt-keten"></div>
-      <div class="row"><button class="btn" type="button" id="kt-herstel">Valsspeler: reken alle hashes opnieuw uit</button><button class="btn" type="button" id="kt-reset">Opnieuw</button></div>
+      <div class="row"><button class="btn" type="button" id="kt-herstel">Reken alle hashes opnieuw uit</button><button class="btn" type="button" id="kt-reset">Opnieuw</button></div>
       <div class="melding" id="kt-msg" aria-live="polite"></div>
     </div>
-    <p class="opdracht"><b>Opdracht.</b> Je bent Carla. In blok 2 staat dat jij Bob 5 munten betaalde. Verander die 5 in een 1, zodat je 4 munten terugkrijgt. Wat gebeurt er met de blokken erna? Klik daarna op de knop van de valsspeler. Is je bedrog nu onzichtbaar?</p>
-    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Zodra je iets verandert, krijgt blok 2 een nieuwe hash. Blok 3 verwijst nog naar de oude: die schakel kleurt rood, en alles erna ook. Met de knop van de valsspeler worden alle hashes opnieuw uitgerekend en is de ketting weer heel. Dat kost een computer minder dan een seconde. De hashes alleen houden een valsspeler dus niet tegen: daar is het volgende hoofdstuk voor.</p></details>
+    <p class="opdracht"><b>Om te proberen.</b> Je bent Carla. In blok 2 staat dat jij Bob 5 munten betaalde. Verander die 5 in een 1, zodat je 4 munten terugkrijgt. Wat gebeurt er met de blokken erna? Reken daarna alle hashes opnieuw uit. Is de vervalsing nu nog te zien?</p>
+    <details class="antwoord"><summary>Uitkomst en verklaring</summary><p>Zodra je iets verandert, krijgt blok 2 een nieuwe hash. Blok 3 verwijst nog naar de oude: die schakel kleurt rood, en alles erna ook. Na het herberekenen is de ketting weer heel. Dat kost een computer minder dan een seconde. Hashes alleen houden een vervalser dus niet tegen; daarvoor is het volgende hoofdstuk nodig.</p></details>
     <figcaption>Elke hash wordt berekend over het bloknummer, de hash van het vorige blok en de betalingen. Van de hashes zie je alleen de eerste tien tekens.</figcaption>
   </figure>
 
   <p>Verandert iemand een betaling in blok 2, dan krijgt blok 2 een andere hash. Maar blok 3 verwijst nog naar de oude hash. De ketting is gebroken, en iedereen die controleert, ziet het meteen. Je hoeft niet elke regel te vergelijken: alleen de laatste hash.</p>
 
-  <aside class="block geschiedenis" aria-labelledby="gs-blockchain">
-    <div class="gs-kop"><p class="gs-jaar">1991</p><h2 id="gs-blockchain">De oudste blockchain staat in de krant</h2></div>
-    <figure class="gs-foto"><img src="foto/blockchain.jpg" width="330" height="247" alt="Een stapel kranten." loading="lazy"><figcaption>Wat gedrukt is en overal ligt, verander je niet meer. Beeld: <a href="https://commons.wikimedia.org/wiki/File:A_stack_of_newspapers.jpg">Daniel R. Blume</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.nl">CC BY-SA 2.0</a>, bewerkt.</figcaption></figure>
-    <p>In 1991 wilden de onderzoekers Stuart Haber en Scott Stornetta een probleem oplossen: hoe bewijs je dat een digitaal document op een bepaalde dag al bestond en sindsdien niet is veranderd? Hun idee: maak van elk document een hash en reken die mee in de hash van het volgende document. Zo ontstaat een ketting. Wie één schakel verandert, breekt alle schakels erna.</p>
-    <p>Om te zorgen dat niemand de hele ketting stiekem opnieuw kon uitrekenen, liet hun bedrijf vanaf 1995 elke week de nieuwste hash afdrukken tussen de kleine advertenties van The New York Times. Een krant die in duizenden bibliotheken ligt, kan niemand achteraf veranderen. Satoshi Nakamoto noemde drie artikelen van Haber en Stornetta in het plan voor bitcoin.</p>
-    <p class="gs-brug">Zo’n zegel onderaan elke bladzijde is dus ouder dan bitcoin. Nieuw was dat bitcoin er een kasboek van maakte.</p>
-  </aside>
-
-  <h2>Je bedrog lukte toch</h2>
-
-  <p>Een valsspeler kan na zijn verandering gewoon alle hashes opnieuw uitrekenen en zijn nieuwe ketting rondsturen. Dan heb je twee kettingen die allebei kloppen. Welke is de echte? Daar is een extra regel voor nodig: het maken van een blok moet <i>moeite</i> kosten, zoveel moeite dat het overdoen van de hele ketting onbetaalbaar wordt. Dat is proof of work, het onderwerp van hoofdstuk 15.</p>
-
-  <details class="formule"><summary>Wat er precies in de hash gaat</summary><div class="f-body">
-    <p>De hash van blok <i>n</i> wordt berekend over de inhoud van het blok, inclusief de hash van blok <i>n − 1</i>:</p>
-    <p class="mono">hashₙ = SHA-256( n | hashₙ₋₁ | betalingen )</p>
-    <p>Daardoor hangt hashₙ af van alle blokken ervoor. De hash heeft 2²⁵⁶ mogelijke waarden: een getal met 78 cijfers. Twee verschillende teksten met dezelfde hash vinden, is in de praktijk onmogelijk.</p>
+  <details class="diep"><summary>De Merkleboom: controleren zonder alles te bewaren</summary><div class="diep-in">
+    <p>Een blok kan duizenden betalingen bevatten. In plaats van ze achter elkaar te hashen, zet bitcoin ze in een boom: betalingen worden twee aan twee samen gehasht, die uitkomsten weer twee aan twee, tot er één hash overblijft. Alleen die staat in de blokkop.</p>
+    <div class="formule"><math display="block"><mrow><mtext>bewijslengte</mtext><mo>&#x0003D;</mo><mi>&#x02308;</mi><msub><mi>log</mi><mn>2</mn></msub><mi>N</mi><mi>&#x02309;</mi></mrow></math><p>Om te laten zien dat een betaling in het blok staat, zijn alleen de zusterhashes op de weg naar boven nodig. Bij <i>N</i> betalingen zijn dat er <math display="inline"><mrow><msub><mi>log</mi><mn>2</mn></msub><mi>N</mi></mrow></math>, naar boven afgerond.</p></div>
+    <div class="model" data-model="merkle"></div>
+    <p>Een telefoon kan zo een betaling controleren met alleen de blokkoppen, ongeveer 4 megabyte per jaar. Die vorm van controle vertrouwt er wel op dat de keten met het meeste werk geldige betalingen bevat. Wie dat zelf wil nagaan, moet alle blokken doorrekenen.</p>
   </div></details>
 
-  <h2>Heb je er een nodig?</h2>
+  <aside class="block geschiedenis" aria-labelledby="gs-blockchain">
+    <div class="gs-kop"><p class="gs-jaar">1991</p><h2 id="gs-blockchain">Een hashketen in de krant</h2></div>
+    <figure class="gs-foto"><img src="foto/blockchain.jpg" width="330" height="247" alt="Een stapel kranten." loading="lazy"><figcaption>Wat gedrukt is en overal ligt, verander je niet meer. Beeld: <a href="https://commons.wikimedia.org/wiki/File:A_stack_of_newspapers.jpg">Daniel R. Blume</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.nl">CC BY-SA 2.0</a>, bewerkt.</figcaption></figure>
+    <p>In 1991 wilden de onderzoekers Stuart Haber en Scott Stornetta een probleem oplossen: hoe bewijs je dat een digitaal document op een bepaalde dag al bestond en sindsdien niet is veranderd? Hun idee: maak van elk document een hash en reken die mee in de hash van het volgende document. Zo ontstaat een ketting. Wie één schakel verandert, breekt alle schakels erna.</p>
+    <p>Om te zorgen dat niemand de hele ketting ongemerkt opnieuw kon uitrekenen, liet hun bedrijf vanaf 1995 elke week de nieuwste hash afdrukken tussen de kleine advertenties van The New York Times. Een krant die in duizenden bibliotheken ligt, kan niemand achteraf veranderen. Satoshi Nakamoto noemde drie artikelen van Haber en Stornetta in het plan voor bitcoin.</p>
+    <p class="gs-brug">De hashketen is dus ouder dan bitcoin. Nieuw was de combinatie met een open netwerk dat zonder beheerder bepaalt welke keten geldt.</p>
+  </aside>
+
+  <h2>Wat de keten niet oplost</h2>
+
+  <p>Een vervalser kan na een wijziging alle hashes opnieuw uitrekenen en de nieuwe ketting rondsturen. Dan heb je twee kettingen die allebei kloppen. Welke is de echte? Daar is een extra regel voor nodig: het maken van een blok moet <i>moeite</i> kosten, zoveel moeite dat het overdoen van de hele ketting onbetaalbaar wordt. Dat is proof of work, het onderwerp van hoofdstuk 15.</p>
+
+  <details class="diep"><summary>Wat er in de hash gaat, en hoe veilig dat is</summary><div class="diep-in">
+    <div class="formule"><math display="block"><mrow><msub><mi>h</mi><mi>n</mi></msub><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">A</mi><mn>256</mn></mrow><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mi>n</mi><mspace width="0.167em" /><mo fence="false" stretchy="false">&#x02016;</mo><mspace width="0.167em" /><msub><mi>h</mi><mrow><mi>n</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mspace width="0.167em" /><mo fence="false" stretchy="false">&#x02016;</mo><mspace width="0.167em" /><mtext>betalingen</mtext><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math><p>De hash <math display="inline"><mrow><msub><mi>h</mi><mi>n</mi></msub></mrow></math> van blok <i>n</i> wordt berekend over het bloknummer, de vorige hash en de betalingen, achter elkaar geplakt. Daardoor hangt hij af van alle blokken ervoor.</p></div>
+    <p>SHA-256 heeft <math display="inline"><mrow><msup><mn>2</mn><mrow><mn>256</mn></mrow></msup></mrow></math> mogelijke uitkomsten, een getal van 78 cijfers. Er moeten dus teksten bestaan met dezelfde hash; de vraag is of iemand er twee kan vinden. Door het verjaardagseffect lukt dat eerder dan verwacht: niet na <math display="inline"><mrow><msup><mn>2</mn><mrow><mn>256</mn></mrow></msup></mrow></math> maar na ongeveer <math display="inline"><mrow><msup><mn>2</mn><mrow><mn>128</mn></mrow></msup></mrow></math> pogingen.</p>
+    <div class="formule"><math display="block"><mrow><mi>P</mi><mo>&#x02248;</mo><mn>1</mn><mo>&#x02212;</mo><msup><mi>e</mi><mrow><mo>&#x02212;</mo><msup><mi>k</mi><mn>2</mn></msup><mo>&#x0002F;</mo><mn>2</mn><mi>N</mi></mrow></msup></mrow></math><p>De kans <i>P</i> op minstens één botsing na <i>k</i> pogingen bij <i>N</i> mogelijke uitkomsten. Bij 23 mensen en 365 dagen is de kans op een gedeelde verjaardag al 50 procent.</p></div>
+    <p>Dat hashfuncties veilig zijn, is niet bewezen. Het is een aanname die standhoudt zolang niemand een aanval vindt. Bij de voorganger SHA-1 lukte dat in 2017 wel, na jaren van theoretische waarschuwingen. Een bitcoinblok gebruikt SHA-256 twee keer achter elkaar, over een kop van 80 bytes; het proefje vereenvoudigt dat.</p>
+  </div></details>
+
+  <h2>Wanneer een blockchain zin heeft</h2>
 
   <div class="block">
-    <p>Rond 2017 werd blockchain voor alles voorgesteld: voor de administratie van zorg, voedsel en diploma's. De meeste van die plannen zijn stilletjes gestopt. Een blockchain is traag en duur vergeleken met een gewone database. Hij is alleen nuttig als er geen partij is die iedereen vertrouwt om het kasboek bij te houden. Is die er wel, zoals een bank of een overheid, dan is een gewone database beter.</p></div>
+    <p>Rond 2017 werd blockchain voor alles voorgesteld: voor de administratie van zorg, voedsel en diploma's. Van veel van die plannen is weinig terechtgekomen. Een blockchain is traag en duur vergeleken met een gewone database. Hij is alleen nuttig als er geen partij is die iedereen vertrouwt om het kasboek bij te houden. Is die er wel, zoals een bank of een overheid, dan is een gewone database beter.</p></div>
 
   <aside class="weetje"><div>
     <p>In het allereerste blok van bitcoin, van 3 januari 2009, staat een krantenkop: ‘The Times 03/Jan/2009 Chancellor on brink of second bailout for banks’. De Britse minister van Financiën stond op het punt banken voor de tweede keer te redden. De kop bewijst dat het blok niet van vóór die dag is. Veel mensen lezen er ook een sneer naar de banken in, al heeft Satoshi dat nooit gezegd.</p>
   </div></aside>
+
+  <details class="diep"><summary>Wat gedecentraliseerd vertrouwen kost</summary><div class="diep-in">
+    <p>Een blockchain vervangt vertrouwen in een beheerder door herhaling: elke deelnemer bewaart en controleert alles. Dat stelt grenzen aan de snelheid. Bitcoin verwerkt ongeveer zeven betalingen per seconde, betaalkaartnetwerken duizenden.</p>
+    <p>Christian Catalini en Joshua Gans onderscheiden twee kosten die een blockchain kan verlagen: die van verificatie en die van het opzetten van een netwerk zonder eigenaar. De eerste winst geldt alleen voor gegevens die in de keten zelf ontstaan. Of een kist mango’s werkelijk uit Peru komt, kan geen hash vaststellen. Iemand moet dat invoeren, en die persoon moet je vertrouwen. Dat heet het orakelprobleem.</p>
+  </div></details>
+
+  <details class="diep literatuur"><summary>Literatuur, en waarom je die zou lezen</summary><div class="diep-in"><ul>
+    <li>S. Haber en W.S. Stornetta (1991), How to Time-Stamp a Digital Document, <i>Journal of Cryptology</i> 3(2), 99–111. De hashketen, zeventien jaar voor bitcoin.</li>
+    <li>M. Stevens, E. Bursztein, P. Karpman, A. Albertini en Y. Markov (2017), The First Collision for Full SHA-1, <i>CRYPTO 2017</i>. Hoe een hashfunctie faalt.</li>
+    <li>C. Catalini en J. Gans (2020), Some Simple Economics of the Blockchain, <i>Communications of the ACM</i> 63(7), 80–90. Wanneer de techniek economisch zin heeft.</li>
+    <li>NIST (2015), <i>FIPS 180-4: Secure Hash Standard</i>. De volledige beschrijving van SHA-256.</li>
+  </ul></div></details>
 
   <ul class="kern" hidden>
     <li>Een hash is een vingerafdruk van tekst: altijd even lang, bij één letter verschil totaal anders, en niet terug te rekenen.</li>

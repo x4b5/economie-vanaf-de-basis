@@ -188,10 +188,10 @@
     return { redraw: teken };
   });
 
-  /* ------- hoofdstuk 10: de sneeuwbalmachine ------- */
+  /* ------- hoofdstuk 10: samengestelde groei ------- */
   lab('rente-op-rente', () => {
     let modus = 'een';
-    const sm = $('#sb-m'), sr = $('#sb-r'), sj = $('#sb-j');
+    const M = 100, sr = $('#sb-r'), sj = $('#sb-j');
     // vermogen per maand bij een inlegschema (inleg(k) = bedrag in maand k)
     function reeks(maanden, inleg, rJaar) {
       const m = Math.pow(1 + rJaar, 1 / 12) - 1; let v = 0, ing = 0; const uit = [{ v: 0, ing: 0 }];
@@ -207,8 +207,8 @@
     }
     const kort = v => v >= 1e6 ? '€\u00a0' + nl(v / 1e6, v % 1e6 ? 1 : 0) + ' mln' : '€\u00a0' + nl(v / 1000, v % 1000 ? 1 : 0) + 'k';
     function teken() {
-      const M = +sm.value, r = +sr.value / 100, J = +sj.value;
-      $('#sb-m-out').textContent = euro(M); $('#sb-r-out').textContent = nl(+sr.value, sr.value % 1 ? 1 : 0) + '%'; $('#sb-j-out').textContent = J;
+      const r = +sr.value / 100, J = +sj.value;
+      $('#sb-r-out').textContent = nl(+sr.value, sr.value % 1 ? 1 : 0) + '%'; $('#sb-j-out').textContent = J;
       $('#sb-j-l').hidden = modus !== 'een';
       const box = $('#sb-plot'); box.textContent = '';
       if (modus === 'een') {
@@ -242,11 +242,11 @@
         });
         $('#sb-leg').innerHTML = '<span><i class="stip b"></i>Anna: inleg van 25 tot 35</span><span><i class="stip"></i>Bob: inleg van 35 tot 65</span>';
         const wie = ea.v > eb.v ? 'Anna' : 'Bob';
-        $('#sb-uit').textContent = wie + ' wint';
+        $('#sb-uit').textContent = wie + ' heeft meer';
         $('#sb-uit2').textContent = 'Anna legde ' + euro(ea.ing) + ' in en heeft ' + euro(ea.v) + '. Bob legde ' + euro(eb.ing) + ' in en heeft ' + euro(eb.v) + '.';
       }
     }
-    [sm, sr, sj].forEach(x => x.addEventListener('input', teken));
+    [sr, sj].forEach(x => x.addEventListener('input', teken));
     seg($('#rr2-modus'), v => { modus = v; teken(); });
     teken();
     return { redraw: teken };
