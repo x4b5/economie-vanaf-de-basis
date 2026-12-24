@@ -75,14 +75,14 @@
      en je de schuif even laat staan; erlangs schuiven telt niet. */
   function toonProef(p, af) {
     const [vraag, , uitleg] = p.K.proef; p.proef.classList.toggle('af', af);
-    p.proef.replaceChildren(maak('strong', '', af ? 'Gelukt. ' : 'Opdracht: '), af ? uitleg : vraag);
+    p.proef.replaceChildren(maak('strong', '', af ? 'Gevonden. ' : 'Om uit te zoeken: '), af ? uitleg : vraag);
   }
   function kijkNa(p) {
     clearTimeout(p.klok);
     if (window.TONEEL.proef(p.id)) return;
     p.klok = setTimeout(() => {
       if (!p.K.proef[1].test(p.stand.textContent)) return;
-      window.TONEEL.proef(p.id, true); platen.forEach(q => { if (q.id === p.id && q.proef) toonProef(q, true); }); feest(p.schuif, p.proef, 16);
+      window.TONEEL.proef(p.id, true); platen.forEach(q => { if (q.id === p.id && q.proef) toonProef(q, true); });
     }, 450);
   }
   function toonStop(p) {
@@ -127,28 +127,6 @@
   }
   function meet() { platen.forEach(p => { p.wijdte = p.svg.getBoundingClientRect().width; teken(p); }); }
 
-  /* ------- afgerond: een handvol munten vliegt naar je voortgang ------- */
-  function feest(van, doelwit, n) {
-    if (rustig() || stil) return;
-    const vel = document.createElement('canvas'), k = vel.getContext('2d'), W = window.innerWidth, h = window.innerHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
-    vel.className = 'feest-doek'; vel.width = W * dpr; vel.height = h * dpr; vel.setAttribute('aria-hidden', 'true'); document.body.appendChild(vel);
-    const a = van.getBoundingClientRect(), bar = (doelwit || document.querySelector('.voortgang-bar')).getBoundingClientRect(), r = Math.random;
-    const naar = bar.width ? [bar.left + (doelwit ? 24 : bar.width / 2), bar.top + (doelwit ? 12 : 4)] : [W / 2, -30];
-    const [goud, rand] = ['#ffb938', '#e8921a'];
-    const stuk = Array.from({ length: n || 44 }, () => ({ x: a.left + a.width * r(), y: a.top + a.height * r(), hx: (r() - 0.5) * 320, hy: -90 - r() * 200, s: 6 + r() * 7, w: r() * 0.35, h: r() * 6, c: r() < 0.7 }));
-    let t0 = null;
-    (function beeldje(nu) {
-      if (t0 === null) t0 = nu; const T = (nu - t0) / 1500;
-      k.setTransform(dpr, 0, 0, dpr, 0, 0); k.clearRect(0, 0, W, h); k.strokeStyle = rand; k.lineWidth = 2;
-      stuk.forEach(d => {
-        const u = zacht((T - d.w) / 0.65), v = 1 - u; if (u >= 1) return;
-        const x = v * v * d.x + 2 * v * u * (d.x + d.hx) + u * u * naar[0], y = v * v * d.y + 2 * v * u * (d.y + d.hy) + u * u * naar[1], g = d.s * (1 - u * 0.6), plat = Math.max(0.16, Math.abs(Math.cos(d.h + u * 9)));
-        k.fillStyle = d.c ? goud : '#ffe09a'; k.beginPath(); k.ellipse(x, y, g * plat, g, 0, 0, Math.PI * 2); k.fill(); k.stroke();
-      });
-      if (T < 1.02) requestAnimationFrame(beeldje); else vel.remove();
-    })(performance.now());
-  }
-
   function start() {
     window.addEventListener('scroll', bijScroll, { passive: true });
     document.addEventListener('visibilitychange', () => { vorig = performance.now(); start_(); });
@@ -164,6 +142,6 @@
     platen.forEach(toonStop); meet(); vorig = performance.now(); bijScroll(); start_();
   }
 
-  window.TONEEL = { scene: (id, s) => { SCENES[id] = s; }, start, toon, feest, klem, zacht, mix, af: () => false, proef: () => false, patroon: id => SCENES[id].knop.proef[1],
+  window.TONEEL = { scene: (id, s) => { SCENES[id] = s; }, start, toon, klem, zacht, mix, af: () => false, proef: () => false, patroon: id => SCENES[id].knop.proef[1],
     ververs: () => platen.concat([...gemaakt.values()]).forEach(p => { if (p.terug) p.terug(); }) };
 })();

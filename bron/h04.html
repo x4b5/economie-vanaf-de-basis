@@ -1,15 +1,15 @@
 <!-- ======================= 4 ======================= -->
 <section class="view chapter" data-view="rente" data-part="1" data-title="Rente en de centrale bank" data-vraag="Hoe rem je inflatie af zonder prijzen vast te zetten?" hidden>
   <header class="ch-head" data-kaal><p class="kicker"></p><h1>Rente en de centrale bank</h1>
-    <p class="lede">De centrale bank heeft één grote knop: de rente. Daarmee stuurt ze de hele economie, een beetje zoals een thermostaat een huis verwarmt. Alleen reageert het huis pas na een jaar.</p></header>
+    <p class="lede">De centrale bank kan geen prijzen vaststellen. Ze bepaalt wel wat geld lenen kost, en remt of stimuleert daarmee de vraag in de hele economie. Het effect komt pas na een jaar of langer, en dat maakt het sturen moeilijk.</p></header>
 
-  <p class="opening">De inflatie is 8 procent. Lonen houden dat niet bij, dus mensen worden armer. Jij mag er iets aan doen. Je kunt geen prijzen vastzetten en niemand verbieden iets te kopen. Je hebt één knop.</p>
+  <p class="opening">De inflatie is 8 procent. Lonen houden dat niet bij, dus de koopkracht daalt. De centrale bank kan geen prijzen vastzetten en niemand verbieden iets te kopen. Ze heeft in de praktijk één instrument: de rente.</p>
 
   <figure class="lab">
-    <div class="lab-head"><h2>Jij bent de centrale bank</h2></div>
+    <div class="lab-head"><h2>Rentebeleid met vertraging</h2></div>
     <div class="lab-body">
       <div id="cb-plot"></div>
-      <div class="legenda lijnen"><span><i class="stip loss"></i>inflatie</span><span><i class="stip"></i>groei van de economie</span><span><i class="stip dun"></i>trap: jouw rente</span><span><i class="stip vlak"></i>doel: 2% inflatie</span></div>
+      <div class="legenda lijnen"><span><i class="stip loss"></i>inflatie</span><span><i class="stip"></i>groei van de economie</span><span><i class="stip dun"></i>trap: de rente</span><span><i class="stip vlak"></i>doel: 2% inflatie</span></div>
       <div class="cols">
         <label class="ctl" for="cb-r"><span>Rente voor dit kwartaal: <output id="cb-r-out">0%</output></span>
           <input type="range" id="cb-r" min="0" max="6" step="0.25" value="0"></label>
@@ -18,20 +18,20 @@
       </div>
       <div class="melding" id="cb-msg" aria-live="polite"></div>
     </div>
-    <p class="opdracht"><b>Opdracht.</b> Door een energieschok is de inflatie 8%. Kies elk kwartaal een rente en klik op «Volgend kwartaal». Je hebt vier jaar. Lukt het om de inflatie rond de 2% te krijgen, zonder dat de economie twee kwartalen op rij krimpt? Let op: je rente werkt pas na een half jaar door.</p>
-    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Een vaste rente van 0 of 2 procent laat de inflatie hoog. Meteen naar 5 of 6 procent geeft een recessie en daarna dalende prijzen. Wat werkt: snel naar ongeveer 3,5 à 4 procent, daar een jaar blijven, en de rente al verlagen terwijl de inflatie nog boven de 3 procent staat. Wie wacht tot de inflatie op 2 procent staat, schiet erdoorheen.</p></details>
+    <p class="opdracht"><b>Om te proberen.</b> Door een energieschok is de inflatie 8%. Kies elk kwartaal een rente en klik op «Volgend kwartaal». Je hebt vier jaar. Lukt het om de inflatie rond de 2% te krijgen, zonder dat de economie twee kwartalen op rij krimpt? Let op: je rente werkt pas na een half jaar door.</p>
+    <details class="antwoord"><summary>Uitkomst en verklaring</summary><p>Een vaste rente van 0 of 2 procent laat de inflatie hoog. Meteen naar 5 of 6 procent geeft een recessie en daarna dalende prijzen. Wat werkt: snel naar ongeveer 3,5 à 4 procent, daar een jaar blijven, en de rente al verlagen terwijl de inflatie nog boven de 3 procent staat. Wie wacht tot de inflatie op 2 procent staat, schiet erdoorheen.</p></details>
     <figcaption>Een sterk vereenvoudigd model: één getal voor de inflatie, één voor de groei, een vertraging van twee kwartalen. Echte centrale banken gebruiken modellen met honderden vergelijkingen, en ook die zitten er vaak naast.</figcaption>
   </figure>
 
-  <p>Voelde het traag? Dat klopt. Het lijkt op de thermostaat in een oud huis met vloerverwarming. Je draait hem hoger en merkt uren niets. Wie ongeduldig blijft draaien, zit later te zweten en zet hem dan weer veel te laag.</p>
+  <p>De moeilijkheid zit in de vertraging. Vloerverwarming heeft hetzelfde probleem: wie blijft bijstellen omdat het effect uitblijft, schiet door. De vergelijking gaat mank op één punt. Een huis verwacht niets, terwijl huishoudens en bedrijven hun gedrag al aanpassen aan wat ze van de centrale bank verwachten.</p>
 
-  <h2>Wat er gebeurt als je draait</h2>
+  <h2>Hoe een renteverhoging doorwerkt</h2>
 
   <div class="plaatplek" data-toneel="rente"><div class="toneel-vak"></div></div>
 
-  <p><span class="mark">Rente is de prijs van geld lenen.</span> Wie geld leent, betaalt elk jaar een percentage extra; wie spaart, krijgt dat. Je kunt het zien als huur voor geld. Die huur bestaat omdat geld nu meer waard is dan later: wie uitleent, moet wachten, loopt risico dat hij het niet terugkrijgt en verliest door inflatie koopkracht.</p>
+  <p><span class="mark">Rente is de prijs van geld lenen.</span> Wie geld leent, betaalt elk jaar een percentage extra; wie spaart, krijgt dat. Die vergoeding bestaat omdat geld nu meer waard is dan later: wie uitleent, moet wachten, loopt risico dat hij het niet terugkrijgt en verliest door inflatie koopkracht.</p>
 
-  <p>Aan de knop hangt een kettingreactie. Verhoogt de ECB de rente, dan wordt lenen duurder en sparen aantrekkelijker. Mensen kopen minder vaak een huis of auto op afbetaling, bedrijven stellen een nieuwe fabriek uit. De vraag naar bijna alles daalt een beetje, en dus stijgen de prijzen minder snel. Verlaagt de ECB de rente, dan gebeurt het omgekeerde.</p>
+  <p>Verhoogt de ECB de rente, dan wordt lenen duurder en sparen aantrekkelijker. Mensen kopen minder vaak een huis of auto op afbetaling, bedrijven stellen een nieuwe fabriek uit. De vraag naar bijna alles daalt een beetje, en dus stijgen de prijzen minder snel. Verlaagt de ECB de rente, dan gebeurt het omgekeerde.</p>
 
   <figure class="lab" style="box-shadow:none">
     <div class="lab-body">
@@ -51,25 +51,51 @@
 
   <p>Het lastige zit in die vertraging. Wie een huis kocht, heeft vaak een rente die jaren vaststaat. Een bedrijf dat al begonnen is met bouwen, stopt niet halverwege. Daarom moet de centrale bank sturen op waar de inflatie <i>over een jaar</i> staat, niet op het cijfer van vandaag. Remt ze te weinig, dan blijft de inflatie hoog. Remt ze te hard, dan krimpt de economie: een <b>recessie</b>, met ontslagen als gevolg.</p>
 
-  <h2>Wie zit er in het echt aan de knop?</h2>
+  <details class="diep"><summary>Hoe men de vertraging meet</summary><div class="diep-in">
+    <p>Rentes reageren op de economie, en de economie op de rente. Een centrale bank verhoogt meestal als het goed gaat, zodat een kale vergelijking lijkt te zeggen dat een hogere rente groei geeft. Christina en David Romer losten dat op door in de notulen van de Amerikaanse centrale bank na te gaan wat zij verwachtte. Alleen het deel van een rentestap dat daar niet uit volgt, telt als schok.</p>
+    <p>In hun studie uit 2004 daalt de industriële productie na een schok van 1 procentpunt met ruim 4 procent, met het dieptepunt na bijna twee jaar. Prijzen reageren pas daarna duidelijk. Latere studies met andere methoden vinden vaak een kleiner effect. Over de richting en de vertraging bestaat meer overeenstemming dan over de omvang.</p>
+    <div class="formule"><math display="block"><mrow><msub><mi>&#x003C0;</mi><mi>t</mi></msub><mo>&#x0003D;</mo><msubsup><mi>&#x003C0;</mi><mi>t</mi><mrow><mi>e</mi></mrow></msubsup><mo>&#x0002B;</mo><mi>&#x003BA;</mi><mspace width="0.167em" /><msub><mi>y</mi><mi>t</mi></msub><mo>&#x0002B;</mo><msub><mi>u</mi><mi>t</mi></msub></mrow></math><p>Achter het proefje zit een vergelijking van dit type, de Phillipscurve: inflatie hangt af van de verwachte inflatie <math display="inline"><mrow><msup><mi>&#x003C0;</mi><mi>e</mi></msup></mrow></math>, van de drukte in de economie <i>y</i> en van schokken <i>u</i>. <math display="inline"><mrow><mi>&#x003BA;</mi></mrow></math> is de helling.</p></div>
+    <p>De helling <math display="inline"><mrow><mi>&#x003BA;</mi></mrow></math> lijkt in de afgelopen decennia klein. Dan kost het veel verloren productie om inflatie alleen via de vraag te verlagen, en wordt het beheersen van verwachtingen belangrijker.</p>
+  </div></details>
+
+  <h2>Wie de rente bepaalt</h2>
 
   <p>De <b>centrale bank</b> is de bank van de banken. Voor de euro is dat de Europese Centrale Bank (ECB) in Frankfurt; De Nederlandsche Bank (DNB) vormt samen met de ECB en de andere nationale centrale banken het Eurosysteem, en de president van DNB stemt mee over de rente. De ECB bepaalt welke rente banken krijgen als ze geld bij haar stallen. Andere rentes worden erdoor beïnvloed. De spaarrente en de rente op korte leningen volgen vrij snel. De hypotheekrente met een lange rentevaste periode hangt meer af van wat beleggers verwachten over de inflatie en de ECB-rente in de komende jaren.</p>
 
-  <p>Een echt voorbeeld: tussen de zomer van 2022 en de herfst van 2023 verhoogde de ECB haar belangrijkste rente van −0,5 naar 4 procent, de snelste stijging sinds de euro bestaat. Vanaf 2024 ging hij weer stapsgewijs omlaag, toen de inflatie zakte.</p>
+  <p>Tussen de zomer van 2022 en de herfst van 2023 verhoogde de ECB haar belangrijkste rente van −0,5 naar 4 procent, de snelste stijging sinds de euro bestaat. Vanaf 2024 ging hij weer stapsgewijs omlaag, toen de inflatie zakte.</p>
 
-  <p>Een lage rente voelt prettig: lenen is goedkoop, de economie groeit, mensen zijn tevreden. Een politicus die herkozen wil worden, zou de rente vlak voor de verkiezingen het liefst laag zetten. De rekening, hogere inflatie, komt pas later. Daarom mag in Europa geen regering de ECB vertellen wat ze moet doen. Haar belangrijkste opdracht staat in het Europese verdrag: houd de prijzen stabiel.</p>
+  <p>De baten van een lage rente komen snel: lenen is goedkoop en de economie groeit. De kosten, hogere inflatie, komen pas later. Een regering die herkozen wil worden, heeft daardoor een prikkel om de rente te laag te houden. Daarom mag in Europa geen regering de ECB vertellen wat ze moet doen. Haar belangrijkste opdracht staat in het Europese verdrag: houd de prijzen stabiel.</p>
+
+  <details class="diep"><summary>De Taylorregel: een rentebesluit als formule</summary><div class="diep-in">
+    <div class="formule"><math display="block"><mrow><mi>i</mi><mo>&#x0003D;</mo><msup><mi>r</mi><mrow><mo>&#x0002A;</mo></mrow></msup><mo>&#x0002B;</mo><mi>&#x003C0;</mi><mo>&#x0002B;</mo><mn>0,5</mn><mspace width="0.167em" /><mo stretchy="false">&#x00028;</mo><mi>&#x003C0;</mi><mo>&#x02212;</mo><msup><mi>&#x003C0;</mi><mrow><mo>&#x0002A;</mo></mrow></msup><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mn>0,5</mn><mspace width="0.167em" /><mi>y</mi></mrow></math><p><i>i</i> is de beleidsrente, <math display="inline"><mrow><mi>&#x003C0;</mi></mrow></math> de inflatie, <math display="inline"><mrow><msup><mi>&#x003C0;</mi><mo>&#x0002A;</mo></msup></mrow></math> het doel van 2 procent en <i>y</i> het verschil tussen de werkelijke en de normale productie, in procenten. <math display="inline"><mrow><msup><mi>r</mi><mo>&#x0002A;</mo></msup></mrow></math> is de neutrale reële rente, die de economie niet remt en niet aanjaagt.</p></div>
+    <p>John Taylor liet in 1993 zien dat deze regel het Amerikaanse rentebeleid van 1987 tot 1992 goed beschreef, met <math display="inline"><mrow><msup><mi>r</mi><mo>&#x0002A;</mo></msup><mo>&#x0003D;</mo><mn>2</mn></mrow></math>. Stijgt de inflatie met 1 punt, dan stijgt de rente met 1,5 punt. Dat is wezenlijk: bij minder dan 1 zou de reële rente dalen en de vraag juist aantrekken.</p>
+    <div class="model" data-model="taylor"></div>
+    <p>Bij 8 procent inflatie en normale productie komt de regel op 13 procent. De ECB ging in 2023 niet hoger dan 4 procent, ook omdat een deel van de inflatie van tijdelijke energieprijzen kwam. Centrale banken gebruiken de regel als vergelijking, niet als voorschrift. De zwakke plek is <math display="inline"><mrow><msup><mi>r</mi><mo>&#x0002A;</mo></msup></mrow></math>: die is niet waar te nemen, en schattingen lopen uiteen met een onzekerheid die vaak groter is dan een procentpunt.</p>
+  </div></details>
 
   <aside class="block geschiedenis" aria-labelledby="gs-rente">
-    <div class="gs-kop"><p class="gs-jaar">1979</p><h2 id="gs-rente">De man die de rente op 20 procent zette</h2></div>
+    <div class="gs-kop"><p class="gs-jaar">1979</p><h2 id="gs-rente">Volcker en de rente van 20 procent</h2></div>
     <figure class="gs-foto"><img src="foto/rente.jpg" width="1000" height="667" alt="Zwart-witfoto van een kalende man met een bril die in een microfoon praat." loading="lazy"><figcaption>Paul Volcker in 1989, tijdens een bijeenkomst in Zwitserland. Beeld: <a href="https://commons.wikimedia.org/wiki/File:19._Internationales_Management-Gespr%C3%A4ch-Paul_A._Volcker-HSGN_028-00795.jpg">Regina Kühne</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, bewerkt.</figcaption></figure>
     <p>Eind jaren zeventig stegen de prijzen in de Verenigde Staten elk jaar harder. In 1980 was de inflatie bijna 15 procent. Iedereen verwachtte dat het zo door zou gaan, dus vroegen werknemers hogere lonen en verhoogden bedrijven alvast hun prijzen. Dat is de derde oorzaak uit hoofdstuk 3: verwachtingen die zichzelf waarmaken.</p>
-    <p>In 1979 werd Paul Volcker de baas van de Amerikaanse centrale bank. Hij draaide de rente keihard omhoog, tot rond de 20 procent. Lenen werd onbetaalbaar: mensen kochten geen huizen en auto’s meer, bedrijven stelden investeringen uit. Er volgde een zware recessie, en Volcker kreeg de woede van boeren, bouwers en vakbonden over zich heen. Maar het werkte: een paar jaar later was de inflatie onder de 4 procent.</p>
-    <p class="gs-brug">De thermostaat in één keer ver omgedraaid: het werkt, maar het doet pijn, en pas na een tijd.</p>
+    <p>In 1979 werd Paul Volcker voorzitter van de Amerikaanse centrale bank. Hij liet de rente oplopen tot rond de 20 procent. Lenen werd onbetaalbaar: mensen kochten geen huizen en auto’s meer, bedrijven stelden investeringen uit. Er volgde een zware recessie, met felle protesten van boeren, bouwers en vakbonden. Een paar jaar later was de inflatie onder de 4 procent.</p>
+    <p class="gs-brug">Hard remmen verlaagt de inflatie, maar met een recessie als prijs. Hoe hoog die prijs moet zijn, is onder economen nog steeds een punt van discussie.</p>
   </aside>
+
+  <details class="diep"><summary>Waarom een onafhankelijke centrale bank geloofwaardiger is</summary><div class="diep-in">
+    <p>Een regering kan lage inflatie beloven en daarna toch voor een korte opleving kiezen. Burgers voorzien dat en verwachten hogere inflatie. Het resultaat is hogere inflatie zonder extra groei. Finn Kydland en Edward Prescott beschreven dit in 1977 als tijdsinconsistentie: een plan dat vooraf optimaal is, is dat achteraf niet meer.</p>
+    <p>Delegeren aan een instelling met een vast doel lost dat op. Alesina en Summers vonden in 1993 dat rijke landen met een onafhankelijker centrale bank tussen 1955 en 1988 gemiddeld een lagere inflatie hadden, zonder zichtbaar verschil in groei. Het is een samenhang tussen een beperkt aantal landen, geen bewijs van oorzaak: landen met een afkeer van inflatie kiezen misschien ook eerder voor onafhankelijkheid.</p>
+  </div></details>
 
   <aside class="weetje"><div>
     <p>Rente kan ook onder nul gaan. Van 2014 tot juli 2022 moesten banken de Europese Centrale Bank geld betalen om er geld te stallen. In 2020 tot 2022 gaven grote Nederlandse banken dat door: wie meer spaarde dan een bepaalde grens, uiteindelijk vaak € 100.000, betaalde rente aan de bank in plaats van andersom.</p>
   </div></aside>
+
+  <details class="diep literatuur"><summary>Literatuur, en waarom je die zou lezen</summary><div class="diep-in"><ul>
+    <li>J.B. Taylor (1993), Discretion versus Policy Rules in Practice, <i>Carnegie-Rochester Conference Series on Public Policy</i> 39, 195–214. De regel in zijn oorspronkelijke vorm.</li>
+    <li>C. Romer en D. Romer (2004), A New Measure of Monetary Shocks, <i>American Economic Review</i> 94(4), 1055–1084. Hoe je oorzaak en gevolg van rentebeleid scheidt.</li>
+    <li>F. Kydland en E. Prescott (1977), Rules Rather than Discretion, <i>Journal of Political Economy</i> 85(3), 473–491. De theorie achter onafhankelijke centrale banken.</li>
+    <li>K. Holston, T. Laubach en J. Williams (2017), Measuring the Natural Rate of Interest, <i>Journal of International Economics</i> 108, S59–S75. De bekendste schatting van r*, met de onzekerheid erbij.</li>
+  </ul></div></details>
 
   <ul class="kern" hidden>
     <li>Rente is de prijs van geld lenen: wie leent betaalt het, wie spaart ontvangt het.</li>

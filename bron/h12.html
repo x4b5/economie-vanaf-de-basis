@@ -1,17 +1,17 @@
 <!-- ======================= 12 ======================= -->
 <section class="view chapter" data-view="gedrag" data-part="2" data-title="Kosten en gedrag" data-vraag="Waarom houdt de ene belegger meer over dan de andere?" hidden>
   <header class="ch-head" data-kaal><p class="kicker"></p><h1>Kosten en gedrag</h1>
-    <p class="lede">Twee mensen beleggen in dezelfde markt, even lang, met hetzelfde bedrag. Toch houdt de een veel meer over. Het verschil zit vaak niet in slimme keuzes, maar in twee saaie dingen: hoeveel kosten je betaalt, en of je blijft zitten als het eng wordt.</p></header>
+    <p class="lede">Twee mensen beleggen in dezelfde markt, even lang, met hetzelfde bedrag. Toch houdt de een veel meer over. Het verschil zit meestal niet in de keuze van aandelen, maar in twee andere factoren: de kosten, en het moment waarop iemand koopt en verkoopt.</p></header>
 
-  <p class="opening">Je hebt € 10.000 belegd. Elke maand zie je de koers, en elke maand mag je op één knop drukken: verkopen. Kies hieronder «Paniek» en kijk hoe lang je stil blijft zitten.</p>
+  <p class="opening">Beide effecten zijn na te rekenen. Het eerste experiment hieronder laat zien wat jaarlijkse kosten doen met een pensioenpot. Het tweede geeft je een portefeuille in een crisis en legt vast wanneer je verkoopt.</p>
 
   <figure class="lab">
-    <div class="lab-head"><h2>De kostenvreter en de paniekknop</h2></div>
+    <div class="lab-head"><h2>Kosten en verkoopmoment</h2></div>
     <div class="lab-body">
-      <div class="seg" id="gd-modus" role="group" aria-label="Welk experiment"><button type="button" data-v="kosten" aria-pressed="true">Kosten</button><button type="button" data-v="paniek" aria-pressed="false">Paniek</button></div>
+      <div class="seg" id="gd-modus" role="group" aria-label="Welk experiment"><button type="button" data-v="kosten" aria-pressed="true">Kosten</button><button type="button" data-v="paniek" aria-pressed="false">Verkoopmoment</button></div>
       <div class="lab-groep" id="gd-kosten">
         <div id="gd-k-plot"></div>
-        <div class="legenda lijnen"><span><i class="stip goed"></i>zonder kosten</span><span><i class="stip b"></i>met kosten</span><span><i class="stip vlak loss"></i>weggelekt aan kosten</span></div>
+        <div class="legenda lijnen"><span><i class="stip goed"></i>zonder kosten</span><span><i class="stip b"></i>met kosten</span><span><i class="stip vlak loss"></i>verloren aan kosten</span></div>
         <div class="cols">
           <div class="ctls">
             <label class="ctl" for="gd-k"><span>Kosten per jaar: <output id="gd-k-out">1,5%</output></span>
@@ -27,36 +27,48 @@
         <div class="melding" id="gd-msg" aria-live="polite"></div>
       </div>
     </div>
-    <p class="opdracht"><b>Opdracht.</b> Je legt dertig jaar lang € 200 per maand in, met 6% rendement per jaar vóór kosten. Hoeveel lekt er weg bij 1,5% kosten? En bij 0,2%? Kies daarna «Paniek» en druk op Start. Je hebt € 10.000 belegd en ziet de koers per maand. Verkoop als het je te spannend wordt, en koop weer in als je denkt dat het veilig is. Houd je meer over dan wie gewoon bleef zitten?</p>
-    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Bij 1,5% kosten lekt bijna € 48.000 weg: een kwart van wat je zonder kosten had gehad. Bij 0,2% is het ruim € 7.000. In het paniekspel verkopen de meeste mensen ergens in de daling en kopen ze pas weer in als de koers al een flink stuk hersteld is. Dan heb je het verlies wel genomen, maar het herstel deels gemist. Wie bleef zitten, zag de helft van de top tijdelijk verdwijnen, maar eindigt meestal hoger.</p></details>
-    <figcaption>Kosten: een rekenvoorbeeld met elk jaar hetzelfde rendement. Paniek: een verzonnen koersverloop van vijftien jaar met één grote crisis, zoals er in het verleden een paar waren. Verkocht geld staat stil, zonder rente.</figcaption>
+    <p class="opdracht"><b>Om te proberen.</b> Je legt dertig jaar lang € 200 per maand in, met 6% rendement per jaar vóór kosten. Hoeveel lekt er weg bij 1,5% kosten? En bij 0,2%? Kies daarna «Verkoopmoment» en druk op Start. Je hebt € 10.000 belegd en ziet de koers per maand. Verkoop en koop terug op momenten die jou verstandig lijken. Houd je meer over dan wie niets deed?</p>
+    <details class="antwoord"><summary>Uitkomst en verklaring</summary><p>Bij 1,5% kosten lekt bijna € 48.000 weg: een kwart van wat je zonder kosten had gehad. Bij 0,2% is het ruim € 7.000. In het tweede experiment verkopen de meeste mensen ergens in de daling en kopen ze pas weer in als de koers al een flink stuk hersteld is. Dan heb je het verlies wel genomen, maar het herstel deels gemist. Wie bleef zitten, zag de helft van de top tijdelijk verdwijnen, maar eindigt meestal hoger.</p></details>
+    <figcaption>Kosten: een rekenvoorbeeld met elk jaar hetzelfde rendement. Verkoopmoment: een verzonnen koersverloop van vijftien jaar met één grote crisis, zoals er in het verleden een paar waren. Verkocht geld staat stil, zonder rente.</figcaption>
   </figure>
 
-  <h2>Waarom je vinger naar die knop gaat</h2>
+  <h2>Verliesaversie</h2>
 
   <div class="plaatplek" data-toneel="gedrag"><div class="toneel-vak"></div></div>
 
-  <p>Mensen zijn niet gemaakt om rustig te blijven als hun geld verdwijnt. Onderzoek naar gedrag laat zien dat een verlies ongeveer twee keer zo zwaar voelt als een even grote winst. Als de beurs hard daalt, voelt verkopen als de veilige keuze. Maar dan zet je het verlies vast. En wanneer stap je weer in? Meestal pas als het weer goed voelt, en dan is de koers vaak al een eind gestegen. De beste dagen op de beurs liggen bovendien vaak vlak na de slechtste.</p>
+  <p>Mensen wegen verlies anders dan winst. Een overzicht van 607 schattingen uit 150 studies komt op een gemiddelde van ongeveer 2: een verlies telt in keuzes zo’n twee keer zo zwaar als een even grote winst. Als de beurs hard daalt, voelt verkopen als de veilige keuze. Daarmee wordt het verlies definitief. Terugkopen gebeurt vaak pas als het vertrouwen terug is, en dan is de koers meestal al een eind gestegen. De beste dagen op de beurs liggen bovendien vaak vlak na de slechtste.</p>
+
+  <details class="diep"><summary>Verliesaversie gemeten</summary><div class="diep-in">
+    <div class="formule"><math display="block"><mrow><mi>v</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msup><mi>x</mi><mrow><mi>&#x003B1;</mi></mrow></msup><mspace width="1em" /><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x02265;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo></mrow></math><math display="block"><mrow><mi>v</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo>&#x02212;</mo><mi>&#x003BB;</mi><mspace width="0.167em" /><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mi>x</mi><msup><mo stretchy="false">&#x00029;</mo><mrow><mi>&#x003B1;</mi></mrow></msup><mspace width="1em" /><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0003C;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo></mrow></math><p>De waardefunctie van Tversky en Kahneman. <i>x</i> is winst of verlies ten opzichte van een referentiepunt, <math display="inline"><mrow><mi>&#x003BB;</mi></mrow></math> de verliesaversie en <math display="inline"><mrow><mi>&#x003B1;</mi></mrow></math> de afnemende gevoeligheid. Hun schattingen in 1992: <math display="inline"><mrow><mi>&#x003BB;</mi><mo>&#x0003D;</mo><mn>2,25</mn></mrow></math> en <math display="inline"><mrow><mi>&#x003B1;</mi><mo>&#x0003D;</mo><mn>0,88</mn></mrow></math>.</p></div>
+    <div class="model" data-model="verlies"></div>
+    <p>Alexander Brown en anderen verzamelden in 2024 607 schattingen uit 150 studies. Het gemiddelde ligt tussen 1,8 en 2,1, afhankelijk van het statistische model. De spreiding is groot, ook na correctie voor de neiging om vooral opvallende resultaten te publiceren.</p>
+    <p>De uitleg is niet onomstreden. Bij kleine bedragen vinden sommige onderzoekers nauwelijks verliesaversie, en een deel van het gedrag kan ook voortkomen uit gewoonte of uit de voorkeur om niets te doen. Bij grote bedragen is het effect robuuster. Bron: <a href="https://www.aeaweb.org/doi/10.1257/jel.20221698" target="_blank" rel="noopener">Brown en anderen (2024)</a>.</p>
+  </div></details>
 
   <aside class="block geschiedenis gs-portret" aria-labelledby="gs-gedrag">
-    <div class="gs-kop"><p class="gs-jaar">1979</p><h2 id="gs-gedrag">Verlies doet meer pijn dan winst plezier doet</h2></div>
+    <div class="gs-kop"><p class="gs-jaar">1979</p><h2 id="gs-gedrag">Kahneman, Tversky en de prospecttheorie</h2></div>
     <figure class="gs-foto"><img src="foto/gedrag.jpg" width="688" height="818" alt="Een man met grijs haar en een bril in een stoel." loading="lazy"><figcaption>Daniel Kahneman in 2009. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Daniel_Kahneman_(3283955327)_(cropped).jpg">nrkbeta</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.nl">CC BY-SA 2.0</a>, bewerkt.</figcaption></figure>
-    <p>Economen gingen er lang van uit dat mensen bij geldzaken nuchter rekenen. Twee Israëlische psychologen, Daniel Kahneman en Amos Tversky, testten dat met simpele gokjes. Wat ze vonden, beschreven ze in 1979. Een verlies weegt zwaarder dan een even grote winst. Mensen gaan gokken om een zeker verlies te ontlopen. En of iets als winst of verlies voelt, hangt af van een vertrekpunt, zoals de prijs waarvoor je iets kocht.</p>
+    <p>Economen gingen er lang van uit dat mensen bij geldzaken nuchter rekenen. Twee Israëlische psychologen, Daniel Kahneman en Amos Tversky, testten dat met eenvoudige keuzes tussen kansen. Wat ze vonden, beschreven ze in 1979. Een verlies weegt zwaarder dan een even grote winst. Mensen nemen extra risico om een zeker verlies te ontlopen. En of iets als winst of verlies voelt, hangt af van een vertrekpunt, zoals de prijs waarvoor je iets kocht.</p>
     <p>In later onderzoek schatten ze dat een verlies ongeveer twee keer zo zwaar voelt als een even grote winst. In 2002 kreeg Kahneman de Nobelprijs voor economie, terwijl hij psycholoog was. Tversky maakte dat niet meer mee: hij was in 1996 overleden.</p>
-    <p class="gs-brug">Daarom voelt verkopen in een dip zo verstandig, ook als de rekensom zegt dat het je geld kost.</p>
+    <p class="gs-brug">Dat verklaart waarom verkopen in een daling verstandig kan voelen, ook als de berekening het tegendeel laat zien.</p>
   </aside>
 
-  <p>Het omgekeerde gebeurt ook. Als iedereen om je heen verdient aan iets wat hard stijgt, wil je erbij horen. Dan koop je precies op het moment dat het duur is. Dat heet <b>kuddegedrag</b>, en je komt het in deel 3 bij crypto weer tegen.</p>
+  <p>Het omgekeerde gebeurt ook. Als anderen zichtbaar verdienen aan iets wat hard stijgt, stappen veel mensen alsnog in, op een moment dat de prijs hoog is. Dat heet <b>kuddegedrag</b>, en je komt het in deel 3 bij crypto weer tegen.</p>
 
   <aside class="weetje"><div>
-    <p>Zelfs Isaac Newton kon zijn gevoel niet uitschakelen. In 1720 kocht hij aandelen van de Engelse South Sea Company. Hij verkocht eerst met winst, maar stapte vlak bij de top opnieuw in en verloor een flink deel van zijn vermogen. Volgens een verhaal uit 1756 zei hij daarna dat hij de waanzin van de mensen niet kon berekenen.</p>
+    <p>Ook Isaac Newton ontsnapte er niet aan. In 1720 kocht hij aandelen van de Engelse South Sea Company. Hij verkocht eerst met winst, maar stapte vlak bij de top opnieuw in en verloor een flink deel van zijn vermogen. Volgens een verhaal uit 1756 zei hij daarna dat hij de waanzin van de mensen niet kon berekenen.</p>
   </div></aside>
+
+  <details class="diep"><summary>Wat handelen kost: 66.465 huishoudens</summary><div class="diep-in">
+    <p>Brad Barber en Terrance Odean kregen toegang tot de rekeningen van 66.465 Amerikaanse huishoudens bij één makelaar, van 1991 tot 1996. De groep die het meest handelde, haalde 11,4 procent per jaar. De markt leverde in die periode 17,9 procent.</p>
+    <p>Het verschil kwam vooral door handelskosten, die toen veel hoger waren dan nu. De studie toont dus geen verlies door slechte keuzes alleen. Ze laat wel zien dat vaak handelen gemiddeld niets toevoegde dat de kosten goedmaakte. De auteurs wijzen op zelfoverschatting; Odean vond eerder dat aandelen die beleggers verkochten het daarna gemiddeld beter deden dan de aandelen die ze ervoor in de plaats kochten.</p>
+  </div></details>
 
   <p>Veel beleggers gebruiken daarom een plan dat ze vooraf maken. Ze beleggen alleen geld dat ze de komende jaren niet nodig hebben (hoofdstuk 17), leggen elke maand een vast bedrag in, wat de koers ook doet, en kijken niet elke dag. Onderzoek laat zien dat wie minder vaak handelt, gemiddeld minder last heeft van dit soort fouten.</p>
 
-  <h2>De dief die je niet ziet</h2>
+  <h2>Lopende kosten</h2>
 
-  <p>Paniek voel je. Kosten niet. Een fonds dat 1,5 procent per jaar rekent, klinkt bijna gratis. Zet in het proefje hierboven maar eens 1,5 naast 0,2 procent.</p>
+  <p>Een koersdaling is zichtbaar, kosten zijn dat nauwelijks. Een fonds dat 1,5 procent per jaar rekent, lijkt goedkoop. Over dertig jaar is het verschil met 0,2 procent groot, zoals het eerste experiment laat zien.</p>
 
   <p>Een beleggingsfonds rekent elk jaar <span class="mark">lopende kosten</span>: een percentage van alles wat je erin hebt zitten. Daar betaalt het fonds de beheerders, de administratie en de handel van. Je ziet die kosten nooit als een rekening; ze worden ongemerkt van je rendement afgehaald.</p>
 
@@ -69,22 +81,35 @@
     <p class="vb-les"><b>Wat je hier ziet.</b> Allebei legden ze € 72.000 in. Noor heeft na dertig jaar € 188.000, Daan € 149.400. Het verschil, bijna € 39.000, heeft Daan nooit als rekening gezien. Het werd elk jaar ongemerkt van zijn rendement afgehaald, en groeide daarna ook niet meer mee.</p>
   </section>
 
-  <p>Het verraderlijke is dat kosten ook rente-op-rente werken (hoofdstuk 10), maar dan tegen je. Elke euro die je dit jaar aan kosten betaalt, groeit de komende dertig jaar niet meer mee. Een verschil van een procent per jaar lijkt klein, maar na dertig jaar kost het een flink deel van je eindbedrag.</p>
+  <p>Kosten werken met dezelfde rente-op-rente als rendement (hoofdstuk 10), maar in omgekeerde richting. Elke euro die je dit jaar aan kosten betaalt, groeit de komende dertig jaar niet meer mee. Een verschil van een procent per jaar lijkt klein, maar na dertig jaar kost het een flink deel van je eindbedrag.</p>
 
-  <details class="formule"><summary>Hoeveel er weglekt</summary><div class="f-body">
-    <p>Kosten <i>k</i> per jaar verlagen je rendement <i>r</i> ongeveer tot <i>r − k</i>. Over <i>n</i> jaar wordt een bedrag dus:</p>
-    <p class="mono">eindbedrag ≈ B × (1 + r − k)ⁿ</p>
-    <p>Het deel dat weglekt, is ongeveer 1 − ((1 + r − k) / (1 + r))ⁿ. Bij 6% rendement, 1,5% kosten en 30 jaar: 1 − (1,045 / 1,06)³⁰ ≈ 35% van een eenmalige inleg. Bij een maandelijkse inleg is het minder, ongeveer een kwart, omdat het geld dat je later inlegt korter lekt.</p>
+  <details class="diep"><summary>Wat kosten over dertig jaar doen</summary><div class="diep-in">
+    <div class="formule"><math display="block"><mrow><mi>E</mi><mo>&#x02248;</mo><mi>B</mi><mspace width="0.167em" /><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>r</mi><mo>&#x02212;</mo><mi>k</mi><msup><mo stretchy="false">&#x00029;</mo><mi>n</mi></msup></mrow></math><math display="block"><mrow><mtext>verloren&#x000A0;deel</mtext><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mn>1</mn><mo>&#x0002B;</mo><mi>r</mi><mo>&#x02212;</mo><mi>k</mi></mrow><mrow><mn>1</mn><mo>&#x0002B;</mo><mi>r</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mrow><mi>n</mi></mrow></msup></mrow></math><p><i>k</i> zijn de kosten per jaar, <i>r</i> het rendement vóór kosten en <i>n</i> het aantal jaren.</p></div>
+    <p>Bij 6 procent rendement, 1,5 procent kosten en dertig jaar verdwijnt 35 procent van een eenmalige inleg. Bij een maandelijkse inleg is het ongeveer een kwart, omdat later ingelegd geld korter meedoet. Het verloren deel hangt nauwelijks van het rendement af: ook bij 3 procent is het ruim een derde.</p>
   </div></details>
 
-  <h2>Slimmer zijn dan de markt?</h2>
+  <h2>Actief beheer</h2>
 
-  <p>Een <b>actief fonds</b> heeft beheerders die proberen de beste aandelen uit te kiezen en op het goede moment te kopen en te verkopen. Een indexfonds (hoofdstuk 11) koopt gewoon alles. Actieve fondsen zijn duurder, want die beheerders moeten betaald worden. Doen ze het daardoor beter?</p>
+  <p>Een <b>actief fonds</b> heeft beheerders die proberen de beste aandelen uit te kiezen en op het goede moment te kopen en te verkopen. Een indexfonds (hoofdstuk 11) koopt de hele lijst. Actieve fondsen zijn duurder, want die beheerders moeten betaald worden. Doen ze het daardoor beter?</p>
 
-  <p>Meestal niet. Metingen in Amerika en Europa laten steeds hetzelfde zien: over een periode van tien tot twintig jaar doet de grote meerderheid van de actieve fondsen het na kosten slechter dan de index die ze proberen te verslaan. Dat is logisch als je erover nadenkt. Alle beleggers samen <i>zijn</i> de markt. Gemiddeld krijgen ze dus het rendement van de markt, en na aftrek van kosten iets minder. Wie veel kosten betaalt, begint met een achterstand.</p>
+  <p>Meestal niet. Volgens de SPIVA-meting van S&amp;P bleef over de tien jaar tot en met juni 2026 ruim 97 procent van de actieve wereldwijde aandelenfondsen in euro achter bij hun index, na kosten. Over één jaar was dat 72 procent. Daar zit een rekenkundige reden achter. Alle beleggers samen <i>zijn</i> de markt. Gemiddeld krijgen ze dus het rendement van de markt, en na aftrek van kosten iets minder. Wie veel kosten betaalt, begint met een achterstand.</p>
+
+  <details class="diep"><summary>Sharpes rekensom over actief beheer, en de kritiek erop</summary><div class="diep-in">
+    <div class="formule"><math display="block"><mrow><msub><mi>R</mi><mi>m</mi></msub><mo>&#x0003D;</mo><mi>w</mi><mspace width="0.167em" /><msub><mi>R</mi><mi>a</mi></msub><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>w</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><msub><mi>R</mi><mi>m</mi></msub><mspace width="0.278em" /><mo>&#x021D2;</mo><mspace width="0.278em" /><msub><mi>R</mi><mi>a</mi></msub><mo>&#x0003D;</mo><msub><mi>R</mi><mi>m</mi></msub></mrow></math><p><math display="inline"><mrow><msub><mi>R</mi><mi>m</mi></msub></mrow></math> is het rendement van de markt, <math display="inline"><mrow><msub><mi>R</mi><mi>a</mi></msub></mrow></math> dat van alle actieve beleggers samen vóór kosten en <i>w</i> hun aandeel in de markt. Passieve beleggers krijgen per definitie <math display="inline"><mrow><msub><mi>R</mi><mi>m</mi></msub></mrow></math>.</p></div>
+    <p>Voor kosten verdienen actieve beleggers dus samen precies het marktrendement, en na kosten minder. William Sharpe publiceerde dit in 1991. Er volgt niet uit dat elke actieve belegger verliest, alleen dat de winst van de een het verlies van de ander is.</p>
+    <table class="keuze"><thead><tr><th scope="col">Fondsen in euro die achterbleven bij de index</th><th scope="col">1 jaar</th><th scope="col">10 jaar</th></tr></thead><tbody><tr><th scope="row">Wereldwijd</th><td>72%</td><td>97,65%</td></tr><tr><th scope="row">Europa</th><td>87%</td><td>96,55%</td></tr><tr><th scope="row">Eurozone</th><td>83%</td><td>97,01%</td></tr></tbody></table>
+    <p>De cijfers lopen tot en met 30 juni 2026 en tellen opgeheven fondsen mee, wat van belang is omdat slechte fondsen vaker verdwijnen. S&amp;P verkoopt zelf indexen en heeft dus een belang bij de uitkomst, maar wetenschappelijke studies komen op dezelfde richting. Lasse Pedersen merkte in 2018 op dat ook indexfondsen moeten handelen, omdat de samenstelling van de markt verandert. Daardoor kunnen actieve beleggers als groep iets terugverdienen. Bron: <a href="https://www.spglobal.com/spdji/en/documents/spiva/spiva-europe-mid-year-2026.pdf" target="_blank" rel="noopener">SPIVA Europe Mid-Year 2026</a>.</p>
+  </div></details>
 
   <div class="block let-op"><h2>Let op</h2>
     <p>Dit is uitleg over hoe kosten en gedrag werken, geen advies over wat jij moet kopen. Kosten van fondsen staan in een verplicht informatiedocument dat elk fonds moet publiceren. Daar vind je de lopende kosten per jaar, maar let ook op kosten van de bank of het platform waar je belegt: die komen er nog bij.</p></div>
+
+  <details class="diep literatuur"><summary>Literatuur, en waarom je die zou lezen</summary><div class="diep-in"><ul>
+    <li>D. Kahneman en A. Tversky (1979), Prospect Theory, <i>Econometrica</i> 47(2), 263–291. De experimenten zelf zijn eenvoudig te volgen.</li>
+    <li>A. Brown, T. Imai, F. Vieider en C. Camerer (2024), Meta-analysis of Empirical Estimates of Loss Aversion, <i>Journal of Economic Literature</i> 62(2), 485–516. Wat er van het bekende getal overblijft.</li>
+    <li>W. Sharpe (1991), The Arithmetic of Active Management, <i>Financial Analysts Journal</i> 47(1), 7–9. Drie bladzijden, alleen rekenkunde.</li>
+    <li>B. Barber en T. Odean (2000), Trading Is Hazardous to Your Wealth, <i>Journal of Finance</i> 55(2), 773–806. Gedrag gemeten op echte rekeningen.</li>
+  </ul></div></details>
 
   <ul class="kern" hidden>
     <li>Lopende kosten worden elk jaar van je hele vermogen afgehaald. Door rente-op-rente lopen ze op lange termijn hoog op.</li>

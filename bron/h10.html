@@ -1,20 +1,18 @@
 <!-- ======================= 10 ======================= -->
 <section class="view chapter" data-view="rente-op-rente" data-part="2" data-title="Rente-op-rente" data-vraag="Hoe groeit een klein bedrag uit tot een groot bedrag?" hidden>
   <header class="ch-head"><p class="kicker"></p><h1>Rente-op-rente</h1>
-    <p class="lede">Als je opbrengst zelf ook weer opbrengt, groeit je geld niet in een rechte lijn, maar in een bocht die steeds steiler wordt. Daardoor is tijd de belangrijkste knop die je hebt.</p></header>
+    <p class="lede">Als rendement zelf ook rendement oplevert, groeit een bedrag niet in een rechte lijn maar exponentieel. Daardoor weegt de duur zwaarder dan de meeste mensen verwachten.</p></header>
 
-  <p class="opening">Anna legt tien jaar lang € 100 per maand in en stopt dan. Bob begint tien jaar later en houdt het dertig jaar vol. Wie heeft er meer als ze 65 zijn? Kies eerst, en reken het dan na.</p>
+  <p class="opening">Anna legt tien jaar lang € 100 per maand in en stopt dan. Bob begint tien jaar later en houdt het dertig jaar vol. Wie heeft er meer als ze 65 zijn? Het antwoord hangt af van het rendement, en het omslagpunt ligt hoger dan 5 procent.</p>
 
   <figure class="lab">
-    <div class="lab-head"><h2>De sneeuwbalmachine</h2></div>
+    <div class="lab-head"><h2>Samengestelde groei</h2></div>
     <div class="lab-body">
       <div class="seg" id="rr2-modus" role="group" aria-label="Wat je wilt zien"><button type="button" data-v="een" aria-pressed="true">Eén spaarder</button><button type="button" data-v="twee" aria-pressed="false">Anna en Bob</button></div>
       <div id="sb-plot"></div>
       <div class="legenda" id="sb-leg"></div>
       <div class="cols">
         <div class="ctls">
-          <label class="ctl" for="sb-m"><span>Elke maand inleggen: <output id="sb-m-out">€ 100</output></span>
-            <input type="range" id="sb-m" min="25" max="500" step="25" value="100"></label>
           <label class="ctl" for="sb-r"><span>Rendement per jaar: <output id="sb-r-out">5%</output></span>
             <input type="range" id="sb-r" min="0" max="10" step="0.5" value="5"></label>
           <label class="ctl" for="sb-j" id="sb-j-l"><span>Aantal jaren: <output id="sb-j-out">40</output></span>
@@ -23,41 +21,44 @@
         <div class="readout"><span class="groot" id="sb-uit">–</span><span id="sb-uit2"></span></div>
       </div>
     </div>
-    <p class="opdracht"><b>Opdracht.</b> Hoeveel heb je na 40 jaar met € 100 per maand en 5% rendement? Hoeveel daarvan is groei? Kies daarna «Anna en Bob». Anna legt van haar 25e tot haar 35e € 100 per maand in en stopt dan. Bob begint op zijn 35e en gaat door tot zijn 65e. Wie heeft er op hun 65e meer?</p>
-    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Na 40 jaar heb je ruim € 150.000, terwijl je € 48.000 inlegde: twee derde is groei. Anna legt € 12.000 in, Bob € 36.000. Bij 5% rendement heeft Bob op zijn 65e meer. Maar zet het rendement op 7%: dan heeft Anna meer, met een derde van de inleg. Haar geld had tien jaar langer om te rollen.</p></details>
+    <p class="opdracht"><b>Om te proberen.</b> Hoeveel heb je na 40 jaar met € 100 per maand en 5% rendement? Hoeveel daarvan is groei? Kies daarna «Anna en Bob». Anna legt van haar 25e tot haar 35e € 100 per maand in en stopt dan. Bob begint op zijn 35e en gaat door tot zijn 65e. Wie heeft er op hun 65e meer?</p>
+    <details class="antwoord"><summary>Uitkomst en verklaring</summary><p>Na 40 jaar heb je ruim € 150.000, terwijl je € 48.000 inlegde: twee derde is groei. Anna legt € 12.000 in, Bob € 36.000. Bij 5% rendement heeft Bob op zijn 65e meer. Maar zet het rendement op 7%: dan heeft Anna meer, met een derde van de inleg. Haar inleg had tien jaar langer de tijd om te groeien.</p></details>
     <figcaption>Een rekenvoorbeeld met elk jaar hetzelfde rendement, zonder kosten, belasting of inflatie. In werkelijkheid schommelt het rendement elk jaar (hoofdstuk 9), en de rente-op-rente werkt dan nog steeds.</figcaption>
   </figure>
 
   <h2>Waarom de laatste jaren het meeste opleveren</h2>
 
-  <p>Leg € 1.000 weg tegen 7 procent per jaar. Na een jaar heb je € 1.070. Het tweede jaar krijg je 7 procent over € 1.070, dus € 74,90 in plaats van € 70. Je krijgt rendement over je rendement: <span class="mark">rente-op-rente</span>. Elk jaar is de stapel waarover je rendement krijgt groter, dus wordt ook de stap groter.</p>
+  <p>Leg € 1.000 weg tegen 7 procent per jaar. Na een jaar heb je € 1.070. Het tweede jaar krijg je 7 procent over € 1.070, dus € 74,90 in plaats van € 70. Je krijgt rendement over je rendement: <span class="mark">rente-op-rente</span>. Elk jaar is het bedrag waarover je rendement krijgt groter, dus wordt ook de toename groter.</p>
 
   <section class="block voorbeeld" aria-labelledby="vb-sneeuwbal">
     <h2 id="vb-sneeuwbal">Wat € 1.000 in veertig jaar doet</h2>
-    <p>Daan krijgt op zijn 25e € 1.000 van zijn oma. Hij laat het staan tegen 7% per jaar en kijkt er pas op zijn 65e weer naar. De balken laten zien waar het geld vandaan komt.</p>
+    <p>Daan ontvangt op zijn 25e een schenking van € 1.000 en laat die tot zijn 65e staan tegen 7% per jaar. De balken laten zien waar het geld vandaan komt.</p>
     <div class="vb-tekening">
       <!-- DIAGRAM-vb-sneeuwbal -->
     </div>
-    <p class="vb-les"><b>Wat je hier ziet.</b> Na veertig jaar is het € 14.974. Daarvan is € 1.000 het geld van oma en € 2.800 rente over dat geld (40 keer € 70). De overige € 11.174 is rente over eerdere rente. In de eerste tien jaar is dat oranje deel nog een dun streepje. In de laatste tien jaar groeit het bedrag meer dan in de dertig jaar daarvoor samen.</p>
+    <p class="vb-les"><b>Wat je hier ziet.</b> Na veertig jaar is het € 14.974. Daarvan is € 1.000 de schenking en € 2.800 rente over dat geld (40 keer € 70). De overige € 11.174 is rente over eerdere rente. In de eerste tien jaar is dat oranje deel nog een dun streepje. In de laatste tien jaar groeit het bedrag meer dan in de dertig jaar daarvoor samen.</p>
   </section>
 
   <p>In de eerste jaren merk je daar weinig van. Na tien jaar is € 1.000 ongeveer € 1.970 geworden. Maar na twintig jaar is het € 3.870, en na veertig jaar bijna € 15.000. De laatste tien jaar leveren meer op dan de eerste dertig samen. Dat is de reden waarom tijd zo belangrijk is: het grootste deel van de groei komt aan het eind, en dat eind haal je alleen als je vroeg begint.</p>
 
-  <p>Een sneeuwbal die van een berg rolt, doet hetzelfde. Hoe groter hij wordt, hoe meer sneeuw hij per meter meeneemt. Onderaan is hij vooral groot omdat hij lang heeft gerold.</p>
-
-  <details class="formule"><summary>De sneeuwbal in een formule</summary><div class="f-body">
-    <p>Een bedrag <i>B</i> dat <i>n</i> jaar groeit met rendement <i>r</i> per jaar:</p>
-    <p class="mono">eindbedrag = B × (1 + r)ⁿ</p>
-    <p>€ 1.000 tegen 7% gedurende 40 jaar: 1.000 × 1,07⁴⁰ ≈ € 14.974.</p>
-    <p>Leg je elke maand een bedrag <i>M</i> in, met maandrendement <i>m</i> (ongeveer r / 12) en <i>k</i> maanden:</p>
-    <p class="mono">eindbedrag = M × ((1 + m)ᵏ − 1) / m</p>
-    <p>De regel van 72 uit hoofdstuk 3 werkt hier ook: bij 7% verdubbelt je geld in ongeveer 72 / 7 ≈ 10 jaar. Na 40 jaar is het dus ongeveer vier keer verdubbeld: 2 × 2 × 2 × 2 = 16 keer zoveel.</p>
+  <details class="diep"><summary>Formules, verdubbelingstijd en het getal <i>e</i></summary><div class="diep-in">
+    <div class="formule"><math display="block"><mrow><mi>E</mi><mo>&#x0003D;</mo><mi>B</mi><mspace width="0.167em" /><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>r</mi><msup><mo stretchy="false">&#x00029;</mo><mi>n</mi></msup></mrow></math><p>Een bedrag <i>B</i> groeit in <i>n</i> jaar met rendement <i>r</i> tot <i>E</i>. € 1.000 tegen 7 procent wordt in 40 jaar € 14.974.</p></div>
+    <div class="formule"><math display="block"><mrow><mi>E</mi><mo>&#x0003D;</mo><mi>M</mi><mspace width="0.167em" /><mfrac><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>m</mi><msup><mo stretchy="false">&#x00029;</mo><mi>k</mi></msup><mo>&#x02212;</mo><mn>1</mn></mrow><mrow><mi>m</mi></mrow></mfrac></mrow></math><p>Voor een maandelijkse inleg <i>M</i>, met maandrendement <i>m</i> over <i>k</i> maanden. De formule is de som van een meetkundige reeks: elke inleg groeit de resterende tijd mee.</p></div>
+    <div class="formule"><math display="block"><mrow><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mfrac><mrow><mi>r</mi></mrow><mrow><mi>n</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mrow><mi>n</mi></mrow></msup><mspace width="0.278em" /><mi>&#x027F6;</mi><mspace width="0.278em" /><msup><mi>e</mi><mrow><mi>r</mi></mrow></msup></mrow></math><p>Wordt het rendement niet eens maar <i>n</i> keer per jaar bijgeschreven, dan loopt de opbrengst op naar een grens. Jacob Bernoulli stuitte daar rond 1683 op, en zo kwam het getal <math display="inline"><mrow><mi>e</mi><mo>&#x02248;</mo><mn>2,718</mn></mrow></math> in de wiskunde.</p></div>
+    <div class="model" data-model="verdubbeling"></div>
+    <p>De verdubbelingstijd is <math display="inline"><mrow><mi>ln</mi><mn>2</mn><mo>&#x0002F;</mo><mi>ln</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>r</mi><mo stretchy="false">&#x00029;</mo></mrow></math>. Voor kleine <i>r</i> is dat ongeveer <math display="inline"><mrow><mn>0,693</mn><mo>&#x0002F;</mo><mi>r</mi></mrow></math>. De vuistregel met 72 in plaats van 69,3 klopt het best rond 8 procent, en 72 is bovendien makkelijk deelbaar.</p>
   </div></details>
 
-  <h2>Een grap die tweehonderd jaar duurde</h2>
+  <details class="diep"><summary>Het omslagpunt tussen Anna en Bob</summary><div class="diep-in">
+    <p>Anna legt tien jaar in en laat het bedrag dertig jaar staan. Bob legt dertig jaar in. Met jaarlijkse inleg <i>M</i> is Anna’s eindbedrag haar tienjaarssom maal <math display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>r</mi><msup><mo stretchy="false">&#x00029;</mo><mrow><mn>30</mn></mrow></msup></mrow></math>. Ze zijn gelijk als</p>
+    <div class="formule"><math display="block"><mrow><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>r</mi><msup><mo stretchy="false">&#x00029;</mo><mrow><mn>10</mn></mrow></msup><mo>&#x02212;</mo><mn>1</mn><mo stretchy="true" fence="true" form="postfix">]</mo></mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>r</mi><msup><mo stretchy="false">&#x00029;</mo><mrow><mn>30</mn></mrow></msup><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>r</mi><msup><mo stretchy="false">&#x00029;</mo><mrow><mn>30</mn></mrow></msup><mo>&#x02212;</mo><mn>1</mn></mrow></math><p>Links Anna, rechts Bob. De inleg valt weg, zodat alleen het rendement <i>r</i> overblijft.</p></div>
+    <p>Oplossen geeft een omslagpunt van ongeveer 6,3 procent. Daaronder wint Bob, daarboven Anna. De uitspraak dat vroeg beginnen altijd wint, is dus te stellig: hij hangt af van een rendement dat vooraf onbekend is. Na inflatie haalt spaargeld die drempel niet; het historische reële gemiddelde van Amerikaanse aandelen, 6,6 procent, ligt er net boven.</p>
+  </div></details>
+
+  <h2>Een proef van tweehonderd jaar</h2>
 
   <aside class="block geschiedenis gs-portret" aria-labelledby="gs-rente-op-rente">
-    <div class="gs-kop"><p class="gs-jaar">1790</p><h2 id="gs-rente-op-rente">Een erfenis voor over tweehonderd jaar</h2></div>
+    <div class="gs-kop"><p class="gs-jaar">1790</p><h2 id="gs-rente-op-rente">Het testament van Benjamin Franklin</h2></div>
     <figure class="gs-foto"><img src="foto/rente-op-rente.jpg" width="894" height="1100" alt="Geschilderd portret van een oudere man met lang grijs haar." loading="lazy"><figcaption>Benjamin Franklin, rond 1785. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Joseph_Siffrein_Duplessis_-_Benjamin_Franklin_-_Google_Art_Project.jpg">Joseph-Siffred Duplessis</a>, publiek domein, bewerkt.</figcaption></figure>
     <p>De Amerikaanse staatsman Benjamin Franklin overleed in 1790. In zijn testament liet hij Boston en Philadelphia elk 1000 pond na, met een bijzondere opdracht: leen het tegen rente uit aan jonge vaklieden en laat het groeien. Na honderd jaar mochten de steden een deel uitgeven aan openbare werken. De rest moest nog honderd jaar door.</p>
     <p>In 1990 waren de tweehonderd jaar om. Het fonds van Boston was toen bijna 5 miljoen dollar waard, dat van Philadelphia zo’n 2 miljoen. Er was in al die tijd geen cent bij gestort.</p>
@@ -68,9 +69,20 @@
     <p>Albert Einstein zou rente-op-rente het achtste wereldwonder hebben genoemd. Het citaat staat op talloze websites, maar er is geen enkele betrouwbare bron voor. De uitdrukking duikt wel al op in een advertentie van een Amerikaanse bank uit 1925.</p>
   </div></aside>
 
-  <h2>Bij een schuld rolt de bal naar jou toe</h2>
+  <details class="diep"><summary>Waarom mensen dit onderschatten</summary><div class="diep-in">
+    <p>Vraag mensen naar het eindbedrag van een groeiend kapitaal en ze schatten vrijwel altijd te laag, omdat ze rechtlijnig doorrekenen. Victor Stango en Jonathan Zinman noemen dat de exponentiële-groeifout. In Amerikaanse enquêtegegevens leenden huishoudens met een grotere fout meer, spaarden ze minder en betaalden ze vaker te veel voor krediet, ook na correctie voor inkomen en opleiding.</p>
+    <p>De rekenvoorbeelden in dit hoofdstuk hebben zelf ook een zwakke plek: ze nemen elk jaar hetzelfde rendement aan. Bij schommelende rendementen is niet het gemiddelde maar de lagere, typische groei <math display="inline"><mrow><mi>&#x003BC;</mi><mo>&#x02212;</mo><msup><mi>&#x003C3;</mi><mn>2</mn></msup><mo>&#x0002F;</mo><mn>2</mn></mrow></math> uit hoofdstuk 9 van belang.</p>
+  </div></details>
 
-  <p>Een creditcardschuld waarop je 14 procent rente betaalt en niets aflost, verdubbelt in ongeveer vijf jaar.</p>
+  <h2>Hetzelfde mechanisme bij schulden</h2>
+
+  <p>Voor wie leent, werkt samengestelde groei de andere kant op. Een creditcardschuld waarop je 14 procent rente betaalt en niets aflost, verdubbelt in ongeveer vijf jaar.</p>
+
+  <details class="diep literatuur"><summary>Literatuur, en waarom je die zou lezen</summary><div class="diep-in"><ul>
+    <li>V. Stango en J. Zinman (2009), Exponential Growth Bias and Household Finance, <i>Journal of Finance</i> 64(6), 2807–2849. Wat het onderschatten van groei huishoudens kost.</li>
+    <li>E. Maor (1994), <i>e: The Story of a Number</i>. De geschiedenis van het getal, van renteberekening tot analyse.</li>
+    <li>T. Piketty (2014), <i>Kapitaal in de 21ste eeuw</i>. Wat samengestelde groei met de verdeling van vermogen doet als het rendement hoger is dan de economische groei; de stelling is omstreden.</li>
+  </ul></div></details>
 
   <ul class="kern" hidden>
     <li>Rente-op-rente: je krijgt rendement over je eerdere rendement, waardoor de groei steeds sneller gaat.</li>

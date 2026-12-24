@@ -256,7 +256,7 @@
       if (t < N) { m.textContent = ''; m.className = 'melding'; return; }
       const goed = nu2.infl >= 1.5 && nu2.infl <= 2.5, rec = recessie(u);
       m.className = 'melding ' + (goed && !rec ? 'goed' : 'fout');
-      m.textContent = goed && !rec ? 'Gelukt: de inflatie is terug bij ' + nl(nu2.infl, 1) + '%, zonder recessie. Dat heet een zachte landing.'
+      m.textContent = goed && !rec ? 'De inflatie is terug bij ' + nl(nu2.infl, 1) + '%, zonder recessie. Dat heet een zachte landing.'
         : goed ? 'De inflatie is terug bij ' + nl(nu2.infl, 1) + '%, maar onderweg kromp de economie minstens twee kwartalen op rij: een recessie. Probeer iets minder hard te remmen.'
         : nu2.infl > 2.5 ? 'De inflatie staat nog op ' + nl(nu2.infl, 1) + '%. Je hebt te weinig of te kort geremd.' + (rec ? ' En onderweg was er ook nog een recessie.' : '')
         : 'De inflatie is doorgeschoten naar ' + nl(nu2.infl, 1) + '%. Je remde te lang: de vertraging zorgde dat de rente bleef doorwerken.' + (rec ? ' Onderweg was er ook een recessie.' : '');

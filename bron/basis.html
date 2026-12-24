@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Economie vanaf de basis</title>
-<meta name="description" content="Je hebt een kraam en dertig appels. Begin met handelen en ontdek onderweg hoe geld, prijzen, banken, aandelen en crypto werken. Uitleg, geen beleggingsadvies.">
+<meta name="description" content="Economie van ruilhandel tot pensioen: geld, prijzen, banken, aandelen en crypto, uitgelegd zonder voorkennis en met verdieping tot universitair niveau. Uitleg, geen beleggingsadvies.">
 <meta name="theme-color" content="#7ccaf2">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
@@ -12,18 +12,18 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="nl_NL">
 <meta property="og:title" content="Economie vanaf de basis">
-<meta property="og:description" content="Je hebt een kraam en dertig appels. Wat doe je?">
+<meta property="og:description" content="Van marktkraam tot pensioen: zeventien beslissingen en het mechanisme erachter.">
 <meta property="og:url" content="https://x4b5.github.io/economie-vanaf-de-basis/">
 <meta property="og:image" content="https://x4b5.github.io/economie-vanaf-de-basis/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="Nederlandstalige leersite over economie, beleggen en crypto. De lezer runt een marktkraam, van ruilhandel tot pensioen, en komt zo eenentwintig onderwerpen tegen: wat geld is, vraag en aanbod, inflatie, rente, hoe banken geld scheppen, crises, aandelen, koersvorming, risico, rente-op-rente, spreiden, blockchain, mining, box 3, pensioen en hypotheek. Elk onderwerp heeft een eigen opbouw en proefjes om zelf aan te draaien. Uitleg, geen beleggingsadvies.">
+<meta name="claude:search" content="Nederlandstalige leersite over economie, beleggen en crypto. De lezer runt een marktkraam, van ruilhandel tot pensioen, en komt zo eenentwintig onderwerpen tegen: wat geld is, vraag en aanbod, inflatie, rente, hoe banken geld scheppen, crises, aandelen, koersvorming, risico, rente-op-rente, spreiden, blockchain, mining, box 3, pensioen en hypotheek. Elk onderwerp heeft een eigen opbouw, proefjes met echte rekenmodellen en inklapbare verdieping met formules en vakliteratuur. Uitleg, geen beleggingsadvies.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,600;1,14..32,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,600;1,14..32,400&family=STIX+Two+Math&display=swap" rel="stylesheet">
 <style>@import url("stijl/plaat.css?v=2") layer(stijl); @import url("stijl/helder.css?v=1") layer(stijl);</style>
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <a class="overslaan" href="#main" id="overslaan">Naar de inhoud</a>
@@ -56,16 +56,16 @@
 <noscript><p class="melding fout" style="margin:16px">Deze site heeft JavaScript nodig voor het verhaal, de hoofdstukken en de proefjes. Zet JavaScript aan om verder te lezen.</p></noscript>
 <section class="view" data-view="start">
   <div class="kraam">
-    <div class="kraam-kop"><h1>Je hebt een kraam en dertig appels.</h1>
-    <p class="lede">Meer niet. Begin met handelen, en kom vanzelf geld, prijzen, banken, aandelen en je pensioen tegen.</p></div>
+    <div class="kraam-kop"><h1>Van marktkraam tot pensioen</h1>
+    <p class="lede">Eén onderneming, van de eerste ruil tot het pensioen. Elke stap is een beslissing waarvan je de gevolgen direct ziet, met het economische mechanisme erachter.</p></div>
     <figure class="plaat"><svg class="plaatje" id="kraam-plaat" viewBox="0 0 640 440" role="img" aria-label="Je marktkraam op het plein. De tekst ernaast vertelt wat er gebeurt."></svg></figure>
     <div class="kraam-verhaal" id="kraam-verhaal"></div>
     <nav class="kraam-weg" aria-label="Momenten uit je verhaal"><p id="kraam-waar"></p><ol id="kraam-spoor"></ol></nav>
   </div>
   <p class="kraam-noot">Alle bedragen in dit verhaal zijn verzonnen, behalve de regels van box 3. Het is uitleg, geen advies over wat jij met je geld moet doen. <a id="start-knop" href="#geld" hidden></a></p>
 
-  <h2 id="leerpad-kop" tabindex="-1">Liever zelf rondkijken?</h2>
-  <p>Elke vraag hieronder komt ergens in het verhaal voorbij. Je kunt er ook rechtstreeks naartoe.</p>
+  <h2 id="leerpad-kop" tabindex="-1">Alle onderwerpen</h2>
+  <p>De hoofdstukken zijn ook los te lezen. De hoofdlijn vraagt geen voorkennis; formules, meetgegevens en vakliteratuur staan per hoofdstuk ingeklapt.</p>
   <div class="route" id="route"></div>
 </section>
 
@@ -74,16 +74,17 @@
   </main>
 </div>
 <script src="stijl/helder.js?v=1"></script>
-<script src="quiz.js?v=5"></script>
-<script src="core.js?v=5"></script>
-<script src="toneel.js?v=5"></script>
-<script src="scenes.js?v=5"></script>
-<script src="kraam.js?v=5"></script>
-<script src="viz-geld.js?v=5"></script>
-<script src="viz-beleggen.js?v=5"></script>
-<script src="viz-crypto.js?v=5"></script>
-<script src="viz-praktijk.js?v=5"></script>
-<script src="meester.js?v=5"></script>
+<script src="quiz.js?v=6"></script>
+<script src="core.js?v=6"></script>
+<script src="toneel.js?v=6"></script>
+<script src="scenes.js?v=6"></script>
+<script src="kraam.js?v=6"></script>
+<script src="verdieping.js?v=6"></script>
+<script src="viz-geld.js?v=6"></script>
+<script src="viz-beleggen.js?v=6"></script>
+<script src="viz-crypto.js?v=6"></script>
+<script src="viz-praktijk.js?v=6"></script>
+<script src="meester.js?v=6"></script>
 <script>ECO.start();</script>
 </body>
 </html>

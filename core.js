@@ -234,15 +234,15 @@
     'rente': 'De centrale bank stuurt met de rente: hoger remt lenen en uitgeven af, lager zet het aan.',
     'banken': 'Banken scheppen geld door leningen te geven; buffers, toezicht en het depositogarantiestelsel houden dat veilig.',
     'crises': 'Minder geleend geld en grotere buffers: dan wordt een prijsdaling geen kettingreactie.',
-    'aandeel': 'Verkoop een stukje van het bedrijf: een aandeel geeft recht op een deel van de winst, zonder vaste aflossing.',
+    'aandeel': 'Verkoop een deel van het bedrijf: een aandeel geeft recht op een deel van de winst, zonder vaste aflossing.',
     'koers': 'Zet alle kopers en verkopers in één orderboek; de koers is de prijs waarvoor de laatste ruil plaatsvond.',
     'risico': 'Een hoger verwacht rendement is de beloning voor risico: een grotere kans op een slechte uitkomst.',
-    'rente-op-rente': 'Rente-op-rente: laat de opbrengst meegroeien, zodat de groei zelf ook groeit. Tijd is de grootste knop.',
+    'rente-op-rente': 'Rente-op-rente: rendement over eerder rendement. De duur weegt daardoor zwaarder dan het startbedrag.',
     'spreiden': 'Spreiden: verdeel je geld over heel veel bedrijven, bijvoorbeeld met een indexfonds, zodat één tegenvaller weinig uitmaakt.',
     'gedrag': 'Houd de kosten laag en blijf zitten: kosten en paniekverkopen kosten op lange termijn het meest.',
     'digitaal-geld': 'Eén kasboek dat bijhoudt wie wat heeft. Zonder bank moet iedereen dat kasboek samen bijhouden.',
     'blockchain': 'Een blockchain: bladzijden van het kasboek, aan elkaar geketend met hashes, zodat elke vervalsing opvalt.',
-    'mining': 'Proof of work: wie als eerste een zware rekenpuzzel oplost, mag de volgende bladzijde schrijven.',
+    'mining': 'Proof of work: wie aantoonbaar rekenwerk verricht, mag het volgende blok toevoegen.',
     'crypto-risico': 'Een munt die je zelf met een geheime sleutel beheert. De koers schommelt hard en er is geen vangnet.',
     'sparen-beleggen': 'Eerst een buffer op de spaarrekening. Geld dat je jarenlang niet nodig hebt, kan beleggen: de horizon beslist.',
     'box3': 'Box 3 belast een vast verondersteld rendement op je vermogen boven een vrijstelling. Een stelsel met het werkelijke rendement is in de maak.',
@@ -258,26 +258,26 @@
   };
   // het beeld bij elk hoofdstuk, kort, als geheugensteun in het spiekbriefje
   const BEELD = {
-    'geld': 'festivalmuntjes: niemand wil ze om zichzelf, maar iedereen op het terrein neemt ze aan',
+    'geld': 'een festivalmunt: waardevol zolang iedereen op het terrein hem aanneemt',
     'prijzen': 'de vismarkt aan het eind van de dag: de prijs zakt tot de bak leeg is',
-    'inflatie': 'een zachte fietsband: per dag merk je niets, na een maand fiets je op de velg',
-    'rente': 'de thermostaat in een oud huis: je draait nu, het wordt pas over een tijdje warmer',
-    'banken': 'een garderobe die jassen uitleent: het gaat goed zolang niet iedereen tegelijk zijn jas komt halen',
+    'inflatie': 'een vast bedrag dat gelijk blijft terwijl de prijzen eromheen stijgen',
+    'rente': 'een thermostaat met grote vertraging: wat je nu instelt, merk je pas over een jaar',
+    'banken': 'twee kolommen op een balans: links de lening, rechts het nieuwe tegoed',
     'crises': 'een hefboom: een kleine duw geeft een grote beweging, beide kanten op',
-    'aandeel': 'een pizza in punten: wie een punt heeft, eet mee van wat de pizzeria verdient',
-    'koers': 'een veiling waar bieders en aanbieders tegelijk roepen',
+    'aandeel': 'een deelneming in een schip: delen in de opbrengst, en niet meer verliezen dan de inleg',
+    'koers': 'een doorlopende veiling met biedingen aan twee kanten',
     'risico': 'een vaste baan of een eigen zaak: gemiddeld meer, maar soms veel minder',
-    'rente-op-rente': 'een sneeuwbal die van de berg rolt: hoe groter hij is, hoe meer sneeuw hij meeneemt',
-    'spreiden': 'niet al je eieren in één mand',
-    'gedrag': 'een emmer met een klein lek: per dag niets, na dertig jaar een kwart emmer',
+    'rente-op-rente': 'een kromme die pas in de laatste jaren steil wordt',
+    'spreiden': 'de schommeling daalt met het aantal aandelen, tot aan de bodem van de markt',
+    'gedrag': '1,5 procent per jaar kost over dertig jaar een kwart van het eindbedrag',
     'digitaal-geld': 'een foto doorsturen: daarna heb jij hem nog steeds',
-    'blockchain': 'een schrift waarvan iedereen een kopie heeft en elke bladzijde naar de vorige verwijst',
+    'blockchain': 'een kasboek waarin elk blok de vingerafdruk van het vorige bevat',
     'mining': 'een loterij waarin je meer loten krijgt naarmate je meer rekenkracht inzet',
     'crypto-risico': 'contant geld in een kluis waarvan alleen jij de code kent',
-    'sparen-beleggen': 'een paraplu en een boomgaard: de buffer voor nu, het beleggen voor later',
-    'box3': 'belasting op de oogst die je had kúnnen hebben, niet op wat er echt groeide',
-    'pensioen': 'een kruk met drie poten',
-    'lenen': 'nu al in het huis wonen en het in stukjes afbetalen, plus huur voor het geleende geld'
+    'sparen-beleggen': 'een buffer voor onverwachte uitgaven en een lange horizon voor de rest',
+    'box3': 'belasting over een aangenomen opbrengst, niet over de werkelijke',
+    'pensioen': 'drie lagen: omslag, kapitaaldekking en eigen spaargeld',
+    'lenen': 'inkomen van later nu gebruiken, met rente als prijs'
   };
 
   /* spiekbriefje: de verborgen lijst .kern van elk hoofdstuk, opgehaald uit de hoofdstukken zelf */
@@ -292,7 +292,7 @@
       const det = h('details', { class: 'spiek-hfst' }, [
         h('summary', {}, [h('span', { class: 'nr', text: c.nr }), document.createTextNode(c.titel)]),
         h('p', { class: 'spiek-vraag' }, [h('span', { class: 'k-l', text: 'De vraag' }), document.createTextNode(c.vraag)]),
-        BEELD[c.id] ? h('p', { class: 'spiek-beeld' }, [h('span', { class: 'k-l', text: 'Het beeld' }), document.createTextNode(BEELD[c.id].charAt(0).toUpperCase() + BEELD[c.id].slice(1) + '.')]) : null,
+        BEELD[c.id] ? h('p', { class: 'spiek-beeld' }, [h('span', { class: 'k-l', text: 'Geheugensteun' }), document.createTextNode(BEELD[c.id].charAt(0).toUpperCase() + BEELD[c.id].slice(1) + '.')]) : null,
         h('span', { class: 'k-l spiek-ul-l', text: 'Om te onthouden' }),
         kern,
         eigenInSpiek[c.id] = h('p', { class: 'spiek-eigen', hidden: '' }, [h('span', { class: 'k-l', text: 'In je eigen woorden' }), h('span')]),
@@ -352,7 +352,7 @@
           fb.appendChild(h('span', { text: (ok ? 'Goed. ' : (sel.value ? 'Niet deze. ' : 'Nog niet gekozen. ')) + OPLOSSING[c.id] + ' ' }));
           if (!ok) fb.appendChild(h('a', { href: '#' + c.id, text: 'Lees hoofdstuk ' + c.nr + ' terug' }));
         });
-        uitslag.textContent = goed + ' van de 5 goed.' + (goed === 5 ? ' Je ziet de rode draad.' : ' Kies een nieuwe ronde voor andere problemen.');
+        uitslag.textContent = goed + ' van de 5 goed.' + (goed === 5 ? '' : ' Kies een nieuwe ronde voor andere problemen.');
       });
       nieuw.addEventListener('click', () => { ronde(); const s = $('select', box); if (s) s.focus(); });
       box.appendChild(lijst);
@@ -720,6 +720,7 @@
       return !!(state.proef || {})[id];
     };
     window.TONEEL.start();
+    window.VERDIEPING.start(!!state.diep, v => { state.diep = v; save(); });
     window.KRAAM.start(state.kraam, s => { state.kraam = s; save(); $('#voortgang-wis').hidden = false; });
     zoeken();
     bouwNav();
@@ -758,8 +759,8 @@
       else if (i >= 0) location.hash = i > 0 ? hoofdstukken[i - 1].id : 'start';
     });
     // bij printen: formuleblokken openklappen
-    window.addEventListener('beforeprint', () => $$('details.formule, details.spiek-hfst').forEach(d => { d.dataset.wasOpen = d.open ? '1' : ''; d.open = true; }));
-    window.addEventListener('afterprint', () => $$('details.formule, details.spiek-hfst').forEach(d => { d.open = d.dataset.wasOpen === '1'; }));
+    window.addEventListener('beforeprint', () => $$('details.diep, details.spiek-hfst').forEach(d => { d.dataset.wasOpen = d.open ? '1' : ''; d.open = true; }));
+    window.addEventListener('afterprint', () => $$('details.diep, details.spiek-hfst').forEach(d => { d.open = d.dataset.wasOpen === '1'; }));
     const herteken = () => { const a = actief[huidige()]; if (a) a.forEach(l => l && l.redraw && l.redraw()); };
     if (window.matchMedia) {
       const mq = window.matchMedia('(prefers-color-scheme: dark)');

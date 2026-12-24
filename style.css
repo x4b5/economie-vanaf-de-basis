@@ -93,9 +93,6 @@ main { --boven: 44px; min-width: 0; padding: 44px clamp(16px, 5vw, 64px) 80px; }
 @media print { .voorbeeld { break-inside: avoid; } }
 .mark { background: var(--marker); color: var(--on-marker); padding: 0 .2em; border-radius: 0; }
 
-details.formule { border: 1.5px solid var(--line); border-radius: 0; background: var(--surface); }
-details.formule summary { cursor: pointer; padding: 12px 16px; font-weight: 600; font-family: var(--display); }
-details.formule .f-body { padding: 0 16px 16px; display: flex; flex-direction: column; gap: 12px; font-size: 1.0625rem; }
 .f { font-family: var(--mono); background: var(--paper); border: 1px solid var(--line); border-radius: 0; padding: 12px 12px; overflow-x: auto; white-space: nowrap; font-size: 1.0625rem; }
 
 /* ---------- lab ---------- */
@@ -721,7 +718,6 @@ details.antwoord[open] summary { border-bottom-style: solid; }
 .melding.goed { background: var(--good-soft); }
 .vooruit { border-left: 0; }
 .keten .k-prob, .keten .k-opl { border-left: 0; }
-details.formule { border-width: 1px; }
 
 /* geen verschoven schaduwen meer */
 .quiz { border: 1px solid var(--line); border-radius: 0; }
@@ -880,7 +876,7 @@ button.term, .wis, .q-fb button { min-height: 0; } button.term { padding-block: 
 /* pictogrammen houden hun eigen maat */
 svg[width="14"] { width: 14px; flex: none; } svg[width="15"] { width: 15px; display: inline; } .brand-mark { width: 34px; } .tk { width: 18px; } .vink .tk, .k-klaar .tk { width: 16px; } .groot-knop .tk { width: 16px; }
 .op-pagina button, .nav a, .rail-dicht, .wis { min-height: 0; } .nav a { min-height: 34px; }
-.brand-name, .groot, .kaart .k-vraag, .gs-jaar, .tijdlijn .tl-jaar, .num, details.formule summary, details.mythe summary, details.spiek-hfst summary { font-family: var(--titel); font-weight: 700; }
+.brand-name, .groot, .kaart .k-vraag, .gs-jaar, .tijdlijn .tl-jaar, .num, details.mythe summary, details.spiek-hfst summary { font-family: var(--titel); font-weight: 700; }
 .ctl output, .toneel-regel output { font-family: var(--tekst); font-weight: 600; font-variant-numeric: tabular-nums; }
 .kaart .k-vraag { font-size: 1.1875rem; line-height: 1.25; } .kaart .k-titel { font-size: 1rem; }
 .kaart { min-height: 132px; border: 0; background: var(--papier-diep); } .kaart:hover { background: var(--accent-soft); }
@@ -910,7 +906,7 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border: 3px s
 .tijdlijn .tl-jaar { color: var(--accent); } .tijdlijn .tl-tekst::before { background: var(--fel); border-color: var(--ink); }
 .nav a[aria-current="page"] { background: var(--fel); color: var(--ti); } .nav a[aria-current="page"] .nr, .nav a[aria-current="page"] .vink { color: var(--ti); }
 /* één ronding voor grote panelen, één voor knoppen en velden */
-.lab, .quiz, .koppel, .block, .weetje, .kaart, details.mythe, details.spiek-hfst, details.formule, .herhaal, .let-op, .onthoud { border-radius: 14px !important; }
+.lab, .quiz, .koppel, .block, .weetje, .kaart, details.mythe, details.spiek-hfst, .herhaal, .let-op, .onthoud { border-radius: 14px !important; }
 .voorbeeld, .geschiedenis { border-radius: 0 !important; }
 .btn, .seg, .opt, .opdracht, details.antwoord, .keus-knop, .groot-knop, .nav a, .zoek input, .zoek-uit a, .tekstveld, textarea, select, input[type="text"], input[type="number"], .melding, .hash-uit, .blok, .vlag, .ob-boek, .ob-order, .klaar, .tussen-rij a, .echt-vraag, .mp-doel, .mp-antwoord, .mp-zinnen li, .chip b, .term-uitleg, .eigen-kern, .spiek-eigen, .keten p, .p-deel, .cb-chip { border-radius: 8px !important; }
 .voortgang-bar, .voortgang-bar span, .meter, .cb-balk, .mand-balk, .kans i { border-radius: 99px; }
@@ -955,7 +951,6 @@ main { overflow-x: clip; }
 .toneel-kop { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 40px; }
 .toneel-knop { flex: none; width: 40px; height: 40px; min-height: 0; padding: 0; display: grid; place-items: center; border: 2px solid var(--ink); border-radius: 50%; }
 .toneel-knop svg { width: 18px; }
-.feest-doek { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 70; pointer-events: none; }
 
 /* de startpagina: je kraam, met de tekening links en het verhaal rechts */
 .kraam { position: relative; isolation: isolate; max-width: none !important; margin-top: calc(-1 * var(--boven)) !important; padding: 28px 0 28px; display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; gap: 22px 36px; align-items: start; }
@@ -999,3 +994,16 @@ dialog.lab-groot > .lab { margin-block: 0; border-radius: 0 !important; overflow
 @media print { .toneel-kant, .toneel-knop, .kraam, .vooruit { display: none !important; } }
 
 .spiek-eigen[hidden] { display: none; }
+
+/* ---------- verdieping: alles in <details class="diep">, zie verdieping.js ---------- */
+.leeswijzer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin-top: 4px; } .leeswijzer p { flex: 1 1 280px; margin: 0; font-size: 1rem; line-height: 1.45; color: var(--ink); } .diep-knop { flex: none; font-size: 1rem; }
+details.diep { border-radius: 14px; background: color-mix(in srgb, var(--kleur) 20%, var(--papier)); }
+.diep > summary { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 10px 16px; font-weight: 600; line-height: 1.35; cursor: pointer; list-style: none; } .diep > summary::-webkit-details-marker { display: none; }
+.diep > summary::before { content: '+'; flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ti); color: #fff; font-size: 1.125rem; line-height: 1; } .diep[open] > summary::before { content: '−'; }
+.diep-in { display: flex; flex-direction: column; gap: 14px; padding: 4px 16px 18px; font-size: 1.0625rem; } .diep-in > * { min-width: 0; margin: 0; } .diep-in ul { padding-left: 1.2em; display: flex; flex-direction: column; gap: 10px; }
+.diep-in .lab, .diep-in table { background: var(--papier); }
+math { font-family: "STIX Two Math", "Cambria Math", math; font-size: 1.08em; }
+.formule { padding: 14px 18px; border-radius: 10px; background: #fff; color: var(--ti); box-shadow: inset 0 0 0 2px var(--kleur); overflow-x: auto; } .formule > math { display: block; font-size: 1.22rem; margin: 4px 0 12px; } .formule p { margin: 0; font-size: 0.9375rem; line-height: 1.5; }
+.model { display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 10px; background: var(--papier); } .model .ctls { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px 20px; } .model-uit { margin: 0; line-height: 1.5; } .model .legenda:empty { display: none; }
+@media (max-width: 640px) { .diep-in { padding-inline: 12px; } .formule { padding: 12px; } .formule > math { font-size: 1.05rem; } .model { padding: 12px; } }
+@media print { .leeswijzer, .model .ctls { display: none; } details.diep { background: none; border: 1px solid #999; } }

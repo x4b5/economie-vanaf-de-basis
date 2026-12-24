@@ -1,12 +1,12 @@
 <!-- ======================= 17 ======================= -->
 <section class="view chapter" data-view="sparen-beleggen" data-part="4" data-title="Sparen of beleggen?" data-vraag="Welk geld zet je op een spaarrekening, en welk geld zou je kunnen beleggen?" hidden>
   <header class="ch-head"><p class="kicker"></p><h1>Sparen of beleggen?</h1>
-    <p class="lede">De belangrijkste vraag is niet wát je kiest, maar wanneer je het geld nodig hebt. Geld voor volgend jaar is iets anders dan geld voor over twintig jaar. Hoe langer je kon wachten, hoe kleiner in het verleden de kans was dat je aan het eind minder had dan je inlegde. Een garantie is dat niet.</p></header>
+    <p class="lede">De keuze tussen sparen en beleggen hangt vooral af van het moment waarop het geld nodig is. Hoe langer je kon wachten, hoe kleiner in het verleden de kans was dat je aan het eind minder had dan je inlegde. Een garantie is dat niet.</p></header>
 
-  <p class="opening">Je hebt geld over. Op de spaarrekening groeit het nauwelijks, op de beurs kan het een derde lager staan. Je hoeft niet te kiezen wat beter is. Je moet weten wanneer je het nodig hebt.</p>
+  <p class="opening">Spaargeld groeit de laatste jaren vaak langzamer dan de prijzen. Beleggingen groeiden gemiddeld harder, maar stonden in slechte jaren een derde lager. Welke van de twee past, is zonder horizon niet te beantwoorden.</p>
 
   <figure class="lab">
-    <div class="lab-head"><h2>Hoe lang kun je wachten?</h2></div>
+    <div class="lab-head"><h2>Uitkomsten per horizon</h2></div>
     <div class="lab-body">
       <div id="hz-plot"></div>
       <div class="legenda lijnen"><span><i class="stip b"></i>beleggen: middelste uitkomst</span><span><i class="stip vlak b"></i>9 van de 10 uitkomsten</span><span><i class="stip goed"></i>sparen, 2% per jaar</span></div>
@@ -18,22 +18,21 @@
         <div class="readout"><span class="groot" id="hz-uit">–</span><span id="hz-uit2"></span></div>
       </div>
     </div>
-    <p class="opdracht"><b>Opdracht.</b> Je zet € 10.000 opzij. Hoe groot is de kans dat beleggen je na 1 jaar verlies oplevert? En na 5, 10 en 20 jaar? Vanaf welke horizon vind jij het risico klein genoeg?</p>
-    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Na één jaar is de kans op verlies ongeveer een op de drie. Na tien jaar is die ongeveer een op de acht, na twintig jaar ongeveer een op de vijftien. De band wordt in euro's wel breder: de verschillen tussen goede en slechte uitkomsten worden groter, maar de slechte uitkomsten zakken steeds minder vaak onder je inleg. Bij een korte horizon is de spaarrekening de rustigere keuze.</p></details>
+    <p class="opdracht"><b>Om te proberen.</b> Je zet € 10.000 opzij. Hoe groot is de kans dat beleggen je na 1 jaar verlies oplevert? En na 5, 10 en 20 jaar? Vanaf welke horizon vind jij het risico klein genoeg?</p>
+    <details class="antwoord"><summary>Uitkomst en verklaring</summary><p>Na één jaar is de kans op verlies ongeveer een op de drie. Na tien jaar is die ongeveer een op de acht, na twintig jaar ongeveer een op de vijftien. De band wordt in euro's wel breder: de verschillen tussen goede en slechte uitkomsten worden groter, maar de slechte uitkomsten zakken steeds minder vaak onder je inleg. Bij een korte horizon is de spaarrekening de rustigere keuze.</p></details>
     <figcaption>Een eenvoudig model met gemiddeld 7% rendement per jaar en schommelingen zoals in hoofdstuk 9, zonder kosten, belasting en inflatie. Het model gaat ervan uit dat elk jaar los staat van het vorige. Geen voorspelling: de echte toekomst kan beter of slechter uitvallen.</figcaption>
   </figure>
 
-  <p>Het lijkt op een wandeling in de bergen. Ga je een uurtje, dan kan één bui je tocht bederven. Ga je een week, dan heb je zeker regen, maar ook zon.</p>
+  <p>In één jaar kunnen aandelen 30 procent dalen. Over meer jaren weegt het gemiddelde rendement zwaarder dan de schommeling, en wordt de kans kleiner dat je eindigt onder je inleg. De omvang van een mogelijk verlies wordt daarmee niet kleiner; daarover gaat de verdieping. Dat heet de <span class="mark">beleggingshorizon</span>: de tijd tot je het geld nodig hebt.</p>
 
-  <p>In één jaar kunnen aandelen 30 procent dalen. Maar slechte en goede jaren wisselen elkaar af. Hoe meer jaren je bij elkaar optelt, hoe meer ze elkaar uitmiddelen, en hoe kleiner de kans dat je aan het eind minder hebt dan je inlegde. Dat heet de <span class="mark">beleggingshorizon</span>: de tijd tot je het geld nodig hebt.</p>
-
-  <details class="formule"><summary>Waarom wachten helpt</summary><div class="f-body">
-    <p>In het model is het rendement van elk jaar willekeurig, met een gemiddelde en een spreiding. Over <i>n</i> jaar groeit het gemiddelde met <i>n</i>, maar de spreiding maar met de wortel van <i>n</i>:</p>
-    <p class="mono">verwachte groei ∝ n,   spreiding ∝ √n</p>
-    <p>Na 4 jaar is de verwachte groei 4 keer zo groot als na 1 jaar, maar de spreiding maar 2 keer. Na 25 jaar: 25 keer zoveel groei, 5 keer zoveel spreiding. Daardoor zakt de kans op verlies naarmate je langer wacht.</p>
+  <details class="diep"><summary>Tijd en risico: wat er wel en niet kleiner wordt</summary><div class="diep-in">
+    <div class="formule"><math display="block"><mrow><mtext>gemiddelde&#x000A0;groei</mtext><mo>&#x0221D;</mo><mi>n</mi></mrow></math><math display="block"><mrow><mtext>spreiding</mtext><mo>&#x0221D;</mo><msqrt><mrow><mi>n</mi></mrow></msqrt></mrow></math><p>Zijn de jaren onafhankelijk, dan groeit het verwachte totaal met het aantal jaren <i>n</i>, en de standaarddeviatie met de wortel daarvan.</p></div>
+    <div class="formule"><math display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mtext>verlies</mtext><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>&#x003A6;</mi><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mo>&#x02212;</mo><mfrac><mrow><mi>g</mi><mspace width="0.167em" /><msqrt><mrow><mi>n</mi></mrow></msqrt></mrow><mrow><mi>&#x003C3;</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math><p><math display="inline"><mrow><mi>&#x003A6;</mi></mrow></math> is de normale verdeling, <i>g</i> de gemiddelde groei per jaar en <math display="inline"><mrow><mi>&#x003C3;</mi></mrow></math> de schommeling, beide van de logaritme van het vermogen. Omdat <math display="inline"><mrow><msqrt><mi>n</mi></msqrt></mrow></math> in de teller staat, daalt de kans op verlies met de tijd.</p></div>
+    <p>Daaruit wordt vaak afgeleid dat beleggen op lange termijn veilig is. Paul Samuelson noemde dat in 1963 een denkfout. De kans op verlies daalt, maar het verlies dat je kunt lijden, wordt groter: na dertig slechte jaren is er meer weg dan na één slecht jaar. Zvi Bodie wees er in 1995 op dat een verzekering tegen achterblijven bij de spaarrente duurder wordt naarmate de looptijd langer is. Zou het risico verdwijnen, dan zou die goedkoper worden.</p>
+    <p>Of rendementen onafhankelijk zijn, is ook niet zeker. Er zijn aanwijzingen dat slechte perioden vaker door goede worden gevolgd, waardoor aandelen op lange termijn minder schommelen. Ľuboš Pástor en Robert Stambaugh brachten daar in 2012 tegenin dat ook het gemiddelde rendement zelf onzeker is, en dat die onzekerheid met de jaren optelt.</p>
   </div></details>
 
-  <h2>Van onder naar boven de trap op</h2>
+  <h2>Een gebruikelijke volgorde</h2>
 
   <p>Veel mensen en organisaties, zoals het Nibud, gebruiken een vaste volgorde. Het idee erachter: beleggen heeft pas zin als je niet gedwongen wordt om op een slecht moment te verkopen.</p>
 
@@ -45,7 +44,7 @@
   </figure>
 
   <ol>
-    <li><b>Een buffer.</b> Een potje voor onverwachte uitgaven: een kapotte wasmachine, een tandartsrekening, een maand zonder werk. Zonder buffer moet je lenen of beleggingen verkopen op het slechtste moment. Hoe groot je buffer moet zijn, hangt af van je situatie; het Nibud heeft er een rekenhulp voor.</li>
+    <li><b>Een buffer.</b> Een reserve voor onverwachte uitgaven: een kapotte wasmachine, een tandartsrekening, een maand zonder werk. Zonder buffer moet je lenen of beleggingen verkopen op het slechtste moment. Hoe groot je buffer moet zijn, hangt af van je situatie; het Nibud heeft er een rekenhulp voor.</li>
     <li><b>Dure schulden aflossen.</b> Op een creditcard of rood staan betaal je vaak meer dan 10 procent rente. Die aflossen is een gegarandeerd rendement van datzelfde percentage. Dat haalt geen enkele belegging zeker.</li>
     <li><b>Sparen voor doelen binnen een paar jaar.</b> Een studie, een auto, de eigen inbreng bij een huis. Dat geld moet er zijn op het moment dat je het nodig hebt. Op een spaarrekening is het veilig, tot € 100.000 per bank ook bij een faillissement (hoofdstuk 5).</li>
     <li><b>Geld voor de lange termijn.</b> Geld dat je over tien jaar of later pas nodig hebt, kan de schommelingen van de beurs uitzitten. Daar is beleggen een mogelijkheid.</li>
@@ -60,7 +59,14 @@
     <p class="vb-les"><b>Wat je hier ziet.</b> Alleen de laatste € 2.500 heeft Noor de komende tien jaar niet nodig, en alleen voor dat deel kan beleggen een mogelijkheid zijn. Het geld voor het huis zet ze niet op de beurs: staan de koersen net in het jaar van de aankoop 30% lager, dan mist ze € 1.800 van haar eigen inbreng.</p>
   </section>
 
-  <h2>Toen sparen nog bijzonder was</h2>
+  <details class="diep"><summary>Hoeveel beleggen? De regel van Merton</summary><div class="diep-in">
+    <div class="formule"><math display="block"><mrow><mi>w</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x003BC;</mi><mo>&#x02212;</mo><mi>r</mi></mrow><mrow><mi>&#x003B3;</mi><mspace width="0.167em" /><msup><mi>&#x003C3;</mi><mn>2</mn></msup></mrow></mfrac></mrow></math><p><i>w</i> is het deel in aandelen, <math display="inline"><mrow><mi>&#x003BC;</mi><mo>&#x02212;</mo><mi>r</mi></mrow></math> de verwachte premie boven sparen, <math display="inline"><mrow><mi>&#x003B3;</mi></mrow></math> de risicoaversie en <math display="inline"><mrow><mi>&#x003C3;</mi></mrow></math> de schommeling, hier 17 procent.</p></div>
+    <div class="model" data-model="merton"></div>
+    <p>Robert Merton en Paul Samuelson vonden in 1969 dat de horizon niet in de uitkomst voorkomt. Het advies om jong meer te beleggen, volgt er dus niet uit. De gebruikelijke rechtvaardiging is een andere: jonge mensen hebben hun toekomstige loon nog voor zich. Is dat loon vrij zeker, dan werkt het als een grote obligatie, en is een groot deel aandelen in het spaargeld nodig om het totaal in evenwicht te brengen. Voor iemand met een onzeker inkomen geldt dat minder.</p>
+    <p>De regel is gevoelig voor invoer die niemand precies kent. Een premie van 3 of 5 procent maakt al een groot verschil. Het nut zit in het verband tussen de grootheden, niet in het getal.</p>
+  </div></details>
+
+  <h2>De opkomst van het sparen</h2>
 
   <aside class="block geschiedenis" aria-labelledby="gs-sparen-beleggen">
     <div class="gs-kop"><p class="gs-jaar">1881</p><h2 id="gs-sparen-beleggen">Sparen bij het postkantoor</h2></div>
@@ -76,6 +82,13 @@
 
   <div class="block">
     <p>Deze site geeft geen advies over wat jij met je geld moet doen; dat hangt af van je inkomen, je plannen en hoe je met risico omgaat. Wie zelf belegt, krijgt bij een beleggingsplatform eerst vragen over kennis, ervaring en doelen. Dat is verplicht, en het is een goed moment om eerlijk na te denken over je horizon.</p></div>
+
+  <details class="diep literatuur"><summary>Literatuur, en waarom je die zou lezen</summary><div class="diep-in"><ul>
+    <li>P. Samuelson (1963), Risk and Uncertainty: A Fallacy of Large Numbers, <i>Scientia</i> 98, 108–113. Waarom vaker spelen het risico niet wegneemt.</li>
+    <li>R. Merton (1969), Lifetime Portfolio Selection under Uncertainty, <i>Review of Economics and Statistics</i> 51(3), 247–257. De afleiding van de regel.</li>
+    <li>Z. Bodie (1995), On the Risk of Stocks in the Long Run, <i>Financial Analysts Journal</i> 51(3), 18–22. Kort en scherp.</li>
+    <li>Ľ. Pástor en R. Stambaugh (2012), Are Stocks Really Less Volatile in the Long Run?, <i>Journal of Finance</i> 67(2), 431–478. Het tegenargument met parameteronzekerheid.</li>
+  </ul></div></details>
 
   <ul class="kern" hidden>
     <li>De vraag is vooral: wanneer heb je het geld nodig?</li>

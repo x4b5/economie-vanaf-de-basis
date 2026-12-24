@@ -1,13 +1,13 @@
 <!-- ======================= 11 ======================= -->
 <section class="view chapter" data-view="spreiden" data-part="2" data-title="Spreiden en indexfondsen" data-vraag="Hoe beleg je zonder te gokken op één bedrijf?" hidden>
   <header class="ch-head"><p class="kicker"></p><h1>Spreiden en indexfondsen</h1>
-    <p class="lede">Met één aandeel kun je alles kwijtraken of een fortuin verdienen, en je weet vooraf niet welke van de twee. Met kleine stukjes van heel veel bedrijven valt dat gokje weg. Wat overblijft, is het rendement van de economie als geheel.</p></header>
+    <p class="lede">Een los aandeel kan alles verliezen of zich vertienvoudigen, en vooraf is dat niet te zien. Wie over veel bedrijven spreidt, houdt vooral het risico over dat alle bedrijven gemeen hebben. Dit hoofdstuk laat zien hoe ver dat gaat en waar het ophoudt.</p></header>
 
-  <p class="opening">Wim en Yara hebben allebei € 10.000. Wim kiest het bedrijf dat hij het best kent. Yara kan niet kiezen en koopt een stukje van alles. Dan komt er slecht nieuws.</p>
+  <p class="opening">Wim en Yara hebben allebei € 10.000. Wim legt alles in het bedrijf dat hij het best kent, Yara verdeelt haar geld over honderd bedrijven. De verwachte opbrengst is ongeveer gelijk. Het risico niet.</p>
 
   <section class="block voorbeeld" aria-labelledby="vb-spreiden">
     <h2 id="vb-spreiden">Wim, Yara en één faillissement</h2>
-    <p>Wim en Yara beleggen allebei € 10.000. Wim stopt alles in één bedrijf dat hij goed kent. Yara koopt een indexfonds en heeft daarmee een stukje van honderd bedrijven, waaronder dat van Wim. Dan gaat Wims bedrijf failliet, zoals Imtech in 2015.</p>
+    <p>Wim en Yara beleggen allebei € 10.000. Wim legt alles in één bedrijf dat hij goed kent. Yara koopt een indexfonds en heeft daarmee een belang in honderd bedrijven, waaronder dat van Wim. Dan gaat Wims bedrijf failliet, zoals Imtech in 2015.</p>
     <div class="vb-tekening">
       <!-- DIAGRAM-vb-spreiden -->
     </div>
@@ -15,8 +15,6 @@
   </section>
 
   <p>Het risico van een aandeel bestaat uit twee delen. Het eerste deel hoort bij het bedrijf zelf: een product dat flopt, een directeur die fraudeert, een concurrent die beter is. Dat heet <span class="mark">bedrijfsrisico</span>. Het tweede deel raakt alle bedrijven tegelijk: een crisis, een stijgende rente, een pandemie. Dat heet <span class="mark">marktrisico</span>.</p>
-
-  <p>Een boer met één akker is na een hagelbui zijn hele oogst kwijt. Een boer met akkers in het hele land merkt er weinig van. Maar bij een natte zomer in heel Nederland hebben ze allebei een slecht jaar.</p>
 
   <p>Bedrijfsrisico kun je wegnemen door je geld te verdelen over veel bedrijven. Dat heet <span class="mark">spreiden</span>. Als je honderd bedrijven hebt en er gaat er één failliet, verlies je één procent. En de tegenvaller van het ene bedrijf wordt vaak goedgemaakt door de meevaller van een ander. Marktrisico kun je zo niet wegnemen: als de hele markt daalt, dalen bijna al je bedrijven mee.</p>
 
@@ -27,17 +25,18 @@
     <figcaption>Met één aandeel schommelt je geld hevig. Met tien is het al veel rustiger, en daarna maakt elk extra aandeel steeds minder uit. De onderste laag blijft: dat is de schommeling van de markt als geheel.</figcaption>
   </figure>
 
-  <details class="formule"><summary>Hoeveel schommeling er overblijft</summary><div class="f-body">
-    <p>Stel dat elk aandeel een schommeling heeft door de markt (σ<sub>markt</sub>) en een eigen schommeling (σ<sub>bedrijf</sub>), die bij verschillende bedrijven los van elkaar staat. Verdeel je je geld gelijk over <i>n</i> aandelen, dan is de schommeling van je mandje:</p>
-    <p class="mono">σ = √( σ<sub>markt</sub>² + σ<sub>bedrijf</sub>² / n )</p>
-    <p>Het bedrijfsdeel wordt gedeeld door <i>n</i>; het marktdeel niet. Met σ<sub>markt</sub> = 16% en σ<sub>bedrijf</sub> = 30%: één aandeel schommelt 34% per jaar, tien aandelen 19%, vijftig aandelen 17%. Lager dan 16% kom je niet.</p>
+  <details class="diep"><summary>Hoeveel schommeling er overblijft: Markowitz</summary><div class="diep-in">
+    <div class="formule"><math display="block"><mrow><msubsup><mi>&#x003C3;</mi><mi>p</mi><mn>2</mn></msubsup><mo>&#x0003D;</mo><mfrac><mrow><msup><mi>&#x003C3;</mi><mn>2</mn></msup></mrow><mrow><mi>N</mi></mrow></mfrac><mo>&#x0002B;</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>N</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mi>&#x003C1;</mi><mspace width="0.167em" /><msup><mi>&#x003C3;</mi><mn>2</mn></msup></mrow></math><p><math display="inline"><mrow><msub><mi>&#x003C3;</mi><mi>p</mi></msub></mrow></math> is de standaarddeviatie van een mandje van <i>N</i> aandelen met gelijke gewichten, <math display="inline"><mrow><mi>&#x003C3;</mi></mrow></math> die van één aandeel en <math display="inline"><mrow><mi>&#x003C1;</mi></mrow></math> de gemiddelde correlatie tussen twee aandelen.</p></div>
+    <p>Bij groeiende <i>N</i> verdwijnt de eerste term. De tweede blijft: <math display="inline"><mrow><msub><mi>&#x003C3;</mi><mi>p</mi></msub><mo>&#x02192;</mo><mi>&#x003C3;</mi><msqrt><mrow><mi>&#x003C1;</mi></mrow></msqrt></mrow></math>. Niet het aantal bedrijven, maar de mate waarin ze samen bewegen bepaalt dus de ondergrens.</p>
+    <div class="model" data-model="markowitz"></div>
+    <p>Harry Markowitz liet in 1952 zien dat risico een eigenschap van de hele portefeuille is en niet van losse aandelen. In een crisis stijgt de correlatie, zodat spreiding minder helpt op het moment dat ze het hardst nodig is. Hoeveel aandelen genoeg zijn, hangt af van de maat: na twintig tot dertig is het grootste deel van de schommeling weg, maar over lange perioden blijft de kans groot dat je de weinige grote winnaars mist.</p>
   </div></details>
 
-  <h2>Eén aandeel is een loterij</h2>
+  <h2>De meeste aandelen verslaan de spaarrente niet</h2>
 
-  <p>Er is nog een reden om niet op één bedrijf te gokken, en die is minder bekend. Een Amerikaans onderzoek keek naar alle beursbedrijven sinds 1926. Ruim de helft van de losse aandelen deed het over zijn hele beursleven slechter dan een veilige spaarvorm. Bijna alle winst van de beurs kwam van een paar procent van de bedrijven: de enorme winnaars.</p>
+  <p>Er is een tweede reden om te spreiden, en die is minder bekend. De Amerikaanse onderzoeker Hendrik Bessembinder berekende het rendement van alle Amerikaanse beursaandelen sinds 1926. Meer dan de helft leverde over het hele beursleven minder op dan kortlopend staatspapier. De beste 4 procent van de bedrijven verklaart de volledige nettowinst van de markt.</p>
 
-  <p>Dat klinkt vreemd, want de beurs als geheel leverde wel veel op. Maar het gemiddelde wordt omhooggetrokken door die paar uitschieters. Wie één aandeel kiest, heeft de meeste kans om een van de vele middelmatige bedrijven te treffen. Wie alles koopt, heeft de uitschieters zeker in handen.</p>
+  <p>Dat de beurs als geheel wel veel opleverde, is daarmee niet in strijd: het gemiddelde wordt omhooggetrokken door een klein aantal uitschieters. Wie één aandeel kiest, heeft de meeste kans om een van de vele middelmatige bedrijven te treffen. Wie alles koopt, heeft de uitschieters zeker in handen.</p>
 
   <figure class="lab">
     <div class="lab-head"><h2>Eén aandeel, tien of de hele markt?</h2></div>
@@ -46,21 +45,27 @@
       <div class="row"><button class="btn primair" type="button" id="sp-nieuw">Nieuwe beleggers</button><button class="btn" type="button" id="sp-markt">Nieuwe geschiedenis</button></div>
       <div class="melding" id="sp-msg" aria-live="polite"></div>
     </div>
-    <p class="opdracht"><b>Opdracht.</b> In elke rij leggen 200 beleggers € 10.000 in en wachten twintig jaar. In de bovenste rij koopt iedereen één willekeurig aandeel, in de middelste tien, in de onderste een stukje van alle 500 bedrijven. Waar staat de middelste belegger in elke rij? Hoeveel beleggers verliezen geld? Klik daarna een paar keer op «Nieuwe geschiedenis»: wat gebeurt er met de onderste rij?</p>
-    <details class="antwoord"><summary>Wat je zou moeten zien</summary><p>Met één aandeel lopen de uitkomsten enorm uiteen. Een flink deel van de beleggers houdt minder over dan ze inlegden, een paar worden rijk, en de middelste belegger zit ruim onder de hele markt. Met tien aandelen ligt alles dichter bij elkaar. In de onderste rij krijgt iedereen precies hetzelfde: het rendement van de markt. Bij een nieuwe geschiedenis schuift die onderste rij wel heen en weer. Dat is het marktrisico: dat kun je niet wegspreiden.</p></details>
+    <p class="opdracht"><b>Om te proberen.</b> In elke rij leggen 200 beleggers € 10.000 in en wachten twintig jaar. In de bovenste rij koopt iedereen één willekeurig aandeel, in de middelste tien, in de onderste alle 500 bedrijven. Waar staat de middelste belegger in elke rij? Hoeveel beleggers verliezen geld? Klik daarna een paar keer op «Nieuwe geschiedenis»: wat gebeurt er met de onderste rij?</p>
+    <details class="antwoord"><summary>Uitkomst en verklaring</summary><p>Met één aandeel lopen de uitkomsten sterk uiteen. Een flink deel van de beleggers houdt minder over dan ze inlegden, een paar worden rijk, en de middelste belegger zit ruim onder de hele markt. Met tien aandelen ligt alles dichter bij elkaar. In de onderste rij krijgt iedereen precies hetzelfde: het rendement van de markt. Bij een nieuwe geschiedenis schuift die onderste rij wel heen en weer. Dat is het marktrisico: dat kun je niet wegspreiden.</p></details>
     <figcaption>Een verzonnen markt van 500 bedrijven. Elk bedrijf beweegt mee met de markt en heeft daarnaast eigen mee- en tegenvallers; een paar gaan failliet. Uitkomsten die rechts buiten de grafiek vallen, staan samen in het laatste vakje. Geen voorspelling, wel een getrouw beeld van hoe spreiden werkt.</figcaption>
   </figure>
 
-  <h2>Het indexfonds: alles in één keer kopen</h2>
+  <details class="diep"><summary>Bessembinder: waar het rendement van de beurs vandaan komt</summary><div class="diep-in">
+    <p>Hendrik Bessembinder berekende voor bijna 26.000 Amerikaanse aandelen hoeveel vermogen ze tussen 1926 en 2016 hadden opgeleverd boven dat van staatspapier met een looptijd van een maand. De best presterende 4 procent verklaart de volledige nettowinst; de overige 96 procent samen deed het niet beter dan dat staatspapier.</p>
+    <div class="formule"><math display="block"><mrow><mtext>mediaan</mtext><mo>&#x0003D;</mo><msup><mi>e</mi><mrow><mi>&#x003BC;</mi><mi>n</mi></mrow></msup></mrow></math><math display="block"><mrow><mtext>gemiddelde</mtext><mo>&#x0003D;</mo><msup><mi>e</mi><mrow><mi>&#x003BC;</mi><mi>n</mi><mo>&#x0002B;</mo><msup><mi>&#x003C3;</mi><mn>2</mn></msup><mi>n</mi><mo>&#x0002F;</mo><mn>2</mn></mrow></msup></mrow></math><p>Als de logaritme van de koers elk jaar met gemiddeld <math display="inline"><mrow><mi>&#x003BC;</mi></mrow></math> en standaarddeviatie <math display="inline"><mrow><mi>&#x003C3;</mi></mrow></math> verandert, groeien de mediaan en het gemiddelde na <i>n</i> jaar steeds verder uit elkaar.</p></div>
+    <p>Die scheefheid heeft dus geen bijzondere verklaring nodig: ze volgt uit samengestelde groei met schommelingen. Een verlies is begrensd op 100 procent, een winst niet. Voor een belegger met weinig aandelen is de meest waarschijnlijke uitkomst daardoor lager dan het gemiddelde van de markt. Bron: <a href="https://econpapers.repec.org/RePEc:eee:jfinec:v:129:y:2018:i:3:p:440-457" target="_blank" rel="noopener">Bessembinder (2018)</a>.</p>
+  </div></details>
 
-  <p>Honderden aandelen los kopen is onhandig en duur. Daarom bestaan er <span class="mark">indexfondsen</span>. Een <b>index</b> is een lijst van bedrijven met een vaste regel, bijvoorbeeld de 25 grootste bedrijven op de Amsterdamse beurs (de AEX) of meer dan duizend grote bedrijven uit rijke landen over de hele wereld. Een indexfonds koopt gewoon alles wat op die lijst staat, en jij koopt een stukje van het fonds. Met één aankoop heb je zo een klein stukje van honderden bedrijven.</p>
+  <h2>Het indexfonds</h2>
+
+  <p>Honderden aandelen los kopen is onhandig en duur. Daarom bestaan er <span class="mark">indexfondsen</span>. Een <b>index</b> is een lijst van bedrijven met een vaste regel, bijvoorbeeld de 25 grootste bedrijven op de Amsterdamse beurs (de AEX) of meer dan duizend grote bedrijven uit rijke landen over de hele wereld. Een indexfonds koopt alles wat op die lijst staat. Wie een aandeel in het fonds koopt, heeft daarmee een klein belang in honderden bedrijven.</p>
 
   <p>Een indexfonds probeert niet slimmer te zijn dan de markt. Er zit geen beheerder die bedrijven uitkiest; het fonds volgt alleen de lijst. Daardoor zijn de kosten laag, en dat blijkt op lange termijn veel uit te maken (hoofdstuk 12). Veel indexfondsen worden op de beurs verhandeld, net als een aandeel. Die heten <b>ETF's</b>, van het Engelse <i>exchange traded fund</i>.</p>
 
   <aside class="block geschiedenis gs-portret" aria-labelledby="gs-spreiden">
     <div class="gs-kop"><p class="gs-jaar">1774</p><h2 id="gs-spreiden">Eendracht maakt macht</h2></div>
     <figure class="gs-foto"><img src="foto/spreiden.jpg" width="594" height="792" alt="Zwart-witfoto van een man in pak met zijn armen over elkaar." loading="lazy"><figcaption>John Bogle in 2007. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Photo_of_a_John_C._Bogle_By_Bill_Cramer.jpg">BillCramer</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, bewerkt.</figcaption></figure>
-    <p>Na een financiële crisis in 1772 bedacht de Amsterdamse makelaar Abraham van Ketwich iets nieuws. In 1774 begon hij een fonds waarin beleggers samen geld inlegden, verdeeld over tientallen leningen: aan buitenlandse overheden, aan banken en aan plantages in West-Indië, waar tot slaaf gemaakte mensen werkten. Het fonds heette <i>Eendragt Maakt Magt</i>: samen sta je sterk. Het geldt als een van de eerste beleggingsfondsen ter wereld.</p>
+    <p>Na een financiële crisis in 1772 bedacht de Amsterdamse makelaar Abraham van Ketwich iets nieuws. In 1774 begon hij een fonds waarin beleggers samen geld inlegden, verdeeld over tientallen leningen: aan buitenlandse overheden, aan banken en aan plantages in West-Indië, waar tot slaaf gemaakte mensen werkten. Het fonds heette <i>Eendragt Maakt Magt</i>. Het geldt als een van de eerste beleggingsfondsen ter wereld.</p>
     <p>Twee eeuwen later, in 1976, begon de Amerikaan John Bogle het eerste indexfonds voor gewone beleggers. Het kocht gewoon de aandelen van alle 500 bedrijven in de bekende S&amp;P 500-index, zonder te kiezen. Critici noemden het <i>Bogle’s folly</i>, Bogles dwaasheid. Hij hoopte 150 miljoen dollar op te halen en kreeg er 11 miljoen. Inmiddels behoren indexfondsen tot de grootste fondsen ter wereld.</p>
     <p class="gs-brug">Het idee is in 250 jaar niet veranderd: één tegenvaller mag niet alles kosten.</p>
   </aside>
@@ -72,10 +77,22 @@
   <div class="block let-op"><h2>Let op</h2>
     <p>Spreiden is meer dan het aantal bedrijven. Tien bedrijven uit hetzelfde land en dezelfde sector dalen vaak samen. Een wereldwijd indexfonds spreidt over landen en sectoren, maar ook daar zitten scheefheden in: grote bedrijven wegen zwaarder mee, en ruim twee derde van zo'n wereldindex bestaat nu uit Amerikaanse bedrijven. En aandelen samen kunnen nog steeds tegelijk hard dalen. Dat risico blijft, hoe goed je ook spreidt.</p></div>
 
+  <details class="diep"><summary>Wat er gebeurt als iedereen de index volgt</summary><div class="diep-in">
+    <p>Indexfondsen liften mee op de prijsvorming door anderen. Als niemand meer bedrijven zou onderzoeken, zouden koersen niets meer zeggen. Waar die grens ligt, weet niemand. Er zijn aanwijzingen voor kleinere effecten: aandelen die in een index worden opgenomen, bewegen daarna sterker met die index mee.</p>
+    <p>Een tweede punt is zeggenschap. Een klein aantal vermogensbeheerders stemt namens indexbeleggers op vrijwel elke aandeelhoudersvergadering. Of dat bedrijven minder scherp laat concurreren, is onderwerp van een lopend debat. Azar, Schmalz en Tecu vonden in 2018 hogere ticketprijzen bij luchtvaartmaatschappijen met gemeenschappelijke eigenaars; latere studies bestrijden dat resultaat.</p>
+  </div></details>
+
+  <details class="diep literatuur"><summary>Literatuur, en waarom je die zou lezen</summary><div class="diep-in"><ul>
+    <li>H. Markowitz (1952), Portfolio Selection, <i>Journal of Finance</i> 7(1), 77–91. Vijftien bladzijden die het vakgebied bepaalden.</li>
+    <li>H. Bessembinder (2018), Do Stocks Outperform Treasury Bills?, <i>Journal of Financial Economics</i> 129(3), 440–457. Hoe scheef rendementen verdeeld zijn.</li>
+    <li>M. Statman (1987), How Many Stocks Make a Diversified Portfolio?, <i>Journal of Financial and Quantitative Analysis</i> 22(3), 353–363. Komt op minstens dertig.</li>
+    <li>K.G. Rouwenhorst (2004), <i>The Origins of Mutual Funds</i>. Over Van Ketwich en de Nederlandse oorsprong van het beleggingsfonds.</li>
+  </ul></div></details>
+
   <ul class="kern" hidden>
     <li>Risico bestaat uit bedrijfsrisico (pech bij één bedrijf) en marktrisico (pech voor iedereen tegelijk).</li>
     <li>Spreiden over veel bedrijven neemt het bedrijfsrisico weg, maar het marktrisico niet.</li>
-    <li>Eén aandeel is een loterij: de meeste losse aandelen doen het slechter dan het gemiddelde, een paar veel beter.</li>
+    <li>De meeste losse aandelen doen het slechter dan het gemiddelde, een paar veel beter. Vooraf is niet te zien welke.</li>
     <li>Een indexfonds koopt alle bedrijven op een lijst. Zo spreid je met één aankoop, tegen lage kosten.</li></ul>
 </section>
 
