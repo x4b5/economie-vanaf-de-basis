@@ -30,6 +30,7 @@
     p.svg = fig.firstChild; p.svg.setAttribute('aria-label', S.alt); [p.beeld, p.cijfers] = p.svg.children;
     p.fig = fig; vak.replaceChildren(fig);
     if (soort === 'vooruit') return p;
+    if (S.kijk) vak.before(maak('p', 'kijkwijzer', S.kijk)); // eerst uitleg, dan de tekening
 
     // de knop om stil te zetten hoort bij een plaat die uit zichzelf beweegt
     if (soort === 'vol' && K && (S.loopt || K.tijd)) {

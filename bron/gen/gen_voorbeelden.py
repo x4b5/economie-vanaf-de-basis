@@ -509,8 +509,8 @@ svg('kasboek', 'Noor betaalt Daan 15 euro voor pizza via haar bankapp. In het ka
     'en weigert. Bij bitcoin heeft niet één bank dat kasboek, maar heeft iedereen een kopie.',
     met_legenda(None, [lambda W, smal, mk, y: strip([
         dict(kop='18:02 · betaling', titel=f'Noor betaalt Daan {euro(15)} voor pizza', regels=['via de bankapp'], kleur='a'),
-        dict(kop='kasboek van de bank', mono=True, regels=['Noor 120 → 105', 'Daan  40 →  55'], kleur='a'),
-        dict(kop='18:03 · nog een keer', titel=f'Noor wil Carla {euro(115)} betalen', regels=['!geweigerd: saldo € 105'], kleur='loss'),
+        dict(kop='kasboek bank', mono=True, regels=['Noor 120 → 105', 'Daan  40 →  55'], kleur='a'),
+        dict(kop='18:03 · nog eens', titel=f'Noor wil Carla {euro(115)} betalen', regels=['!geweigerd: saldo € 105'], kleur='loss'),
         dict(kop='en bij bitcoin?', titel='Geen bank: iedereen houdt een kopie van het kasboek bij', regels=[], kleur='b'),
     ], W, smal, y, mk)]))
 
