@@ -10,6 +10,7 @@
   <section class="block voorbeeld" aria-labelledby="vb-orderboek">
     <h2 id="vb-orderboek">Het orderboek van Waddenzuivel om kwart over tien</h2>
     <p>Op dit moment willen deze mensen het aandeel Waddenzuivel kopen of verkopen. Bovenaan staan de verkopers, met de laagste prijs het dichtst bij het midden. Onderaan de kopers, met het hoogste bod het dichtst bij het midden.</p>
+    <p class="kijkwijzer">Hoe langer de balk, hoe meer aandelen iemand wil kopen of verkopen. Kijk naar de twee donkere balken in het midden: die liggen het dichtst bij elkaar.</p>
     <div class="vb-tekening">
       <!-- DIAGRAM-vb-orderboek -->
     </div>
@@ -26,6 +27,7 @@
 
   <h2>Orders plaatsen in het boek</h2>
 
+  <p class="kijkwijzer stapelt">Links het orderboek: bovenaan in oranje wie wil verkopen, onderaan in blauw wie wil kopen. Daartussen staat de koers. Rechts komt elke ruil als punt in de grafiek. Plaats een order en kijk welke regels verdwijnen.</p>
   <figure class="lab">
     <div class="lab-head"><h2>Een klein orderboek</h2></div>
     <div class="lab-body">
@@ -68,6 +70,7 @@
 
   <details class="diep"><summary>Wat een aandeel waard zou moeten zijn</summary><div class="diep-in">
     <div class="formule"><math display="block"><mrow><mi>P</mi><mo>&#x0003D;</mo><munderover><mo>&#x02211;</mo><mrow><mi>t</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mo>&#x0221E;</mo></mrow></munderover><mfrac><mrow><msub><mi>D</mi><mi>t</mi></msub></mrow><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>r</mi><msup><mo stretchy="false">&#x00029;</mo><mi>t</mi></msup></mrow></mfrac></mrow></math><math display="block"><mrow><mi>P</mi><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>D</mi><mn>1</mn></msub></mrow><mrow><mi>r</mi><mo>&#x02212;</mo><mi>g</mi></mrow></mfrac></mrow></math><p>De waarde <i>P</i> is de som van alle toekomstige dividenden <math display="inline"><mrow><msub><mi>D</mi><mi>t</mi></msub></mrow></math>, teruggerekend met het vereiste rendement <i>r</i>. Groeit het dividend eeuwig met <i>g</i> per jaar, dan blijft de tweede, korte formule over, die van Gordon.</p></div>
+    <p class="kijkwijzer">Naar rechts eisen beleggers meer rendement, naar boven is het aandeel meer waard. Verschuif het rendement een klein beetje en kijk hoeveel de waarde verandert, vooral aan de linkerkant.</p>
     <div class="model" data-model="gordon"></div>
     <p>De waarde hangt af van het verschil tussen twee onzekere getallen. Daarom kan een koers met tientallen procenten bewegen bij een kleine bijstelling van de verwachte groei of de rente, en daarom daalden in 2022 vooral aandelen van snelgroeiende bedrijven. De formule werkt alleen bij <math display="inline"><mrow><mi>r</mi><mo>&#x0003E;</mo><mi>g</mi></mrow></math>; geen bedrijf kan eeuwig harder groeien dan de economie.</p>
   </div></details>

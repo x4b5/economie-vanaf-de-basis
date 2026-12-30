@@ -5,6 +5,7 @@
 
   <p class="opening">Een kasboek waarin wijzigingen altijd opvallen, vraagt om één bouwsteen: een functie die van elke tekst een korte, vaste code maakt. Hieronder rekent je browser die code uit voor elke tekst die je invoert.</p>
 
+  <p class="kijkwijzer">Typ bovenin een tekst. Eronder verschijnt meteen de code die daarbij hoort. Verander één letter en vergelijk de code met de vorige.</p>
   <figure class="lab">
     <div class="lab-head"><h2>SHA-256 in de browser</h2></div>
     <div class="lab-body">
@@ -33,6 +34,7 @@
   <section class="block voorbeeld" aria-labelledby="vb-ketting">
     <h2 id="vb-ketting">Drie blokken, met echte hashes</h2>
     <p>Hieronder staan drie blokken met elk één betaling. De hashes zijn echt uitgerekend met SHA-256, over het bloknummer, de hash van het vorige blok en de betaling. Je ziet alleen de eerste acht tekens.</p>
+    <p class="kijkwijzer">De bovenste rij is de echte ketting, de onderste is vervalst. Vergelijk in elk blok de regel met vorige met de hash van het blok ervoor. Rood is wat niet meer klopt.</p>
     <div class="vb-tekening">
       <!-- DIAGRAM-vb-ketting -->
     </div>
@@ -41,6 +43,7 @@
 
   <h2>Een wijziging achteraf</h2>
 
+  <p class="kijkwijzer">Vier blokken achter elkaar. In elk blok staan betalingen, de code van het vorige blok en een eigen code. Verander een betaling en kijk welke blokken nog passen.</p>
   <figure class="lab">
     <div class="lab-head"><h2>Een betaling vervalsen</h2></div>
     <div class="lab-body">
@@ -58,6 +61,7 @@
   <details class="diep"><summary>De Merkleboom: controleren zonder alles te bewaren</summary><div class="diep-in">
     <p>Een blok kan duizenden betalingen bevatten. In plaats van ze achter elkaar te hashen, zet bitcoin ze in een boom: betalingen worden twee aan twee samen gehasht, die uitkomsten weer twee aan twee, tot er één hash overblijft. Alleen die staat in de blokkop.</p>
     <div class="formule"><math display="block"><mrow><mtext>bewijslengte</mtext><mo>&#x0003D;</mo><mi>&#x02308;</mi><msub><mi>log</mi><mn>2</mn></msub><mi>N</mi><mi>&#x02309;</mi></mrow></math><p>Om te laten zien dat een betaling in het blok staat, zijn alleen de zusterhashes op de weg naar boven nodig. Bij <i>N</i> betalingen zijn dat er <math display="inline"><mrow><msub><mi>log</mi><mn>2</mn></msub><mi>N</mi></mrow></math>, naar boven afgerond.</p></div>
+    <p class="kijkwijzer">Naar rechts zitten er meer betalingen in een blok, naar boven is het bewijs voor één betaling langer. Let op de getallen onder de grafiek: het aantal betalingen verdubbelt telkens, de lijn loopt gewoon recht.</p>
     <div class="model" data-model="merkle"></div>
     <p>Een telefoon kan zo een betaling controleren met alleen de blokkoppen, ongeveer 4 megabyte per jaar. Die vorm van controle vertrouwt er wel op dat de keten met het meeste werk geldige betalingen bevat. Wie dat zelf wil nagaan, moet alle blokken doorrekenen.</p>
   </div></details>

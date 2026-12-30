@@ -8,6 +8,7 @@
   <section class="block voorbeeld" aria-labelledby="vb-bank">
     <h2 id="vb-bank">Noors hypotheek: € 200.000 die er eerst niet was</h2>
     <p>Noor koopt een appartement van Henk voor € 200.000 en sluit daarvoor een hypotheek af bij een kleine bank. Henk heeft toevallig een rekening bij dezelfde bank. Kijk wat er op de balans gebeurt.</p>
+    <p class="kijkwijzer">Boven de bank vóór de hypotheek, onder erna. De bovenste balk is telkens wat de bank bezit, de onderste wat ze schuldig is. Geel is wat er nieuw bij kwam, aan beide kanten evenveel.</p>
     <div class="vb-tekening">
       <!-- DIAGRAM-vb-bank -->
     </div>
@@ -18,6 +19,7 @@
 
   <p>Een bank houdt net als elk bedrijf een <b>balans</b> bij. Links staat wat de bank bezit of tegoed heeft: de leningen die ze heeft uitgegeven, en wat geld bij de centrale bank. Rechts staat wat ze schuldig is: het geld op de rekeningen van klanten, want dat mogen die altijd opvragen. Daaronder staat het <b>eigen vermogen</b>: het geld van de eigenaars van de bank. Dat is de buffer die verliezen opvangt.</p>
 
+  <p class="kijkwijzer">Links wat de bank bezit, rechts van wie dat geld is. Beide staven zijn altijd even hoog. Het gele stuk is het eigen geld van de bank, dat verliezen opvangt. Geef een hypotheek en kijk wat er groeit.</p>
   <figure class="lab">
     <div class="lab-head"><h2>De balans van een bank</h2></div>
     <div class="lab-body">
@@ -73,6 +75,7 @@
 
   <p>Klanten mogen hun tegoed elk moment opvragen, terwijl de bank haar bezittingen niet elk moment kan verkopen. Dat gaat goed zolang niet iedereen tegelijk komt. In het model hieronder ontstaat er twijfel over een bank waarvan de leningen in orde zijn.</p>
 
+  <p class="kijkwijzer">Elk figuurtje is een klant met geld op de bank. Rood is iemand die het weghaalt, een vierkant is een klant met meer dan een ton. Laat het gerucht rondgaan en kijk hoe het zich verspreidt.</p>
   <figure class="lab">
     <div class="lab-head"><h2>Honderd klanten en een gerucht</h2></div>
     <div class="lab-body">
@@ -97,6 +100,7 @@
   <details class="diep"><summary>Het model van Diamond en Dybvig</summary><div class="diep-in">
     <p>Banken doen iets nuttigs: ze zetten langlopende leningen om in tegoeden die elk moment opvraagbaar zijn. Douglas Diamond en Philip Dybvig lieten in 1983 zien dat precies die dienst een run mogelijk maakt. Een bank heeft een deel <i>c</i> direct beschikbaar en verkoopt de rest bij haast voor een fractie <i>f</i> van de waarde.</p>
     <div class="formule"><math display="block"><mrow><msup><mi>w</mi><mrow><mo>&#x0002A;</mo></mrow></msup><mo>&#x0003D;</mo><mfrac><mrow><mi>c</mi><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>c</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>f</mi></mrow><mrow><mi>d</mi></mrow></mfrac></mrow></math><p><i>d</i> zijn de tegoeden als deel van de bezittingen, hier 92 procent. Vraagt meer dan een deel <math display="inline"><mrow><msup><mi>w</mi><mo>&#x0002A;</mo></msup></mrow></math> van de klanten zijn geld op, dan krijgen de laatsten niets.</p></div>
+    <p class="kijkwijzer">De blauwe lijn is hoeveel klanten hun geld kunnen weghalen voordat de bank leeg is. Naar rechts brengt een noodverkoop meer op. Komt de stip boven de rode lijn, dan kan de bank iedereen uitbetalen.</p>
     <div class="model" data-model="run"></div>
     <p>Er zijn twee stabiele uitkomsten met dezelfde bank en dezelfde leningen: niemand gaat, of iedereen gaat. Een depositogarantie haalt de tweede weg en hoeft daarvoor in het ideale geval nooit uit te keren. De keerzijde is dat klanten niet meer op het risico letten; daarom gaat een garantie samen met toezicht. In 2022 kregen beiden met Ben Bernanke de Nobelprijs voor economie.</p>
   </div></details>

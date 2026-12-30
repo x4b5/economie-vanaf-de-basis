@@ -4,8 +4,8 @@ UIT = os.path.join(os.path.dirname(__file__), '..', 'diagram', 'trap.svg')
 LABEL = ('Een trap van vier treden. Trede 1: een buffer voor onverwachte uitgaven. Trede 2: dure schulden aflossen. '
          'Trede 3: sparen voor doelen binnen een paar jaar. Trede 4: geld dat je lang niet nodig hebt, eventueel beleggen.')
 TREDEN = [('1', 'Buffer', 'onverwachte uitgaven', 'good'),
-          ('2', 'Dure schulden weg', 'creditcard, rood', 'loss'),
-          ('3', 'Sparen voor doelen', 'binnen een paar jaar', 'a'),
+          ('2', 'Dure schulden', 'creditcard, rood', 'loss'),
+          ('3', 'Sparen', 'binnen een paar jaar', 'a'),
           ('4', 'Lange termijn', 'eventueel beleggen', 'b')]
 
 
