@@ -105,3 +105,8 @@ Na een wijziging bouw je `index.html` opnieuw:
 ```bash
 python3 bron/bouw.py
 ```
+
+## Datums bij de hoofdstukken
+
+Boven elke titel staat wanneer het hoofdstuk gemaakt en gewijzigd is. `stijl/datum.js` leest dat uit `stijl/datums.json`. Vul de datums niet met de hand in:
+na elke samenvoeging op `main` zoekt GitHub ze zelf op in de geschiedenis (`.github/workflows/datums.yml` draait `stijl/datums.py`). Alleen de tekst van het hoofdstuk zelf telt mee.
