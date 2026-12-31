@@ -160,7 +160,7 @@ window.QUIZ = {
       a: ['Er wordt iets verzwegen, of het is oplichting', 'Je moet snel zijn, want zulke kansen zijn schaars', 'Het is een goed idee als je bank minder geeft'], c: 0,
       why: 'Hoge winst en veel risico horen bij elkaar. Bestond er een veilige 15%, dan zou iedereen daar zijn geld heen brengen.',
       w: [null, 'Haast is juist een bekende truc van oplichters.', 'Vergelijken met je spaarrente helpt niet als de belofte niet klopt.'] },
-    { q: 'Een belegger koopt een obligatie van een bedrijf. Wat doet die belegger eigenlijk?', naar: 'Vijf jaar sparen tegenover vijf jaar beleggen',
+    { q: 'Een belegger koopt een obligatie van een bedrijf. Wat doet die belegger eigenlijk?', naar: 'De risicopremie',
       a: ['Geld uitlenen aan het bedrijf, tegen rente', 'Een stukje van het bedrijf kopen, zonder stemrecht', 'Geld op een spaarrekening van het bedrijf zetten'], c: 0,
       why: 'Een obligatie schommelt meestal minder dan een aandeel, en levert gemiddeld ook minder op. Als het bedrijf failliet gaat, kun je je geld wel kwijt zijn.',
       w: [null, 'Je wordt geen eigenaar. Je bent iemand van wie het bedrijf heeft geleend.', 'Spaargeld is beschermd als een bank omvalt. Een obligatie is dat niet.'] }
@@ -174,7 +174,7 @@ window.QUIZ = {
       a: ['In de laatste jaren', 'In de eerste jaren', 'In alle jaren evenveel'], c: 0,
       why: 'De rente wordt berekend over alles wat er al staat, en dat is aan het eind het meest. Vroeg beginnen telt daarom zwaar.',
       w: [null, 'In het begin staat er nog weinig, dus levert dezelfde rente ook weinig op.', 'Dat geldt alleen als je de rente elk jaar opneemt.'] },
-    { q: 'Anna legt tien jaar geld in en stopt dan. Bob begint tien jaar later en legt dertig jaar in. Toch kan Anna op dezelfde einddatum meer hebben. Hoe kan dat?', naar: 'Wat € 1.000 in veertig jaar doet',
+    { q: 'Anna legt tien jaar geld in en stopt dan. Bob begint tien jaar later en legt dertig jaar in. Toch kan Anna op dezelfde einddatum meer hebben. Hoe kan dat?', naar: 'Samengestelde groei',
       a: ['Haar geld heeft langer kunnen groeien', 'Jongere mensen krijgen een hogere rente', 'Dat kan niet, want Bob heeft meer ingelegd'], c: 0,
       why: 'Als het rendement hoog genoeg is, zijn de extra jaren meer waard dan de extra inleg.',
       w: [null, 'Leeftijd maakt voor de rente niets uit. De tijd doet het werk.', 'De inleg is maar een deel van het verhaal. De groei kan veel groter zijn.'] },
@@ -204,7 +204,7 @@ window.QUIZ = {
   'gedrag': [
     { q: 'Een fonds vraagt elk jaar 1,5% kosten, een ander fonds 0,2%. Verder zijn ze gelijk. Waarom is dat kleine verschil na dertig jaar zo groot?', naar: 'Lopende kosten',
       a: ['Wat je aan kosten betaalt, kan daarna ook niet meer groeien', 'De kosten worden elk jaar automatisch verhoogd, ook als het fonds daalt', 'Je betaalt aan het eind alle kosten nog een keer'], c: 0,
-      why: 'De kosten gaan elk jaar van je hele bedrag af. Na dertig jaar kan dat ongeveer een kwart schelen.',
+      why: 'De kosten gaan elk jaar van je hele bedrag af. Na dertig jaar houd je bij het dure fonds ongeveer een vijfde minder over.',
       w: [null, 'Ook als het percentage gelijk blijft, loopt het verschil op.', 'Je betaalt ze elk jaar één keer. Het zit in de groei die je mist.'] },
     { q: 'Veel fondsen betalen een beheerder om de beste aandelen te kiezen. Toch doen de meeste het op lange termijn slechter dan de hele markt. Waarom?', naar: 'Actief beheer',
       a: ['Alle beleggers samen halen het gemiddelde, en deze fondsen kosten daarbovenop meer', 'De beheerders kiezen vooral aandelen waar hun eigen bank zelf het meeste aan verdient', 'De hele markt krijgt steun van de overheid'], c: 0,
@@ -220,15 +220,15 @@ window.QUIZ = {
       w: [null, 'Hoe vaker je reageert, hoe meer je gevoel beslist.', 'Dan stap je vaak in als de prijzen al hoog zijn.'] }
   ],
   'digitaal-geld': [
-    { q: 'Een digitale munt is eigenlijk een bestand op een computer. Welk probleem geeft dat?', naar: 'Een pizza, twee keer betaald',
+    { q: 'Stel dat een digitale munt een gewoon bestand op je computer is. Welk probleem geeft dat?', naar: 'Noor wil geld uitgeven dat al weg is',
       a: ['Je kunt een bestand kopiëren, en dus twee keer uitgeven', 'Je moet bij elke betaling twee keer kosten betalen, aan twee banken', 'Een bestand kan niet snel genoeg worden verstuurd'], c: 0,
       why: 'Een foto die je doorstuurt, heb je zelf ook nog. Bij geld mag dat niet: na het betalen moet het bij jou weg zijn.',
       w: [null, 'De kosten zijn het probleem niet.', 'Versturen kan in een seconde. Het gaat erom dat je het zelf ook nog hebt.'] },
-    { q: 'Je kunt met je bankpas hetzelfde geld niet twee keer uitgeven. Hoe zorgt de bank daarvoor?', naar: 'Een kasboek zonder beheerder',
+    { q: 'Je kunt met je bankpas hetzelfde geld niet twee keer uitgeven. Hoe zorgt de bank daarvoor?', naar: 'Noor wil geld uitgeven dat al weg is',
       a: ['Ze houdt bij hoeveel je hebt, en weigert een betaling als het op is', 'Ze geeft elke euro een geheim nummer dat je niet kunt kopiëren', 'Ze laat elke betaling controleren door de overheid'], c: 0,
       why: 'Je saldo is een getal in de boeken van de bank. Er is maar één beheerder, dus er is altijd één antwoord.',
       w: [null, 'Euro’s op een rekening hebben geen nummer. Het gaat om het totaal.', 'De bank beslist zelf, op basis van haar eigen boeken.'] },
-    { q: 'Eén bank die alle betalingen bijhoudt, werkt prima. Welk bezwaar wilden de bedenkers van bitcoin wegnemen?', naar: 'Een kasboek zonder beheerder',
+    { q: 'Eén bank die alle betalingen bijhoudt, werkt prima. Welk bezwaar wilden de bedenkers van bitcoin wegnemen?', naar: 'Noor wil geld uitgeven dat al weg is',
       a: ['Je moet die ene bank vertrouwen', 'Eén bank kan maar een paar duizend klanten aan', 'Een bank kan geen kleine bedragen verwerken'], c: 0,
       why: 'Een bank kan een betaling tegenhouden, kosten vragen of omvallen. Bij bitcoin is er geen partij die dat kan beslissen.',
       w: [null, 'Grote banken hebben miljoenen klanten.', 'Dat kan een bank juist goed en goedkoop.'] },
@@ -238,7 +238,7 @@ window.QUIZ = {
       w: [null, 'Elke kopie ziet eerst een geldige betaling, en neemt die aan.', 'Zo’n regel bestaat niet. Er moet één betaling gelden.'] }
   ],
   'blockchain': [
-    { q: 'Een hash is een soort vingerafdruk van een tekst, die een computer uitrekent. Je verandert één letter in de tekst. Wat gebeurt er met de hash?', naar: 'SHA-256 in de browser',
+    { q: 'Een hash is een soort vingerafdruk van een tekst, die een computer uitrekent. Je verandert één letter in de tekst. Wat gebeurt er met de hash?', naar: 'Een code maken van je eigen tekst',
       a: ['Die wordt totaal anders', 'Er verandert ook één teken in de hash', 'Die wordt één teken langer'], c: 0,
       why: 'Daarom valt zelfs de kleinste wijziging meteen op. De lengte blijft altijd gelijk.',
       w: [null, 'Dan zou je kunnen zien dat de teksten op elkaar lijken. Dat is juist niet de bedoeling.', 'Een hash is altijd even lang, ook bij een heel boek.'] },
@@ -256,11 +256,11 @@ window.QUIZ = {
       w: [null, 'Hij is juist trager en duurder, omdat veel computers hetzelfde werk doen.', 'Bij bitcoin kan iedereen alle betalingen bekijken.'] }
   ],
   'mining': [
-    { q: 'Bitcoinminers laten computers dag en nacht rekenen. Wat doen die computers?', naar: 'Een nonce zoeken',
+    { q: 'Bitcoinminers laten computers dag en nacht rekenen. Wat doen die computers?', naar: 'Zelf het goede getal zoeken',
       a: ['Ze proberen steeds een ander getal, tot de uitkomst met genoeg nullen begint', 'Ze lossen moeilijke wiskundige problemen op waar de wetenschap daarna iets aan heeft', 'Ze controleren wie de mensen achter de betalingen zijn'], c: 0,
       why: 'Slim zijn helpt niet, alleen vaak proberen. Wie als eerste een goed getal vindt, mag het volgende blok toevoegen en krijgt een beloning.',
-      w: [null, 'De uitkomst heeft verder geen nut. Het gaat erom dat het moeite kost.', 'Namen staan er niet in. Er staan alleen adressen.'] },
-    { q: 'Bij de rekenpuzzel van bitcoin moet een uitkomst met een aantal nullen beginnen. Er is één nul meer nodig. Hoeveel meer werk is dat gemiddeld?', naar: 'Beloning en moeilijkheid',
+      w: [null, 'De uitkomst heeft verder geen nut. Het gaat erom dat het moeite kost.', 'In het kasboek staan geen namen, alleen adressen: een soort rekeningnummers.'] },
+    { q: 'Bij de rekenpuzzel van bitcoin moet een uitkomst met een aantal nullen beginnen. Er is één nul meer nodig. Hoeveel meer werk is dat gemiddeld?', naar: 'Zoektijd op een gewone laptop',
       a: ['Zestien keer zoveel', 'Een kwart meer', 'Twee keer zoveel'], c: 0,
       why: 'Elke plek in de uitkomst kan zestien verschillende tekens hebben. De kans op een nul is dus maar één op zestien.',
       w: [null, 'Eén nul meer lijkt weinig, maar de kans wordt steeds vermenigvuldigd.', 'Dat zou zo zijn bij kop of munt. Hier zijn er zestien mogelijkheden.'] },
@@ -271,20 +271,20 @@ window.QUIZ = {
     { q: 'Wie meer dan de helft van alle rekenkracht heeft, kan betalingen in bitcoin terugdraaien. Waarom gebeurt dat in de praktijk niet?', naar: 'De langste keten en de aanval van 51 procent',
       a: ['Zoveel apparaten en stroom kosten een enorm bedrag', 'De politie bewaakt het netwerk dag en nacht', 'Het is wiskundig onmogelijk om een blok te veranderen'], c: 0,
       why: 'Je moet sneller rekenen dan alle andere miners samen. Bij kleine munten met weinig miners is het wel gelukt.',
-      w: [null, 'Er is geen bewaker. De kosten zijn de bescherming.', 'Het kan wel. Je moet alleen alle blokken erna opnieuw maken, en de rest inhalen.'] }
+      w: [null, 'Niemand bewaakt het netwerk. Het is beschermd doordat een aanval zoveel geld kost.', 'Het kan wel. Je moet alleen alle blokken erna opnieuw maken, en de rest inhalen.'] }
   ],
   'crypto-risico': [
     { q: 'Je bewaart zelf je bitcoins, met een geheime rij woorden als sleutel. Je telefoon gaat kapot en je bent die woorden kwijt. Wat nu?', naar: 'Sleutels en eigendom',
       a: ['Je munten zijn voorgoed onbereikbaar', 'Je vraagt bij bitcoin een nieuwe sleutel aan', 'Je munten komen na een jaar terug op je bankrekening'], c: 0,
       why: 'Er is geen beheerder die je kan helpen. Wie de sleutel heeft, heeft de munten.',
-      w: [null, 'Er is geen kantoor of helpdesk. Dat hoort bij geld zonder beheerder.', 'Niemand kan bij die munten, dus ze gaan nergens heen.'] },
+      w: [null, 'Bitcoin heeft geen kantoor of helpdesk, omdat er geen beheerder is.', 'Niemand kan bij die munten, dus ze gaan nergens heen.'] },
     { q: 'Je hebt geld op een spaarrekening en crypto bij een handelsplatform. Allebei de bedrijven gaan failliet. Wat is het verschil?', naar: 'Als het misgaat: de bank tegenover je eigen wallet',
       a: ['Voor spaargeld bestaat er een garantie, voor crypto niet', 'Er is geen verschil, want de garantie geldt voor allebei', 'Crypto gaat vanzelf naar een ander platform'], c: 0,
       why: 'Spaargeld is beschermd tot € 100.000. Bij het platform FTX konden klanten jarenlang niet bij hun geld.',
       w: [null, 'De garantie geldt alleen voor geld op een bankrekening.', 'Dat gebeurt niet. Je moet afwachten wat er bij het faillissement overblijft.'] },
     { q: 'De koers van bitcoin gaat veel harder op en neer dan een mandje aandelen. Wat is een belangrijke reden?', naar: 'Waarde zonder kasstroom',
       a: ['Een bitcoin levert zelf niets op, dus de waarde hangt alleen af van wat anderen willen betalen', 'Centrale banken maken er elke dag nieuwe bij', 'Bitcoin wordt alleen ’s nachts verhandeld'], c: 0,
-      why: 'Achter aandelen zitten bedrijven die winst maken. Dat geeft beleggers iets om mee te rekenen. Bij bitcoin is er alleen verwachting.',
+      why: 'Achter aandelen zitten bedrijven die winst maken. Dat geeft beleggers iets om mee te rekenen. Bitcoin maakt geen winst, dus de koers hangt af van wat mensen verwachten.',
       w: [null, 'Centrale banken maken geen bitcoins. Het aantal ligt vast in de regels van het netwerk.', 'De handel gaat dag en nacht door.'] },
     { q: 'In de Europese Unie geldt een wet voor crypto, MiCA. Waar beschermt die je niet tegen?', naar: 'Regels en toezicht',
       a: ['Tegen een koers die instort', 'Tegen aanbieders zonder vergunning', 'Tegen misleidende informatie van aanbieders'], c: 0,
@@ -310,7 +310,7 @@ window.QUIZ = {
       w: [null, 'Gemiddeld levert dat meer op, maar in twee jaar kan het ook flink dalen.', 'Dat schommelt nog harder dan aandelen.'] }
   ],
   'box3': [
-    { q: 'In Nederland betaal je in box 3 belasting over spaargeld en beleggingen. Waarover reken je dat in 2026 af, als je zelf niets anders aantoont?', naar: 'Fictief tegen werkelijk',
+    { q: 'In Nederland betaal je in box 3 belasting over spaargeld en beleggingen. Waarover wordt die belasting in 2026 berekend, als je zelf niets anders aantoont?', naar: 'Fictief tegen werkelijk',
       a: ['Over een winst die de Belastingdienst voor je aanneemt', 'Over de rente en winst die je echt hebt gekregen', 'Over je hele vermogen, waarvan je elk jaar 36% betaalt'], c: 0,
       why: 'Per soort bezit geldt een vast percentage. Over die aangenomen winst betaal je 36%, en een deel van je vermogen is vrijgesteld.',
       w: [null, 'Dat is het plan vanaf 2029. Nu kun je alleen aantonen dat je echte winst lager was.', 'De 36% gaat over de aangenomen winst, niet over het vermogen zelf.'] },
@@ -369,8 +369,8 @@ window.QUIZ = {
       why: 'Je koopkracht daalt met ongeveer 1,5% per jaar.',
       w: [null, 'Het getal op je rekening stijgt juist. De prijzen stijgen alleen harder.', 'Rente helpt alleen genoeg als die minstens zo hoog is als de prijsstijging.'] },
     { q: 'Een bank kan omvallen als alle klanten tegelijk hun geld ophalen. Bitcoin kan worden vervalst als één partij de meeste rekenkracht heeft. Wat hebben die twee gemeen?', naar: 'De hoofdlijn in zes zinnen',
-      a: ['Beide systemen werken zolang mensen zich een beetje aan de verwachting houden', 'Beide problemen zijn opgelost met een garantie van de overheid', 'Beide problemen komen alleen voor bij digitaal geld'], c: 0,
-      why: 'Geld rust op vertrouwen. Buffers, toezicht en rekenkracht zijn verschillende manieren om dat vertrouwen te beschermen.',
+      a: ['Beide systemen werken alleen zolang de meeste deelnemers doen wat het systeem van ze verwacht', 'Beide problemen zijn opgelost met een garantie van de overheid', 'Beide problemen komen alleen voor bij digitaal geld'], c: 0,
+      why: 'Een bank rekent erop dat niet iedereen tegelijk zijn geld ophaalt. Bitcoin rekent erop dat de meeste rekenkracht bij eerlijke deelnemers zit.',
       w: [null, 'Voor spaargeld is er een garantie, voor bitcoin niet.', 'Klanten die tegelijk hun geld ophalen, bestonden al lang voor computers.'] },
     { q: 'Welke manier van beleggen lijkt het minst op gokken?', naar: 'Sparen, beleggen of crypto?',
       a: ['Veel bedrijven, lage kosten en een lange tijd', 'Eén aandeel dat de afgelopen maand hard steeg', 'Elke dag kopen en verkopen op basis van het nieuws'], c: 0,

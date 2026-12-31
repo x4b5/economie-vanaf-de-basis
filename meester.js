@@ -43,23 +43,23 @@
 
   const RONDE = [
     { t: 'Je hebt €\u00a010.000 en legt elk jaar €\u00a03.000 opzij. Waar gaat het heen?', kort: 'Begin', hfst: ['spreiden', 11],
-      o: [['Alles op de spaarrekening', 'Sparen'], ['Die €\u00a010.000 als buffer, en elk jaar €\u00a03.000 in een wereldwijd indexfonds', 'Buffer en fonds'], ['Alles in dat ene bedrijf waar iedereen in gelooft', 'Eén aandeel']],
-      les: 'Eén bedrijf kan alles winnen of omvallen. Een wereldfonds valt ook, maar niet om.' },
+      o: [['Alles op de spaarrekening', 'Sparen'], ['Die €\u00a010.000 als buffer, en elk jaar €\u00a03.000 in een wereldwijd indexfonds', 'Buffer en fonds'], ['Alles in aandelen van één bedrijf waar iedereen in gelooft', 'Eén aandeel']],
+      les: 'Eén bedrijf kan sterk groeien, maar ook failliet gaan, en dan ben je alles kwijt. Een wereldwijd fonds kan flink dalen, maar gaat niet failliet doordat één bedrijf omvalt.' },
     { t: 'De beurs is in één jaar een derde gezakt. Het nieuws is somber. Wat doe je?', kort: 'Krach', hfst: ['gedrag', 12],
       o: [['Niets, ik houd me aan mijn plan', 'Niets'], ['Alles verkopen en voortaan sparen', 'Verkopen'], ['€\u00a05.000 van mijn spaargeld in het indexfonds zetten', 'Bijkopen']],
-      les: 'Wie na een krach verkoopt, zet het verlies vast en mist wat er daarna komt.' },
+      les: 'Wie na een krach alles verkoopt, maakt het verlies definitief. Stijgen de koersen daarna weer, dan verdient hij daar niets meer aan.' },
     { t: 'De auto en de cv-ketel gaan in hetzelfde jaar stuk. Dat kost €\u00a06.000. Hoe betaal je dat?', kort: 'Pech', hfst: ['lenen', 20],
       o: [['Van mijn spaargeld', 'Spaargeld'], ['Met een lening tegen 10% rente', 'Lenen'], ['Ik verkoop beleggingen', 'Verkopen']],
-      les: 'Heb je niet genoeg liggen, dan leen je de rest vanzelf. Daar is een buffer voor.' },
+      les: 'Staat er te weinig op je spaarrekening, dan leent het model de rest tegen 10% rente. Met een buffer voorkom je dat.' },
     { t: 'Een vriend verdiende veel met crypto en laat het je graag weten. Doe je mee?', kort: 'Crypto', hfst: ['crypto-risico', 16],
       o: [['Nee', 'Niets'], ['Ja, met 5% van alles wat ik heb', '5%'], ['Ja, met de helft', 'De helft']],
-      les: 'Kijk hier vooral naar «laag». De grootte van je inzet bepaalt hoeveel een misser kost.' },
-    { t: 'Een adviseur heeft een fonds dat «de markt verslaat». Het kost 1,8% per jaar. Je indexfonds kost 0,3%.', kort: 'Kosten', hfst: ['gedrag', 12],
-      o: [['Ik laat alles zoals het is', 'Niets'], ['Ik stap over naar zijn fonds', 'Duur fonds'], ['Ik zet juist alles in het goedkope indexfonds', 'Indexfonds']],
-      les: 'In dit model verdienen beide fondsen vóór kosten evenveel. Het verschil dat je ziet, zijn dus alleen de kosten.' },
+      les: 'Vergelijk hier vooral de bedragen achter ‘laag’. Met 5% in crypto kost een mislukking weinig, met de helft van je geld kost ze veel.' },
+    { t: 'Een adviseur biedt een fonds aan dat volgens hem meer oplevert dan de markt. Het kost elk jaar 1,8% van je geld. Een gewoon indexfonds kost 0,3%. Stap je over?', kort: 'Kosten', hfst: ['gedrag', 12],
+      o: [['Ik laat alles zoals het is', 'Niets'], ['Ik stap over naar zijn fonds', 'Duur fonds'], ['Ik zet mijn aandelen en mijn nieuwe inleg in het goedkope indexfonds', 'Indexfonds']],
+      les: 'In dit model verdienen beide fondsen vóór kosten evenveel. Het verschil tussen ‘Duur fonds’ en ‘Indexfonds’ komt dus alleen door de kosten.' },
     { t: 'Over vijf jaar heb je het geld nodig. Wat doe je met wat er belegd is?', kort: 'Einde', hfst: ['sparen-beleggen', 17],
       o: [['Laten staan tot het laatst', 'Laten staan'], ['Elk jaar een deel naar mijn spaarrekening', 'Afbouwen'], ['Nu alles naar mijn spaarrekening', 'Alles sparen']],
-      les: 'Afbouwen kost meestal iets in het midden, en maakt een krach vlak voor het eind minder erg.' }
+      les: 'Wie afbouwt, houdt in een doorsnee leven wat minder over, maar verliest ook minder als de beurs vlak voor het eind daalt.' }
   ];
 
   lab('overzicht', () => {
@@ -84,7 +84,7 @@
       const kop = h('p', { class: 'mp-vraag', tabindex: '-1', text: R.t }), beeld = h('div');
       const stand = b.pad[b.pad.length - 1];
       doos.append(h('p', { class: 'sub', text: 'Keuze ' + (n + 1) + ' van 6, jaar ' + (j + 1) }),
-        h('p', { class: 'mp-stand', text: 'Je hebt nu ' + euro(stand) + (b.schuld > 1 ? ', met een schuld van ' + euro(b.schuld) + ' eraf' : '') + (n ? '. Op je spaarrekening staat ' + euro(b.b.spaar) + '.' : '.') }),
+        h('p', { class: 'mp-stand', text: 'Je hebt nu ' + euro(stand) + (b.schuld > 1 ? ', na aftrek van een schuld van ' + euro(b.schuld) : '') + (n ? '. Op je spaarrekening staat ' + euro(b.b.spaar) + '.' : '.') }),
         beeld, kop, h('div', { class: 'mp-keuzes' }, R.o.map(([t], i) => { const x = h('button', { type: 'button', class: 'keus-knop', text: t }); x.addEventListener('click', () => kies(i)); return x; })));
       grafiek(beeld, k, lot, j);
       return { kop, beeld };
@@ -105,12 +105,12 @@
       const ander = h('button', { type: 'button', class: 'btn', text: 'Toon een ander leven' }), opnieuw = h('button', { type: 'button', class: 'btn', text: 'Speel opnieuw' });
       ander.addEventListener('click', () => { lot = (lot + 37) % LEVENS; teken(); });
       opnieuw.addEventListener('click', () => { k = []; lot = doorsnee; speel().kop.focus({ preventScroll: true }); });
-      doos.append(kop, uit, beeld, h('h3', { text: 'Dezelfde keuzes in 200 andere levens' }), h('p', { text: 'Elke munt is één leven: jouw keuzes, maar met andere beursjaren. Klik op een munt om dat leven hierboven te zien.' }), wolk, tekst, h('div', { class: 'row' }, [ander, opnieuw]),
+      doos.append(kop, uit, beeld, h('h3', { text: 'Dezelfde keuzes in 200 mogelijke levens' }), h('p', { text: 'Elke munt is één leven: jouw keuzes, maar met andere beursjaren. Klik op een munt om dat leven hierboven te zien.' }), wolk, tekst, h('div', { class: 'row' }, [ander, opnieuw]),
         h('h3', { text: 'Verander één keuze' }), h('p', { text: 'Onder elke keuze staat het middelste van de 200 levens, als je verder niets verandert. Bij «laag» zie je het bedrag waar 1 op de 10 levens onder blijft.' }), rijen);
       function teken() {
         const p = sim(k, LOT[lot]).pad[JAREN], L = eind(k), spaar = nu(sim([0, 0, 0, 0, 0, 0], LOT[0]).pad[JAREN]);
         kop.textContent = 'Na dertig jaar heb je ' + rond(p);
-        uit.textContent = 'Daar koop je dan voor wat nu ' + rond(nu(p)) + ' kost, want alles is duurder geworden. Je legde zelf €\u00a0100.000 in en betaalde daarvan €\u00a06.000 voor de auto en de ketel. De stippellijn is je inleg.';
+        uit.textContent = 'Omdat alles in die tijd duurder wordt, koop je daar evenveel voor als nu met ' + rond(nu(p)) + '. Je legde zelf €\u00a0100.000 in en betaalde daarvan €\u00a06.000 voor de auto en de ketel. De stippellijn is je inleg.';
         grafiek(beeld, k, lot, JAREN);
         muntjes(wolk, L, spaar);
         const m = i => rond(L[i].v), onder = L.filter(x => x.v < spaar - 1).length;
@@ -128,7 +128,7 @@
       function muntjes(box, L, spaar) {
         box.textContent = '';
         const W = smal() ? 400 : 620, H = 270, MAX = 400000, V = 20, stap = MAX / V;
-        const s = svg('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'plot', role: 'img', 'aria-label': '200 munten boven een as van 0 tot 500.000 euro. Het midden ligt bij ' + rond(L[100].v) + '.' }, box);
+        const s = svg('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'plot', role: 'img', 'aria-label': '200 munten boven een as van 0 tot 400.000 euro of meer. Het midden ligt bij ' + rond(L[100].v) + '.' }, box);
         const X = v => 14 + Math.max(0, Math.min(1, v / MAX)) * (W - 40), b = X(stap) - X(0), bak = {}, vak = v => Math.max(0, Math.min(V - 1, Math.floor(v / stap)));
         // de grootste munt waarbij ook de hoogste stapel past
         const vol = {}; L.forEach(x => { vol[vak(x.v)] = (vol[vak(x.v)] || 0) + 1; });

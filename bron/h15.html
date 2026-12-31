@@ -1,13 +1,13 @@
 <!-- ======================= 15 ======================= -->
 <section class="view chapter" data-view="mining" data-part="3" data-title="Mining en proof of work" data-vraag="Wie mag het volgende blok toevoegen als niemand de leiding heeft?" hidden>
   <header class="ch-head" data-kaal><p class="kicker"></p><h1>Mining en proof of work</h1>
-    <p class="lede">Bij bitcoin mag alleen een blok toevoegen wie aantoonbaar rekenwerk heeft verricht. Die eis maakt vervalsen duur, bepaalt welke versie van het kasboek geldt en brengt nieuwe munten in omloop. De prijs is een groot stroomverbruik.</p></header>
+    <p class="lede">Bitcoin heeft geen bank die beslist welke betalingen gelden. Toch moet iemand steeds een nieuw blok met betalingen aan het kasboek toevoegen, en een oplichter mag dat niet zomaar kunnen. Daarom moeten computers eerst zwaar rekenwerk doen. Dat maakt vervalsen heel duur, maar het kost ook veel stroom.</p></header>
 
-  <p class="opening">Zonder beheerder moet het netwerk toch bepalen wie het volgende blok toevoegt. De regel is dat dit mag wie als eerste een hash vindt die met een voorgeschreven aantal nullen begint. Vinden kan alleen door te proberen.</p>
+  <p class="opening">Van elk blok kan een computer een hash berekenen: een code van 64 tekens, die totaal verandert als je iets in het blok verandert. Een nieuw blok telt alleen als die hash met genoeg nullen begint. Zo’n hash kun je alleen vinden door heel vaak te proberen. Wie er als eerste een vindt, mag het blok toevoegen.</p>
 
-  <p class="kijkwijzer">Bovenaan staat een blok, met achteraan een los getal: de nonce. De computer probeert steeds een ander getal, tot de code onderaan met genoeg nullen begint. Kies hoeveel nullen en start het zoeken.</p>
+  <p class="kijkwijzer">Bovenaan staat een blok. Het getal achteraan heet de nonce. Dat getal heeft zelf geen betekenis: het staat er alleen om te kunnen veranderen, want met elk ander getal krijgt het blok een andere hash. De computer probeert steeds een volgend getal, tot de hash onderaan met genoeg nullen begint. Kies hoeveel nullen en start het zoeken.</p>
   <figure class="lab">
-    <div class="lab-head"><h2>Een nonce zoeken</h2></div>
+    <div class="lab-head"><h2>Zelf het goede getal zoeken</h2></div>
     <div class="lab-body">
       <div class="hash-uit" id="mn-blok"></div>
       <label class="ctl" for="mn-d"><span>Moeilijkheid: de hash moet beginnen met <output id="mn-d-out">3</output> nullen</span>
@@ -21,13 +21,13 @@
     <figcaption>Je browser rekent hier echte SHA-256-hashes uit, een paar honderdduizend per seconde. De computers van bitcoin samen doen er duizenden biljoenen keren meer, en de werkelijke eis komt neer op ongeveer twintig nullen.</figcaption>
   </figure>
 
-  <p>Bitcoin voegt een regel toe: een blok telt alleen als zijn hash begint met een flink aantal nullen. De uitkomst van een hash is niet te sturen, alleen te proberen. Daarom staat er in elk blok een extra getal, de <b>nonce</b>. Je probeert nonce 0, dan 1, dan 2, en zo verder, en rekent telkens de hash uit, tot je toevallig een hash vindt die met genoeg nullen begint.</p>
+  <p>Bij bitcoin gaat het net zo, maar dan met veel meer nullen. Aan een blok kun je vooraf niet zien welke <b>nonce</b> een goede hash geeft. Er zit dus niets anders op dan getallen te proberen, tot je er toevallig een vindt die werkt.</p>
 
-  <p>Dat zoeken heet <span class="mark">mining</span>, en het bewijs dat je die moeite hebt gedaan heet <span class="mark">proof of work</span>. Wezenlijk is de ongelijkheid: het vinden van de goede nonce kost bij bitcoin gemiddeld zo’n biljoen keer een biljoen pogingen, maar controleren of hij klopt kost er één. Iedereen kan dus vrijwel zonder kosten nagaan dat het werk is verricht.</p>
+  <p>Dat zoeken heet <span class="mark">mining</span>, en het bewijs dat je die moeite hebt gedaan heet <span class="mark">proof of work</span>. Het zoeken is zwaar, maar het controleren niet: het vinden van de goede nonce kost bij bitcoin gemiddeld zo’n biljoen keer een biljoen pogingen, maar controleren of hij klopt kost er één. Iedereen kan dus vrijwel zonder kosten nagaan dat het werk is verricht.</p>
 
   <section class="block voorbeeld" aria-labelledby="vb-nullen">
     <h2 id="vb-nullen">Zoektijd op een gewone laptop</h2>
-    <p>Een gewone laptop rekent in de browser ongeveer 300.000 hashes per seconde uit. Elke nul die de hash extra moet hebben, maakt het zoeken gemiddeld zestien keer zo lang. Zo loopt dat op:</p>
+    <p>Een gewone laptop rekent in de browser ongeveer 300.000 hashes per seconde uit. Elke nul die de hash extra moet hebben, maakt het zoeken gemiddeld zestien keer zo lang. Hieronder zie je hoe snel de zoektijd daardoor oploopt.</p>
     <p class="kijkwijzer">Elke balk is een moeilijkheid, met rechts hoe lang je laptop zoekt. De balken groeien gelijkmatig, maar de tijd niet: lees dus vooral de getallen.</p>
     <div class="vb-tekening">
       <!-- DIAGRAM-vb-nullen -->
@@ -57,11 +57,11 @@
 
   <h2>De langste keten en de aanval van 51 procent</h2>
 
-  <p>Nu kan het meningsverschil uit hoofdstuk 13 worden opgelost. De regel is: volg altijd de ketting waarin het meeste werk zit, in de praktijk de langste. Als twee groepen computers het oneens zijn, bouwen ze elk op hun eigen versie verder. Binnen een paar blokken is de ene ketting langer, en iedereen stapt daarop over. De betaling in de andere ketting vervalt. Daarom wachten winkels vaak tot er een stuk of zes blokken bovenop een betaling liggen, ongeveer een uur.</p>
+  <p>Stel dat Ana haar laatste munt tegelijk aan Bob en aan Carla betaalt (hoofdstuk 13). Sommige computers horen eerst over Bob, andere eerst over Carla. Welke betaling geldt? Bij bitcoin volgt iedereen de ketting waarin het meeste rekenwerk zit, en dat is in de praktijk de langste. Als twee groepen computers het oneens zijn, bouwen ze elk op hun eigen versie verder. Binnen een paar blokken is de ene ketting langer, en iedereen stapt daarop over. De betaling in de andere ketting vervalt. Daarom wachten winkels vaak tot er een stuk of zes blokken bovenop een betaling liggen, ongeveer een uur.</p>
 
-  <p>Een vervalser zoals in hoofdstuk 14 moet het blok dat hij veranderde opnieuw minen, en alle blokken erna ook. Ondertussen bouwt de rest van de wereld gewoon door. Om in te halen moet hij sneller rekenen dan alle eerlijke computers samen. Met minder dan de helft van de rekenkracht raakt hij steeds verder achter.</p>
+  <p>Wie een oude betaling wil veranderen, moet voor dat blok opnieuw een goede nonce zoeken, en voor alle blokken erna ook (hoofdstuk 14). Ondertussen bouwen de andere computers gewoon door. Om zeker te zijn dat hij hen inhaalt, moet hij sneller rekenen dan alle eerlijke computers samen. Met minder dan de helft van de rekenkracht raakt hij gemiddeld steeds verder achter en lukt het alleen met geluk.</p>
 
-  <p class="kijkwijzer">De hoogte is hoeveel blokken de aanvaller achterligt, naar rechts komen er nieuwe blokken bij. Raakt de lijn het rode vlak onderaan, dan heeft de aanvaller gewonnen. Verander de rekenkracht en start de race.</p>
+  <p class="kijkwijzer">Een aanvaller wil een oude betaling ongedaan maken met een eigen versie van de ketting. De hoogte van de lijn laat zien hoeveel blokken hij achterligt. Naar rechts komen er nieuwe blokken bij. Komt de lijn in het rode vlak onder de nul, dan is zijn ketting langer dan de eerlijke en heeft hij gewonnen. Verander de rekenkracht en start de race.</p>
   <figure class="lab">
     <div class="lab-head"><h2>Inhalen met een deel van de rekenkracht</h2></div>
     <div class="lab-body">
@@ -79,15 +79,15 @@
       <div class="melding" id="rc-msg" aria-live="polite"></div>
     </div>
     <p class="opdracht"><b>Om te proberen.</b> De aanvaller heeft een betaling teruggedraaid in een blok waar al 6 blokken bovenop liggen. Hij moet de eerlijke ketting inhalen. Start de race een paar keer met 30% rekenkracht. Zet hem daarna op 45% en op 55%. Wat gebeurt er rond de helft?</p>
-    <details class="antwoord"><summary>Uitkomst en verklaring</summary><p>Met 30% haalt hij het bijna nooit: de kans is ongeveer 3 op de 1.000. Met 45% is de kans ongeveer een op de vier. Boven de 50% wint hij altijd, het duurt alleen even. Dat heet een <b>51%-aanval</b>. Bij bitcoin is daarvoor zoveel rekenkracht en stroom nodig dat het vrijwel onbetaalbaar is; bij kleine munten met weinig miners is het wel eens gebeurd.</p></details>
-    <figcaption>Elk nieuw blok gaat naar de aanvaller met een kans gelijk aan zijn deel van de rekenkracht, en anders naar de eerlijke ketting. Hij wint als zijn ketting langer wordt. Hij geeft op als hij 12 blokken extra achterraakt, of na 150 blokken. Heeft hij de helft of meer, dan gaat de race veel langer door.</figcaption>
+    <details class="antwoord"><summary>Uitkomst en verklaring</summary><p>Met 30% haalt hij het bijna nooit: de kans is ongeveer 3 op de 1.000. Met 45% is de kans ongeveer een op de vier. Bij precies 50% wint hij uiteindelijk ook altijd, maar dat kan heel lang duren. Deze race stopt na 400 blokken, dus soms zie je hem dan toch opgeven. Boven de 50% wint hij altijd en gaat het sneller. Dat heet een <b>51%-aanval</b>. Bij bitcoin is daarvoor zoveel rekenkracht en stroom nodig dat het vrijwel onbetaalbaar is; bij kleine munten met weinig miners is het wel eens gebeurd.</p></details>
+    <figcaption>Elk nieuw blok gaat naar de aanvaller met een kans gelijk aan zijn deel van de rekenkracht, en anders naar de eerlijke ketting. Hij wint als zijn ketting langer wordt. Hij geeft op als hij 12 blokken extra achterraakt, of na 150 blokken. Heeft hij de helft of meer van de rekenkracht, dan stopt de race pas na 400 blokken.</figcaption>
   </figure>
 
   <details class="diep"><summary>De kans dat een aanval slaagt, volgens Nakamoto</summary><div class="diep-in">
     <p>De kans dat een hash met <i>k</i> nullen begint, is <math display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><msup><mn>16</mn><mi>k</mi></msup></mrow></math>. Gemiddeld zijn er dus <math display="inline"><mrow><msup><mn>16</mn><mi>k</mi></msup></mrow></math> pogingen nodig.</p>
     <p>Heeft de aanvaller een deel <i>q</i> van de rekenkracht en de rest <math display="inline"><mrow><mi>p</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mi>q</mi></mrow></math>, dan is zijn achterstand een toevalswandeling. De kans om een achterstand van <i>z</i> blokken ooit in te lopen, is bekend uit het vraagstuk van de geruïneerde gokker:</p>
     <div class="formule"><math display="block"><mrow><msub><mi>Q</mi><mi>z</mi></msub><mo>&#x0003D;</mo><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mi>q</mi></mrow><mrow><mi>p</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mrow><mi>z</mi></mrow></msup><mspace width="1em" /><mo stretchy="false">&#x00028;</mo><mi>q</mi><mo>&#x0003C;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo></mrow></math><p>Is <i>q</i> gelijk aan of groter dan <i>p</i>, dan is de kans 1. In het proefje hierboven moet de aanvaller één blok vóór komen, dus staat er <math display="inline"><mrow><mi>z</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></math> in de macht: bij <math display="inline"><mrow><mi>q</mi><mo>&#x0003D;</mo><mn>0,3</mn></mrow></math> en <math display="inline"><mrow><mi>z</mi><mo>&#x0003D;</mo><mn>6</mn></mrow></math> ongeveer 0,003.</p></div>
-    <p>In werkelijkheid begint de aanvaller al te rekenen terwijl de ontvanger op bevestigingen wacht. Nakamoto benaderde zijn voortgang in die tijd met een Poissonverdeling met gemiddelde <math display="inline"><mrow><mi>&#x003BB;</mi><mo>&#x0003D;</mo><mi>z</mi><mi>q</mi><mo>&#x0002F;</mo><mi>p</mi></mrow></math>:</p>
+    <p>In werkelijkheid begint de aanvaller al te rekenen terwijl de ontvanger op bevestigingen wacht. Een bevestiging is een blok dat boven op de betaling ligt. Nakamoto benaderde zijn voortgang in die tijd met een Poissonverdeling met gemiddelde <math display="inline"><mrow><mi>&#x003BB;</mi><mo>&#x0003D;</mo><mi>z</mi><mi>q</mi><mo>&#x0002F;</mo><mi>p</mi></mrow></math>:</p>
     <div class="formule"><math display="block"><mrow><mi>P</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><munderover><mo>&#x02211;</mo><mrow><mi>k</mi><mo>&#x0003D;</mo><mn>0</mn></mrow><mrow><mi>z</mi></mrow></munderover><mfrac><mrow><msup><mi>&#x003BB;</mi><mi>k</mi></msup><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mi>&#x003BB;</mi></mrow></msup></mrow><mrow><mi>k</mi><mo>&#x00021;</mo></mrow></mfrac><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mi>q</mi></mrow><mrow><mi>p</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mrow><mi>z</mi><mo>&#x02212;</mo><mi>k</mi></mrow></msup><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math><p>De som loopt over het aantal blokken <i>k</i> dat de aanvaller tijdens het wachten al vond.</p></div>
     <p class="kijkwijzer">Naar rechts heb je langer gewacht, naar boven is de kans groter dat een vervalser de keten inhaalt. Geef de aanvaller meer rekenkracht en kijk hoe lang wachten nog helpt.</p>
     <div class="model" data-model="inhalen"></div>
@@ -103,9 +103,9 @@
 
   <h2>De prijs: stroom</h2>
 
-  <p>Al dat rekenen kost elektriciteit. Volgens schattingen verbruikt het bitcoinnetwerk ongeveer evenveel stroom als een middelgroot Europees land. Dat is geen bijwerking, maar precies de bedoeling: de kosten zijn wat een aanval duur maakt. Of die beveiliging dat waard is, is een van de grote discussies rond bitcoin.</p>
+  <p>Al dat rekenen kost elektriciteit. Volgens schattingen verbruikt het bitcoinnetwerk ongeveer evenveel stroom als een middelgroot Europees land. Dat hoge verbruik hoort bij het ontwerp: omdat rekenen geld kost, is een aanval ook duur. Of die beveiliging dat waard is, is een van de grote discussies rond bitcoin.</p>
 
-  <p>Daarom gebruiken veel nieuwere munten een andere methode: <b>proof of stake</b>. Daarbij wordt niet gerekend, maar zetten deelnemers hun eigen munten als onderpand in. Wie aantoonbaar de regels overtreedt, raakt dat onderpand kwijt. Ethereum, de op een na grootste cryptomunt, stapte in 2022 over op proof of stake en verbruikt sindsdien een fractie van de stroom.</p>
+  <p>Daarom gebruiken veel nieuwere munten een andere methode: <b>proof of stake</b>. Daarbij is er geen rekenwedstrijd. Deelnemers zetten eigen munten als onderpand vast, en het systeem loot wie het volgende blok mag maken. Wie meer munten vastzet, heeft meer kans. Wie aantoonbaar de regels overtreedt, raakt een deel van zijn munten of alles kwijt. Ethereum, de op een na grootste cryptomunt, stapte in 2022 over op proof of stake en verbruikt sindsdien een fractie van de stroom.</p>
 
   <h2>Herkomst van het idee</h2>
 
@@ -113,8 +113,8 @@
     <div class="gs-kop"><p class="gs-jaar">1997</p><h2 id="gs-mining">Een rekenpuzzel tegen spam</h2></div>
     <figure class="gs-foto"><img src="foto/mining.jpg" width="1000" height="736" alt="Een man met een bril kijkt in de camera." loading="lazy"><figcaption>Adam Back in 2014. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Adam_Back_2014.jpg" target="_blank" rel="noopener">Joi Ito</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.nl" target="_blank" rel="noopener">CC BY 2.0</a>, bewerkt.</figcaption></figure>
     <p>Proof of work werd niet voor geld bedacht, maar tegen spam. In 1992 kwamen de onderzoekers Cynthia Dwork en Moni Naor op het idee: laat de computer van de afzender voor elke mail eerst een kleine rekenpuzzel oplossen. Voor één mail is dat een fractie van een seconde. Voor een miljoen spammails is het onbetaalbaar.</p>
-    <p>In 1997 maakte de Britse cryptograaf Adam Back er <b>Hashcash</b> van: zoek een getal waarmee de hash van je bericht met een rij nullen begint. Dat is hetzelfde zoekwerk als in het lab. Wie de oplossing heeft, kan dat met één hash bewijzen. Het plan voor bitcoin noemt Hashcash als bron.</p>
-    <p class="gs-brug">Knoeien zo duur maken dat het niet loont: dat was tegen spam al het doel. Bitcoin paste hetzelfde beginsel toe op een kasboek.</p>
+    <p>In 1997 maakte de Britse cryptograaf Adam Back er <b>Hashcash</b> van: zoek een getal waarmee de hash van je bericht met een rij nullen begint. Dat is hetzelfde zoekwerk als in het proefje bovenaan. De ontvanger kan met één hash controleren of het klopt. Het plan voor bitcoin noemt Hashcash als bron.</p>
+    <p class="gs-brug">Hashcash maakte het versturen van spam zo duur dat het niet meer loonde. Bitcoin doet hetzelfde met het vervalsen van een kasboek.</p>
   </aside>
 
   <details class="diep literatuur"><summary>Literatuur, en waarom je die zou lezen</summary><div class="diep-in"><ul>
@@ -130,6 +130,6 @@
     <li>Proof of work: een blok telt pas als je door gokken een nonce vindt waarbij de hash met genoeg nullen begint. Vinden is zwaar, controleren is makkelijk.</li>
     <li>Wie als eerste een blok vindt, krijgt nieuwe munten. Zo komen bitcoins in omloop, tot een maximum van 21 miljoen.</li>
     <li>Iedereen volgt de ketting met het meeste werk. Zo worden alle kopieën het eens.</li>
-    <li>Vervalsen vraagt meer dan de helft van alle rekenkracht. Die beveiliging kost veel stroom; proof of stake is een zuinigere andere methode.</li></ul>
+    <li>Vervalsen vraagt meer dan de helft van alle rekenkracht. Die beveiliging kost veel stroom; proof of stake is een andere methode, die veel minder stroom gebruikt.</li></ul>
 </section>
 

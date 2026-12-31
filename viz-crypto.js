@@ -127,7 +127,7 @@
 
     $('#dg-stuur').addEventListener('click', () => {
       gestuurd = true; $('#dg-stuur').disabled = true;
-      if (modus === 'bestand') { teken(); zeg('Dit lukt, en dat is het probleem. Ana stuurde een kopie naar Bob en een kopie naar Carla, en heeft er zelf ook nog een. Er zijn nu drie munten.', 'fout'); }
+      if (modus === 'bestand') { teken(); zeg('Dit lukt, en dat is het probleem. Ana stuurde een kopie naar Bob en een kopie naar Carla, en heeft er zelf ook nog een. Er zijn nu drie munten, terwijl er maar één was. Zo zou iedereen zelf geld kunnen maken.', 'fout'); }
       else if (modus === 'bank') { teken(); zeg('De bank zag dat Ana haar munt al aan Bob had gegeven en weigerde de tweede betaling. Dat werkt, zolang je de bank vertrouwt.', 'goed'); }
       else { bereken(); tNu = 0; speel(); }
     });
@@ -181,19 +181,19 @@
         if (!link) kapot = true;
         el.classList.toggle('kapot', kapot);
         const sch = el.querySelector('.schakel');
-        sch.className = 'schakel ' + (i === 0 ? '' : link ? 'ok' : 'mis');
-        sch.textContent = i === 0 ? 'eerste blok' : link ? '✓ past bij blok ' + i : '✗ past niet bij blok ' + i;
+        sch.className = 'schakel ' + (i === 0 ? '' : link && !kapot ? 'ok' : 'mis');
+        sch.textContent = i === 0 ? 'eerste blok' : !link ? '✗ past niet bij blok ' + i : kapot ? 'bouwt voort op een blok dat niet klopt' : '✓ past bij blok ' + i;
         el.querySelector('.v-vorig').textContent = kort(vorig[i]);
         el.querySelector('.v-hash').textContent = kort(h);
       });
       if (gewijzigd) {
         if (kapot) { msg.className = 'melding fout'; msg.textContent = 'De ketting is gebroken. Het blok dat je veranderde heeft een nieuwe hash, maar het blok erna verwijst nog naar de oude. Iedereen die controleert, ziet dat er geknoeid is.'; }
-        else { msg.className = 'melding'; msg.textContent = 'De ketting klopt.'; }
+        else { msg.className = 'melding'; msg.textContent = 'Alle blokken passen bij elkaar. Verander je alleen blok 4, dan valt dat hier niet op, want er komt geen blok meer na dat naar de oude hash verwijst.'; }
       }
     }
     $('#kt-herstel').addEventListener('click', () => {
       const t0 = performance.now(); herreken(); ververs(false); const ms = performance.now() - t0;
-      msg.className = 'melding fout'; msg.textContent = 'Alle hashes opnieuw uitgerekend in ' + (ms < 1 ? 'minder dan een milliseconde' : nl(ms, 0) + ' milliseconden') + '. De ketting klopt weer, en je bedrog is niet meer te zien. Daarom is er nog een drempel nodig: proof of work (hoofdstuk 15).';
+      msg.className = 'melding fout'; msg.textContent = 'Alle hashes opnieuw uitgerekend in ' + (ms < 1 ? 'minder dan een milliseconde' : nl(ms, 0) + ' milliseconden') + '. De ketting klopt weer, en je vervalsing is niet meer te zien. Daarom zorgt bitcoin ervoor dat het maken van een blok veel rekenwerk kost. Dat heet proof of work (hoofdstuk 15).';
     });
     $('#kt-reset').addEventListener('click', () => { tekst = BEGIN.slice(); herreken(); bouw(); msg.className = 'melding'; msg.textContent = ''; });
     herreken(); bouw();
@@ -236,7 +236,7 @@
       if (!gevonden) return;
       const t = performance.now(), h = sha256(KOP + gevonden.nonce), ms = performance.now() - t;
       toonHash(h, gevonden.d);
-      zeg('Gecontroleerd met één hash, in ' + (ms < 1 ? 'minder dan een milliseconde' : nl(ms, 1) + ' milliseconde') + ': de hash begint met ' + gevonden.d + (gevonden.d === 1 ? ' nul' : ' nullen') + ', dus het blok klopt. Vinden is zwaar, controleren is makkelijk.', 'goed');
+      zeg('Gecontroleerd met één hash, in ' + (ms < 1 ? 'minder dan een milliseconde' : nl(ms, 1) + ' milliseconde') + ': de hash begint met ' + gevonden.d + (gevonden.d === 1 ? ' nul' : ' nullen') + ', dus het blok klopt. Het zoeken kostte veel pogingen, maar het controleren kost er maar één.', 'goed');
     });
     sd.addEventListener('input', () => {
       $('#mn-d-out').textContent = sd.value;
@@ -276,11 +276,11 @@
         geschiedenis.push(eerlijk - vals);
         teken();
         if (vals > eerlijk) { stop(); zeg('De aanvaller heeft de eerlijke ketting ingehaald na ' + (eerlijk + vals - +sz.value) + ' nieuwe blokken. Iedereen stapt over op zijn ketting, en de betaling is teruggedraaid.', 'fout'); }
-        else if (q < 0.5 && eerlijk - vals >= +sz.value + 12) { stop(); zeg('De aanvaller staat nu ' + (eerlijk - vals) + ' blokken achter en geeft op: hij raakt alleen maar verder achter.', 'goed'); }
-        else if (eerlijk + vals - +sz.value >= (q < 0.5 ? 150 : 400)) { stop(); zeg('Na ' + (q < 0.5 ? 150 : 400) + ' blokken staat de aanvaller ' + (eerlijk - vals) + ' blokken achter. Hij geeft op.', 'goed'); }
+        else if (q < 0.5 && eerlijk - vals >= +sz.value + 12) { stop(); zeg('De aanvaller staat nu ' + (eerlijk - vals) + ' blokken achter en geeft op. De kans dat hij dit nog inhaalt, is heel klein.', 'goed'); }
+        else if (eerlijk + vals - +sz.value >= (q < 0.5 ? 150 : 400)) { stop(); zeg('Na ' + (q < 0.5 ? 150 : 400) + ' blokken staat de aanvaller ' + (eerlijk - vals) + (q < 0.5 ? ' blokken achter. Hij geeft op.' : ' blokken achter. De race stopt hier, maar op den duur zou hij toch inhalen.'), q < 0.5 ? 'goed' : ''); }
       }, reduced() ? 15 : 60);
     });
-    [sq, sz].forEach(x => x.addEventListener('input', () => { if (!timer) { eerlijk = 0; vals = 0; geschiedenis = []; zeg(''); } teken(); }));
+    [sq, sz].forEach(x => x.addEventListener('input', () => { stop(); eerlijk = 0; vals = 0; geschiedenis = []; zeg(''); teken(); }));
     teken();
     return { redraw: teken, stop };
   });
@@ -292,10 +292,10 @@
       ['Een mail van «je cryptoplatform»: je account wordt geblokkeerd, tenzij je via deze link je herstelzin van 12 woorden invult.', true, 'Met je herstelzin kan iemand al je munten meenemen. Een echte aanbieder vraagt er nooit om, ook niet als er echt iets mis is.'],
       ['Een advertentie met een bekende Nederlander: «Met dit nieuwe handelsplatform verdien ik € 5.000 per week.»', true, 'Nepadvertenties met bekende mensen zijn een van de meest gebruikte trucs. Die mensen weten er meestal niets van.'],
       ['Een platform belooft een vast rendement van 3% per week op je crypto.', true, '3% per week is meer dan 300% per jaar. Hoog rendement zonder risico bestaat niet (hoofdstuk 9). Vaak worden oude klanten betaald met het geld van nieuwe: een piramidespel.'],
-      ['Iemand die je via een datingapp leerde kennen, vertelt hoeveel hij verdient met een handelsapp en helpt je een account te openen.', true, 'Dit heet een romance scam. De oplichter bouwt eerst vertrouwen op. De app is nep: je ziet winst op een scherm, maar opnemen lukt nooit.'],
-      ['Je koopt bitcoin bij een aanbieder die in het register van de AFM staat. Bij het inloggen vraagt de app om een code uit je authenticator-app.', false, 'Een vergunning en een extra inlogcode zijn goede tekenen. Let wel op dat je de echte app gebruikt. En de koers kan nog steeds hard dalen.'],
+      ['Iemand die je via een datingapp leerde kennen, vertelt hoeveel hij verdient met een handelsapp en helpt je een account te openen.', true, 'Dit heet datingfraude. De oplichter wint eerst weken of maanden je vertrouwen en begint dan pas over geld. De app is nep: je ziet winst op een scherm, maar opnemen lukt nooit.'],
+      ['Je koopt bitcoin bij een aanbieder die in het register van de AFM staat. Bij het inloggen vraagt de app om een extra code, die je op je telefoon opzoekt in een aparte beveiligingsapp.', false, 'Een vergunning en een extra inlogcode zijn goede tekenen. Let wel op dat je de echte app gebruikt. En de koers kan nog steeds hard dalen.'],
       ['Een cryptoplatform vraagt bij het aanmelden om een kopie van je paspoort.', false, 'Aanbieders met een vergunning moeten weten wie hun klanten zijn, volgens de regels tegen witwassen. Controleer wel of je op de echte website zit.'],
-      ['Een onbekende munt is deze week 400% gestegen. In een Telegramgroep roept iedereen dat je nu moet instappen, voordat het te laat is.', true, 'Dit lijkt op een «pump and dump»: een groep jaagt de koers op en verkoopt aan de mensen die als laatste instappen. Groepsdruk en haast zijn rode vlaggen.']
+      ['Een onbekende munt is deze week 400% gestegen. In een groep op de chatapp Telegram roept iedereen dat je nu moet instappen, voordat het te laat is.', true, 'Dit lijkt op een «pump and dump», oppompen en dumpen: een groep jaagt de koers op en verkoopt dan alles aan de mensen die als laatste instappen. Daarna keldert de koers. Groepsdruk en haast zijn rode vlaggen.']
     ];
     const lijst = $('#rv-lijst'), msg = $('#rv-msg'), antwoord = Array(SIT.length).fill(null);
     SIT.forEach(([tekst, oplichting, uitleg], i) => {

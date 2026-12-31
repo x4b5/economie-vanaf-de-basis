@@ -1,38 +1,38 @@
 <!-- ======================= 13 ======================= -->
 <section class="view chapter" data-view="digitaal-geld" data-part="3" data-title="Digitaal geld zonder bank" data-vraag="Hoe maak je digitaal geld dat je niet kunt kopiëren?" hidden>
   <header class="ch-head"><p class="kicker"></p><h1>Digitaal geld zonder bank</h1>
-    <p class="lede">Digitale gegevens zijn zonder verlies te kopiëren, en voor geld is dat een fundamenteel probleem. Banken lossen het op met een centraal kasboek. Bitcoin was het eerste werkende stelsel dat hetzelfde probeert zonder centrale beheerder.</p></header>
+    <p class="lede">Alles wat op een computer staat, kun je kopiëren. Kon dat ook met geld, dan was het niets meer waard. Banken voorkomen dat door zelf bij te houden wie hoeveel heeft. Bitcoin was het eerste digitale geld waarbij dat zonder bank lukte. In dit hoofdstuk lees je waarom dat zo moeilijk is.</p></header>
 
-  <p class="opening">Wie een foto verstuurt, houdt zelf het origineel. Bij geld mag dat niet: na een betaling moet het bij de betaler verdwenen zijn. Hoe bereik je dat met iets wat uit louter gegevens bestaat?</p>
+  <p class="opening">Wie een foto verstuurt, houdt zelf het origineel. Bij geld mag dat niet: na een betaling moet het bij de betaler verdwenen zijn. Hoe zorg je daarvoor als het geld alleen uit gegevens op een computer bestaat?</p>
 
-  <p>Het probleem heet <span class="mark">dubbel uitgeven</span>. Een digitale munt als los bestand werkt niet: je stuurt het naar Bob, en een kopie naar Carla, en allebei denken ze dat ze betaald zijn.</p>
+  <p>Het probleem heet <span class="mark">dubbel uitgeven</span>. Stel dat een digitale munt een gewoon bestand is. Dan kun je dezelfde munt naar twee mensen sturen, bijvoorbeeld naar Bob en naar Carla. Allebei denken ze dat ze betaald zijn, terwijl je maar één munt had.</p>
 
   <section class="block voorbeeld" aria-labelledby="vb-kasboek">
-    <h2 id="vb-kasboek">Een pizza, twee keer betaald</h2>
-    <p>Noor en Daan delen een pizza. Noor betaalt Daan € 15 terug via haar bankapp. Een minuut later probeert ze met hetzelfde geld nog iets anders te betalen. De bedragen in het kasboek zijn in euro’s.</p>
-    <p class="kijkwijzer">Lees de kaarten op volgorde. De eerste drie gaan over de bank, de laatste stelt dezelfde vraag voor bitcoin. Let op het saldo van Noor.</p>
+    <h2 id="vb-kasboek">Noor wil geld uitgeven dat al weg is</h2>
+    <p>Noor en Daan hebben samen pizza gegeten, en Daan heeft alles betaald. Noor heeft € 120 op haar rekening en maakt € 15 naar hem over met haar bankapp. Een minuut later wil ze € 115 aan Carla betalen. Met de € 120 van daarnet had dat gekund, maar € 15 daarvan is al weg. De bank houdt in haar kasboek bij hoeveel ieder heeft, in euro’s.</p>
+    <p class="kijkwijzer">Lees de kaarten op volgorde. De eerste drie gaan over de bank. De laatste laat zien wie het kasboek bijhoudt bij bitcoin. Let op het saldo van Noor: het bedrag dat op haar rekening staat.</p>
     <div class="vb-tekening">
       <!-- DIAGRAM-vb-kasboek -->
     </div>
-    <p class="vb-les"><b>Wat je hier ziet.</b> Bij de bank kan Noor haar geld niet twee keer uitgeven, omdat er één kasboek is met één beheerder die het saldo controleert. Bitcoin wil hetzelfde zonder beheerder. Dan heeft iedereen een kopie, en moet elke kopie zelf kunnen zien dat Noors geld al op is.</p>
+    <p class="vb-les"><b>Wat je hier ziet.</b> Bij de bank kan Noor haar geld niet twee keer uitgeven, omdat er één kasboek is met één beheerder die het saldo controleert. Bitcoin, digitaal geld zonder bank, moet dubbel uitgeven ook voorkomen, maar heeft geen beheerder. Daar heeft iedereen een kopie van het kasboek, en in elke kopie moet te zien zijn dat Noor haar geld al heeft uitgegeven.</p>
   </section>
 
-  <p>De gewone oplossing ken je al uit hoofdstuk 1 en 5. Het geld op je bankrekening is geen bestand, maar een regel in het <b>kasboek</b> van de bank. Als je betaalt, haalt de bank het bedrag bij jou weg en zet het bij de ontvanger erbij. Probeer je hetzelfde geld nog een keer uit te geven, dan ziet de bank dat je saldo op is en weigert ze. Eén kasboek, één beheerder: dubbel uitgeven kan niet.</p>
+  <p>Het geld op je bankrekening is dus geen bestand dat je kunt kopiëren, maar een regel in het <b>kasboek</b> van de bank (meer hierover in hoofdstuk 1 en 5). Als je betaalt, haalt de bank het bedrag bij jou weg en zet het bij de ontvanger erbij.</p>
 
-  <p>Dat werkt goed, maar je moet die beheerder vertrouwen. De bank kan een betaling tegenhouden, kosten rekenen, of in het ergste geval omvallen (hoofdstuk 6). En wie betaalt naar het buitenland, heeft vaak meerdere banken nodig die elkaar moeten vertrouwen.</p>
+  <p>Eén kasboek met één beheerder werkt goed, maar je moet die beheerder vertrouwen. De bank kan een betaling tegenhouden, kosten rekenen, of in het ergste geval omvallen (hoofdstuk 6). En wie betaalt naar het buitenland, heeft vaak meerdere banken nodig die elkaar moeten vertrouwen.</p>
 
   <aside class="block geschiedenis gs-portret" aria-labelledby="gs-digitaal-geld">
     <div class="gs-kop"><p class="gs-jaar">1990</p><h2 id="gs-digitaal-geld">Digitaal geld uit Amsterdam</h2></div>
     <figure class="gs-foto"><img src="foto/digitaal-geld.jpg" width="576" height="697" alt="Een man met een grijze baard op een podium." loading="lazy"><figcaption>David Chaum in 2022. Beeld: <a href="https://commons.wikimedia.org/wiki/File:2022_-_Crypto_PO1_8429_(52476729080).jpg" target="_blank" rel="noopener">Web Summit</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.nl" target="_blank" rel="noopener">CC BY 2.0</a>, bewerkt.</figcaption></figure>
-    <p>Rond 1990 begon de Amerikaanse cryptograaf David Chaum in Amsterdam het bedrijf DigiCash. Hij wilde digitaal geld dat net zo anoniem was als contant geld: de bank kon controleren dat een munt echt was, zonder te zien wie hem uitgaf. Om te voorkomen dat iemand een munt twee keer gebruikte, hield een centrale computer bij welke munten al waren uitgegeven.</p>
-    <p>Grote banken waren geïnteresseerd, en in 1995 bood een Amerikaanse bank het aan haar klanten aan. Maar weinig mensen kochten toen iets online, en maar een paar duizend klanten deden mee. Chaum zat vast in een cirkel:</p>
+    <p>Rond 1990 begon David Chaum in Amsterdam het bedrijf DigiCash. Chaum is een Amerikaanse cryptograaf: een specialist in het versleutelen van berichten. Hij wilde digitaal geld dat net zo anoniem was als contant geld: de bank kon controleren dat een munt echt was, zonder te zien wie hem uitgaf. Om te voorkomen dat iemand een munt twee keer gebruikte, hield een centrale computer bij welke munten al waren uitgegeven.</p>
+    <p>Grote banken waren geïnteresseerd, en in 1995 bood een Amerikaanse bank het aan haar klanten aan. Maar weinig mensen kochten toen iets online, en maar een paar duizend klanten gingen het gebruiken. Winkels wilden pas meedoen als er genoeg klanten waren, en klanten pas als er genoeg winkels waren:</p>
     <blockquote class="citaat"><p>Het was moeilijk om genoeg winkels mee te krijgen, zodat genoeg klanten het zouden gebruiken, en andersom.</p><footer>Naar “It was hard to get enough merchants to accept it, so that you could get enough consumers to use it, or vice versa.” David Chaum, bij <a href="https://tedium.co/2017/11/27/digicash-ecash-bitcoin-history/" target="_blank" rel="noopener">Tedium</a></footer></blockquote>
     <p>In 1998 ging DigiCash failliet.</p>
-    <p class="gs-brug">DigiCash loste het dubbel uitgeven op met een bank in het midden. Tien jaar later wilde bitcoin precies dat stuk weglaten.</p>
+    <p class="gs-brug">DigiCash voorkwam dubbel uitgeven met een bank die alles controleerde. Tien jaar later was bitcoin een poging om het zonder die bank te doen.</p>
   </aside>
 
   <details class="diep"><summary>Chaums blinde handtekening, met kleine getallen</summary><div class="diep-in">
-    <p>De bank moet een munt ondertekenen zonder het serienummer <i>m</i> te zien. Bij RSA heeft ze een openbare sleutel <math display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo>&#x0002C;</mo><mi>e</mi><mo stretchy="false">&#x00029;</mo></mrow></math> en een geheime sleutel <i>d</i>. De klant vermenigvuldigt <i>m</i> eerst met een geheim getal <i>r</i>.</p>
+    <p>Een blinde handtekening is een digitale handtekening onder iets wat de ondertekenaar niet kan lezen. De bank moet een munt ondertekenen zonder het serienummer <i>m</i> te zien. Dat kan met RSA, een veelgebruikte methode om gegevens te versleutelen en te ondertekenen. Daarbij heeft de bank een openbare sleutel <math display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo>&#x0002C;</mo><mi>e</mi><mo stretchy="false">&#x00029;</mo></mrow></math> en een geheime sleutel <i>d</i>. De klant vermenigvuldigt <i>m</i> eerst met een geheim getal <i>r</i>.</p>
     <div class="formule"><math display="block"><mrow><msup><mi>m</mi><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><mi>m</mi><mspace width="0.167em" /><msup><mi>r</mi><mrow><mi>e</mi></mrow></msup><mspace width="0.278em" /><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow><mspace width="0.278em" /><mi>n</mi></mrow></math><math display="block"><mrow><msup><mi>s</mi><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><msup><mi>m</mi><mi>&#x02032;</mi></msup><msup><mo stretchy="false">&#x00029;</mo><mrow><mi>d</mi></mrow></msup><mspace width="0.278em" /><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow><mspace width="0.278em" /><mi>n</mi></mrow></math><math display="block"><mrow><mi>s</mi><mo>&#x0003D;</mo><msup><mi>s</mi><mi>&#x02032;</mi></msup><mspace width="0.167em" /><msup><mi>r</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mspace width="0.278em" /><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow><mspace width="0.278em" /><mi>n</mi></mrow></math><p>De bank ondertekent <math display="inline"><mrow><msup><mi>m</mi><mi>&#x02032;</mi></msup></mrow></math>. Omdat <math display="inline"><mrow><msup><mi>r</mi><mrow><mi>e</mi><mi>d</mi></mrow></msup><mo>&#x0003D;</mo><mi>r</mi></mrow></math> is, valt <i>r</i> er bij het terugdelen uit en houdt de klant een geldige handtekening <i>s</i> op <i>m</i> over.</p></div>
     <p class="kijkwijzer">Een rekenvoorbeeld zonder grafiek. Kies een serienummer en een geheim getal, en lees hieronder wat de bank te zien krijgt en wat de klant overhoudt.</p>
     <div class="model" data-model="blind"></div>
@@ -41,7 +41,7 @@
 
   <h2>Een kasboek zonder beheerder</h2>
 
-  <p>In 2008, midden in de financiële crisis, publiceerde iemand onder de schuilnaam Satoshi Nakamoto een plan voor <b>bitcoin</b>: digitaal geld zonder bank. Het idee: iedereen die wil, houdt een kopie bij van één groot openbaar kasboek. Elke betaling wordt naar iedereen rondgestuurd, en iedereen schrijft hem op.</p>
+  <p>In 2008, midden in de financiële crisis, publiceerde iemand onder de schuilnaam Satoshi Nakamoto een plan voor <b>bitcoin</b>: digitaal geld zonder bank. In dat plan is er één openbaar kasboek, en iedereen die wil, houdt daar op zijn eigen computer een kopie van bij. Elke betaling wordt naar al die computers gestuurd, en elke computer schrijft hem op.</p>
 
   <p>Daarmee ontstaat een nieuw probleem. Berichten komen niet overal tegelijk aan. Stel dat Ana haar laatste munt op hetzelfde moment naar Bob én naar Carla stuurt. Sommige computers horen eerst over Bob, andere eerst over Carla. Welke betaling geldt? Zonder beheerder is er niemand die dat beslist.</p>
 
@@ -60,7 +60,7 @@
   </figure>
 
   <details class="diep"><summary>Overeenstemming zonder leiding: de Byzantijnse generaals</summary><div class="diep-in">
-    <p>Leslie Lamport, Robert Shostak en Marshall Pease beschreven in 1982 een groep generaals die samen moeten besluiten aan te vallen of terug te trekken, terwijl sommigen verraders zijn die tegenstrijdige berichten sturen.</p>
+    <p>Leslie Lamport, Robert Shostak en Marshall Pease beschreven in 1982 een groep generaals die samen moeten besluiten om aan te vallen of terug te trekken, terwijl sommigen verraders zijn die tegenstrijdige berichten sturen. De computers van bitcoin hebben hetzelfde probleem: ze moeten het eens worden, terwijl sommige misschien vals spelen.</p>
     <div class="formule"><math display="block"><mrow><mi>N</mi><mo>&#x02265;</mo><mn>3</mn><mi>f</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></math><p>Zonder digitale handtekeningen kan een groep van <i>N</i> deelnemers het alleen eens worden als er hoogstens <i>f</i> onbetrouwbaar zijn: minder dan een derde.</p></div>
     <p>Fischer, Lynch en Paterson bewezen in 1985 dat er geen vaste procedure bestaat die altijd tot een besluit komt als berichten willekeurig lang onderweg kunnen zijn en ook maar één deelnemer kan uitvallen. Praktische stelsels vermijden dat met aannames over tijd of met toeval.</p>
     <p>Deze oplossingen veronderstellen een bekende lijst deelnemers. Op een open netwerk kan één persoon zich voordoen als duizend, een Sybil-aanval. Bitcoin telt daarom geen deelnemers maar rekenkracht, en neemt genoegen met een zekerheid die met de tijd toeneemt in plaats van een definitief besluit.</p>
@@ -72,11 +72,11 @@
 
   <ul>
     <li>Een <b>blockchain</b>: de betalingen worden in pagina's (blokken) gezet die aan elkaar vastzitten, zodat je niets kunt veranderen zonder dat het opvalt (hoofdstuk 14).</li>
-    <li><b>Proof of work</b>: wie het volgende blok mag toevoegen, wordt bepaald door een kans die evenredig is met de ingezette rekenkracht, zodat niemand de volgorde in zijn eentje kan bepalen (hoofdstuk 15).</li>
+    <li><b>Proof of work</b>: computers strijden met rekenwerk om wie het volgende blok mag toevoegen. Wie meer rekent, heeft meer kans, maar niemand kan de volgorde in zijn eentje bepalen (hoofdstuk 15).</li>
   </ul>
 
   <aside class="weetje"><div>
-    <p>Niemand weet wie Satoshi Nakamoto is, de bedenker van bitcoin. In 2008 verscheen zijn plan van negen bladzijden op een mailinglijst voor cryptografen. Een van hen, Hal Finney, <a href="https://www.metzdowd.com/pipermail/cryptography/2008-November/014827.html" target="_blank" rel="noopener">schreef een week later terug</a> dat het hem ‘een veelbelovend idee’ leek, maar dat de regels nog niet duidelijk genoeg op papier stonden. Naar schatting zo’n miljoen bitcoins, die vermoedelijk van hem of haar zijn, zijn nooit uitgegeven.</p>
+    <p>Niemand weet wie Satoshi Nakamoto is, de bedenker van bitcoin. In 2008 verscheen zijn plan van negen bladzijden op een mailinglijst voor cryptografen. Een van hen, Hal Finney, <a href="https://www.metzdowd.com/pipermail/cryptography/2008-November/014827.html" target="_blank" rel="noopener">schreef een week later terug</a> dat het hem ‘een veelbelovend idee’ leek, maar dat de regels nog niet duidelijk genoeg op papier stonden. Vermoedelijk bezit Satoshi ongeveer een miljoen bitcoins. Die zijn nooit uitgegeven.</p>
   </div></aside>
 
   <p>Bitcoin was de eerste <span class="mark">cryptomunt</span>. Het woord crypto komt van cryptografie: de wiskunde van versleuteling en digitale handtekeningen, waarop het hele systeem rust. Inmiddels zijn er duizenden andere cryptomunten.</p>
@@ -94,6 +94,6 @@
     <li>Digitale bestanden kun je kopiëren. Bij geld heet dat probleem dubbel uitgeven.</li>
     <li>Banken lossen het op met één kasboek en één beheerder, die je moet vertrouwen.</li>
     <li>Bitcoin geeft iedereen een kopie van één openbaar kasboek, zonder beheerder.</li>
-    <li>Dan moeten alle kopieën het eens worden over de volgorde van betalingen. Daarvoor zijn de blockchain en proof of work bedacht.</li></ul>
+    <li>Dan moeten alle kopieën het eens worden over de volgorde van betalingen. De blockchain maakt wijzigingen achteraf zichtbaar, en proof of work bepaalt wie het volgende blok met betalingen toevoegt.</li></ul>
 </section>
 

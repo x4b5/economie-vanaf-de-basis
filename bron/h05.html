@@ -1,25 +1,25 @@
 <!-- ======================= 5 ======================= -->
 <section class="view chapter" data-view="banken" data-part="1" data-title="Hoe banken geld maken" data-vraag="Waar komt nieuw geld vandaan?" hidden>
   <header class="ch-head"><p class="kicker"></p><h1>Hoe banken geld maken</h1>
-    <p class="lede">Het meeste geld wordt niet gedrukt, maar ontstaat als een bank een lening verstrekt. Dat is een gewone boekhoudkundige handeling met grote gevolgen, en daarom zijn er grenzen aan gesteld.</p></header>
+    <p class="lede">Het meeste geld wordt niet gedrukt, maar ontstaat op het moment dat een bank een lening geeft. Dit hoofdstuk laat zien hoe dat gaat, waarom een bank daar niet onbeperkt mee door kan gaan, en waarom zelfs een gezonde bank kan omvallen als al haar klanten tegelijk hun geld willen.</p></header>
 
-  <p class="opening">Een ondernemer leent € 20.000 van de bank. Waar komt dat geld vandaan? Een gangbaar antwoord is: van andere spaarders. De balans van de bank laat iets anders zien.</p>
+  <p class="opening">Een ondernemer leent € 20.000 van de bank. Waar komt dat geld vandaan? Veel mensen denken: van spaarders. De boekhouding van de bank laat iets anders zien.</p>
 
   <section class="block voorbeeld" aria-labelledby="vb-bank">
     <h2 id="vb-bank">Noors hypotheek: € 200.000 die er eerst niet was</h2>
-    <p>Noor koopt een appartement van Henk voor € 200.000 en sluit daarvoor een hypotheek af bij een kleine bank. Henk heeft toevallig een rekening bij dezelfde bank. Kijk wat er op de balans gebeurt.</p>
-    <p class="kijkwijzer">Boven de bank vóór de hypotheek, onder erna. De bovenste balk is telkens wat de bank bezit, de onderste wat ze schuldig is. Geel is wat er nieuw bij kwam, aan beide kanten evenveel.</p>
+    <p>Noor koopt een appartement van Henk voor € 200.000 en sluit daarvoor een hypotheek af bij een kleine bank. Henk heeft toevallig een rekening bij dezelfde bank. Hieronder staat de balans van die bank: het overzicht van wat ze bezit en van wie dat geld is.</p>
+    <p class="kijkwijzer">Boven de bank vóór de hypotheek, onder erna. De bovenste balk is telkens wat de bank bezit, de onderste laat zien van wie dat geld is: van klanten en, voor een klein deel, van de bank zelf. Geel is wat er nieuw bij kwam, aan beide kanten evenveel. Reserves zijn het geld dat de bank zelf bij de centrale bank heeft staan.</p>
     <div class="vb-tekening">
       <!-- DIAGRAM-vb-bank -->
     </div>
-    <p class="vb-les"><b>Wat je hier ziet.</b> De bank haalde het geld niet bij een andere klant weg: niemands saldo ging omlaag. Ze schreef links een lening bij en rechts een tegoed. Henk kan met die € 200.000 gewoon betalen. Lost Noor de komende dertig jaar af, dan krimpen beide kanten weer, en verdwijnt dat geld.</p>
+    <p class="vb-les"><b>Wat je hier ziet.</b> De bank haalde het geld niet bij een andere klant weg: niemands saldo ging omlaag. Ze schreef in de bovenste balk een lening bij en in de onderste een tegoed voor Henk. Henk kan met die € 200.000 gewoon betalen. Lost Noor de komende dertig jaar af, dan krimpen beide kanten weer, en verdwijnt dat geld.</p>
   </section>
 
-  <p>Een bank leent dus niet eenvoudigweg het spaargeld van de een uit aan de ander. Als je een hypotheek van € 200.000 krijgt, haalt de bank dat geld niet uit een kluis. Ze zet <span class="mark">€ 200.000 op je rekening</span> en noteert tegelijk dat jij haar € 200.000 schuldig bent. Dat saldo is nieuw geld: je kunt er de verkoper van het huis mee betalen, en die heeft het dan op zijn rekening.</p>
+  <p>Zo gaat het ook bij de ondernemer uit het begin van dit hoofdstuk. De bank zet <span class="mark">€ 20.000 op zijn rekening</span> en noteert tegelijk dat hij haar € 20.000 schuldig is. Dat saldo is nieuw geld, en hij kan er meteen iets mee kopen. De bank geeft dus niet het spaargeld van een andere klant aan hem door.</p>
 
-  <p>Een bank houdt net als elk bedrijf een <b>balans</b> bij. Links staat wat de bank bezit of tegoed heeft: de leningen die ze heeft uitgegeven, en wat geld bij de centrale bank. Rechts staat wat ze schuldig is: het geld op de rekeningen van klanten, want dat mogen die altijd opvragen. Daaronder staat het <b>eigen vermogen</b>: het geld van de eigenaars van de bank. Dat is de buffer die verliezen opvangt.</p>
+  <p>Een bank houdt net als elk bedrijf een <b>balans</b> bij. Links staat wat de bank bezit of tegoed heeft: de leningen die ze heeft uitgegeven, en geld dat ze meteen kan gebruiken, zoals haar tegoed bij de centrale bank. In de tekening hieronder heet dat ‘kas’. Rechts staat wat ze schuldig is: het geld op de rekeningen van klanten, want dat mogen die altijd opvragen. Aan die kant staat ook het <b>eigen vermogen</b>: het geld van de eigenaars van de bank. Dat is de buffer die verliezen opvangt.</p>
 
-  <p class="kijkwijzer">Links wat de bank bezit, rechts van wie dat geld is. Beide staven zijn altijd even hoog. Het gele stuk is het eigen geld van de bank, dat verliezen opvangt. Geef een hypotheek en kijk wat er groeit.</p>
+  <p class="kijkwijzer">Links wat de bank bezit, rechts van wie dat geld is. Beide staven zijn altijd even hoog. Geel is hier het eigen geld van de bank, dat verliezen opvangt; in de vorige tekening was dat groen. Geef een hypotheek en kijk wat er groeit.</p>
   <figure class="lab">
     <div class="lab-head"><h2>De balans van een bank</h2></div>
     <div class="lab-body">
@@ -30,21 +30,21 @@
         <button class="btn" type="button" id="bal-verlies">Een lening wordt niet terugbetaald</button>
       </div>
       <div class="cols">
-        <div class="readout"><span class="groot" id="bal-geld">–</span><span>op rekeningen van klanten: geld dat de bank zelf maakte</span></div>
+        <div class="readout"><span class="groot" id="bal-geld">–</span><span>op rekeningen van klanten; elke nieuwe hypotheek maakt dit bedrag groter</span></div>
         <div class="readout"><span class="groot" id="bal-buffer">–</span><span>buffer: eigen vermogen gedeeld door de leningen (de toezichthouder eist hier minstens 8%)</span></div>
       </div>
       <div class="melding" id="bal-msg" aria-live="polite"></div>
     </div>
     <p class="opdracht"><b>Om te proberen.</b> Geef een paar hypotheken. Wat gebeurt er met beide kanten van de balans? Hoeveel kun je er geven voor de buffer te klein wordt? Laat daarna een lening niet terugbetalen: wie draait voor het verlies op?</p>
-    <details class="antwoord"><summary>Uitkomst en verklaring</summary><p>Elke hypotheek maakt beide kanten even veel groter: links een lening, rechts een tegoed op een rekening. Dat tegoed is nieuw geld. Na vier hypotheken zou de volgende de buffer onder de 8% duwen, en dan mag de bank niet verder lenen. Een lening die niet wordt terugbetaald, verdwijnt links, maar de tegoeden rechts blijven staan: het verlies gaat van het eigen vermogen af. Daarom eist de toezichthouder een buffer.</p></details>
-    <figcaption>Een verzonnen, heel kleine bank. Echte banken hebben duizenden miljarden op hun balans, maar de boekhouding werkt precies zo.</figcaption>
+    <details class="antwoord"><summary>Uitkomst en verklaring</summary><p>Elke hypotheek maakt beide kanten even veel groter: links een lening, rechts een tegoed op een rekening. Dat tegoed is nieuw geld. Na vier hypotheken zou de volgende de buffer onder de 8% duwen, en dan mag de bank geen nieuwe leningen meer geven. Een lening die niet wordt terugbetaald, verdwijnt links, maar de tegoeden rechts blijven staan: het verlies gaat van het eigen vermogen af. Daarom eist de toezichthouder een buffer.</p></details>
+    <figcaption>Een verzonnen, heel kleine bank. Grote Nederlandse banken hebben honderden miljarden euro’s op hun balans, maar de boekhouding werkt op dezelfde manier.</figcaption>
   </figure>
 
-  <p>Lost iemand een lening af, dan gebeurt het omgekeerde: het geld verdwijnt weer van de balans. Geld ontstaat dus bij lenen en verdwijnt bij aflossen.</p>
+  <p>Geld ontstaat dus bij lenen en verdwijnt bij aflossen. Dat een bank zelf geld kan maken, betekent niet dat ze dat zonder grens kan doen.</p>
 
   <h2>Wat de geldschepping begrenst</h2>
 
-  <p>Een bank heeft klanten nodig die willen lenen en kunnen terugbetalen. Ze moet rente betalen aan de centrale bank als ze daar geld leent; zo werkt het rentebeleid uit hoofdstuk 4 door in de geldschepping. En de toezichthouder eist een minimale buffer: het eigen vermogen moet groot genoeg zijn ten opzichte van de leningen. In Nederland houdt De Nederlandsche Bank toezicht, voor de grootste banken samen met de ECB.</p>
+  <p>Er zijn drie grenzen. Een bank heeft klanten nodig die willen lenen en kunnen terugbetalen. Ze moet rente betalen aan de centrale bank als ze daar geld leent; zo werkt het rentebeleid uit hoofdstuk 4 door in de geldschepping. En de toezichthouder eist een minimale buffer: het eigen vermogen moet groot genoeg zijn ten opzichte van de leningen. In Nederland houdt De Nederlandsche Bank toezicht, voor de grootste banken samen met de ECB.</p>
 
   <details class="diep"><summary>Waarom de geldmultiplier niet klopt</summary><div class="diep-in">
     <p>Oudere leerboeken beschrijven geldschepping als een keten: een bank ontvangt spaargeld, houdt een deel <i>r</i> aan als reserve en leent de rest uit, waarna de volgende bank hetzelfde doet.</p>
@@ -54,7 +54,7 @@
   </div></details>
 
   <details class="diep"><summary>Hoeveel eigen vermogen een bank nodig heeft</summary><div class="diep-in">
-    <div class="formule"><math display="block"><mrow><mfrac><mrow><mtext>eigen&#x000A0;vermogen</mtext></mrow><mrow><msub><mo>&#x02211;</mo><mi>j</mi></msub><msub><mi>w</mi><mi>j</mi></msub><msub><mi>A</mi><mi>j</mi></msub></mrow></mfrac><mo>&#x02265;</mo><mn>8</mn><mi>&#x00025;</mi></mrow></math><p>Volgens de Bazelse regels telt elke bezitting <math display="inline"><mrow><msub><mi>A</mi><mi>j</mi></msub></mrow></math> mee met een risicogewicht <math display="inline"><mrow><msub><mi>w</mi><mi>j</mi></msub></mrow></math>. Een staatsobligatie van een eurozoneland weegt 0, een gewone hypotheek veel minder dan een lening aan een bedrijf.</p></div>
+    <div class="formule"><math display="block"><mrow><mfrac><mrow><mtext>eigen&#x000A0;vermogen</mtext></mrow><mrow><msub><mo>&#x02211;</mo><mi>j</mi></msub><msub><mi>w</mi><mi>j</mi></msub><msub><mi>A</mi><mi>j</mi></msub></mrow></mfrac><mo>&#x02265;</mo><mn>8</mn><mi>&#x00025;</mi></mrow></math><p>Volgens de regels van Bazel, internationale afspraken over de buffers van banken, telt elke bezitting <math display="inline"><mrow><msub><mi>A</mi><mi>j</mi></msub></mrow></math> mee met een risicogewicht <math display="inline"><mrow><msub><mi>w</mi><mi>j</mi></msub></mrow></math>. Een staatsobligatie van een eurozoneland weegt 0, een gewone hypotheek veel minder dan een lening aan een bedrijf.</p></div>
     <p>De 8 procent uit het proefje is het wettelijke minimum van het totale kapitaal. Daar komen buffers bovenop, zodat grote banken in de praktijk ver daarboven zitten. Omdat gewichten laag kunnen zijn, geldt er ook een ongewogen grens: minstens 3 procent van alle bezittingen.</p>
     <p>Anat Admati en Martin Hellwig bepleiten een ongewogen buffer van 20 tot 30 procent. Banken antwoorden dat krediet daar duurder van wordt. Volgens de stelling van Modigliani en Miller (hoofdstuk 7) is dat effect beperkt, omdat een veiliger bank ook goedkoper kapitaal aantrekt. Hoe groot het in de praktijk is, blijft omstreden.</p>
   </div></details>
@@ -63,19 +63,19 @@
     <div class="gs-kop"><p class="gs-jaar">1609</p><h2 id="gs-banken">De bank die niets mocht uitlenen</h2></div>
     <figure class="gs-foto"><img src="foto/banken.jpg" width="1000" height="772" alt="Schilderij van een oud, verweerd stadhuis met een toren zonder spits." loading="lazy"><figcaption>Het oude stadhuis van Amsterdam, geschilderd door Saenredam. De Wisselbank zat in dit gebouw. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Het_oude_stadhuis_in_Amsterdam_Rijksmuseum_SK-C-1409.jpeg" target="_blank" rel="noopener">Pieter Saenredam</a>, publiek domein, bewerkt.</figcaption></figure>
     <p>In Amsterdam rond 1600 betaalde je met talloze soorten munten uit heel Europa, waarvan er veel waren afgevijld of te licht. Elke betaling vroeg om wegen en keuren. Daarom richtte de stad in 1609 de <b>Wisselbank</b> op. Je bracht je munten naar de bank en kreeg een bedrag in haar boeken. Daarna betaalde je een ander door de bank het bedrag van jouw rekening naar de zijne te laten overschrijven. Dat bankgeld was zo betrouwbaar dat mensen er meer voor gaven dan voor gewone munten.</p>
-    <p>De regel was streng: alles wat binnenkwam, bleef in de kluis. Uitlenen mocht niet. Meer dan honderd jaar ging dat goed. Maar in de achttiende eeuw, vooral na 1780, leende de bank in het geheim grote bedragen aan de VOC en aan de stad. Rond 1790 werd duidelijk dat er veel minder in de kluis lag dan iedereen dacht. Het vertrouwen was weg, en in 1820 werd de bank opgeheven.</p>
+    <p>De regel was streng: alles wat binnenkwam, bleef in de kluis. Uitlenen mocht niet. Meer dan honderd jaar ging dat goed. Maar in de achttiende eeuw, vooral na 1780, leende de bank in het geheim grote bedragen aan de VOC, het handelsbedrijf dat op Azië voer, en aan de stad. Rond 1790 werd duidelijk dat er veel minder in de kluis lag dan iedereen dacht. Het vertrouwen was weg, en in 1820 werd de bank opgeheven.</p>
     <p class="gs-brug">Uitlenen was niet het probleem: dat doet elke bank. Het ging mis doordat het verborgen bleef en gebeurde aan een compagnie die er slecht voor stond.</p>
   </aside>
 
   <aside class="weetje"><div>
-    <p>Het bankbiljet komt waarschijnlijk van goudsmeden. In de zeventiende eeuw brachten Londenaren hun goud naar de goudsmid om het veilig te bewaren, en kregen er een ontvangstbewijs voor. Al snel betaalden mensen elkaar met die bewijzen in plaats van met het goud. De goudsmeden merkten dat het goud grotendeels bleef liggen, en gaven meer bewijzen uit dan ze goud hadden. Dat wordt vaak gezien als het begin van bankieren zoals je het in dit hoofdstuk leert.</p>
+    <p>In China was er al eeuwen papiergeld, maar het Engelse bankbiljet komt waarschijnlijk van goudsmeden. In de zeventiende eeuw brachten Londenaren hun goud naar de goudsmid om het veilig te bewaren, en kregen er een ontvangstbewijs voor. Al snel betaalden mensen elkaar met die bewijzen in plaats van met het goud. De goudsmeden merkten dat het goud grotendeels bleef liggen, en gaven meer bewijzen uit dan ze goud hadden. Dat wordt vaak gezien als het begin van bankieren zoals je het in dit hoofdstuk leert.</p>
   </div></aside>
 
   <h2>De bankrun</h2>
 
-  <p>Klanten mogen hun tegoed elk moment opvragen, terwijl de bank haar bezittingen niet elk moment kan verkopen. Dat gaat goed zolang niet iedereen tegelijk komt. In het model hieronder ontstaat er twijfel over een bank waarvan de leningen in orde zijn.</p>
+  <p>Een bank kan omvallen doordat te veel klanten tegelijk hun geld komen halen. Dat heet een bankrun. Klanten mogen hun geld namelijk elk moment opvragen, terwijl de bank het grootste deel heeft uitgeleend en niet zomaar terug kan krijgen. In het model hieronder gaat er een gerucht over een bank waarvan de leningen in orde zijn.</p>
 
-  <p class="kijkwijzer">Elk figuurtje is een klant met geld op de bank. Rood is iemand die het weghaalt, een vierkant is een klant met meer dan een ton. Laat het gerucht rondgaan en kijk hoe het zich verspreidt.</p>
+  <p class="kijkwijzer">Elk figuurtje is een klant met geld op de bank. Rood is iemand die het weghaalt, een vierkant is een klant met meer dan € 100.000 op de rekening. Laat het gerucht rondgaan en kijk hoe het zich verspreidt.</p>
   <figure class="lab">
     <div class="lab-head"><h2>Honderd klanten en een gerucht</h2></div>
     <div class="lab-body">
@@ -88,24 +88,24 @@
       </div>
       <div class="melding" id="run-msg" aria-live="polite"></div>
     </div>
-    <p class="opdracht"><b>Om te proberen.</b> De bank heeft 15% van het spaargeld direct beschikbaar. Er gaat een gerucht rond dat ze in de problemen zit. Laat het gerucht rondgaan, eerst zonder en dan met depositogarantie. Wat is het verschil?</p>
-    <details class="antwoord"><summary>Uitkomst en verklaring</summary><p>Zonder garantie trekt elke klant die zijn geld weghaalt er een paar mee. Binnen een paar dagen willen meer klanten hun geld dan de bank heeft: ze valt om, ook al waren haar leningen gezond. Met garantie haalt maar een enkeling zijn geld weg. De rest weet dat zijn tegoed veilig is, en het gerucht dooft uit.</p></details>
-    <figcaption>Honderd verzonnen klanten. Elke dag haalt een klant zijn geld weg met een kans die groter wordt naarmate hij meer anderen ziet gaan.</figcaption>
+    <p class="opdracht"><b>Om te proberen.</b> De bank heeft 15% van het spaargeld direct beschikbaar. Er gaat een gerucht rond dat ze in de problemen zit. Laat het gerucht rondgaan, eerst zonder en dan met depositogarantie. Dat is de belofte dat je je spaargeld tot € 100.000 terugkrijgt als de bank failliet gaat. Wat is het verschil?</p>
+    <details class="antwoord"><summary>Uitkomst en verklaring</summary><p>Zonder garantie trekt elke klant die zijn geld weghaalt er een paar mee. Binnen een paar dagen willen meer klanten hun geld dan de bank heeft: ze valt om, ook al waren haar leningen gezond. Met garantie halen hooguit een paar klanten met meer dan € 100.000 hun geld weg, want wat ze boven die grens hebben, is niet beschermd. De rest weet dat zijn tegoed veilig is, en het gerucht dooft uit.</p></details>
+    <figcaption>Honderd verzonnen klanten. Hoe meer anderen een klant ziet gaan, hoe groter de kans dat hij ook zijn geld weghaalt. Het model stopt zodra het direct beschikbare geld op is. Een echte bank kan dan nog leningen verkopen, maar vaak alleen met verlies.</figcaption>
   </figure>
 
-  <p>De bezittingen van een bank zitten grotendeels vast in leningen met een looptijd tot dertig jaar. In gewone tijden komt er ongeveer evenveel binnen als eruit gaat. Gaan klanten twijfelen, dan halen ze hun geld weg, en dat is voor anderen een reden om hetzelfde te doen. Zo’n <b>bankrun</b> kan ook een gezonde bank omvergooien, omdat ze haar leningen met verlies moet verkopen. Bij de DSB Bank in Nederland (2009) en Silicon Valley Bank in de Verenigde Staten (2023, binnen twee dagen) betekende een run het einde van een bank die al onder druk stond.</p>
+  <p>In gewone tijden is het geen probleem dat een bank weinig geld direct beschikbaar heeft, want er komt ongeveer evenveel binnen als eruit gaat. Bij een <b>bankrun</b> moet ze haar leningen snel verkopen, en dat lukt alleen met verlies. Daardoor kan ook een gezonde bank failliet gaan. Bij de DSB Bank in Nederland (2009) en Silicon Valley Bank in de Verenigde Staten (2023, binnen twee dagen) betekende een run het einde van een bank die al onder druk stond.</p>
 
   <aside class="block geschiedenis" aria-labelledby="gs-bankrun">
     <div class="gs-kop"><p class="gs-jaar">2007</p><h2 id="gs-bankrun">De rij voor Northern Rock</h2></div>
     <figure class="gs-foto"><img src="foto/bankrun.jpg" width="1000" height="750" alt="Een lange rij mensen op de stoep voor een bankkantoor met de naam Northern Rock." loading="lazy"><figcaption>Wachtende klanten in Brighton, vrijdagmiddag 14 september 2007. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Northern_Rock_Queue.jpg" target="_blank" rel="noopener">Dominic Alves</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.nl" target="_blank" rel="noopener">CC BY 2.0</a>, verkleind.</figcaption></figure>
     <p>Op donderdagavond 13 september 2007 meldde de BBC dat de Britse bank Northern Rock noodhulp had gevraagd aan de Bank of England, de Britse centrale bank. Northern Rock betaalde zijn hypotheken vooral met geld dat het zelf bij andere banken leende, en die leenden niets meer uit. De volgende ochtend stonden er rijen voor de deur. Het was <a href="https://www.irishtimes.com/news/when-the-cash-and-the-trust-ran-out-1.964812" target="_blank" rel="noopener">de eerste run op een Britse bank sinds 1866</a>.</p>
-    <p>De bank zei dat het spaargeld veilig was. Dat hielp niet. In Dublin stonden mensen tot drie uur in de rij. Een van hen vertelde de televisie waarom:</p>
+    <p>De bank zei dat het spaargeld veilig was, maar dat hielp niet. Ook voor het kantoor in de Ierse hoofdstad Dublin stonden mensen lang in de rij. Een van hen vertelde de televisie waarom:</p>
     <blockquote class="citaat"><p>Hoeveel is er straks nog over? Morgen kan het te laat zijn.</p><footer>Naar “How much is going to be left, like tomorrow could be too late.” Klant van Northern Rock, bij <a href="https://www.rte.ie/archives/2022/0822/1317082-northern-rock-bank-run" target="_blank" rel="noopener">de Ierse omroep RTÉ</a></footer></blockquote>
     <p>Tot en met zondag was ongeveer 2 miljard pond opgenomen, zo’n 8 procent van al het spaargeld. Op maandag beloofde de minister van Financiën, Alistair Darling, dat de staat voor alle tegoeden zou instaan. Daarna werden de rijen korter.</p>
     <p class="gs-brug">De rij verdween niet doordat er meer geld in de kluis lag, maar doordat niemand nog haast hoefde te hebben.</p>
   </aside>
 
-  <p>Zo’n garantie kun je beter vooraf geven: het <span class="mark">depositogarantiestelsel</span>. Gaat een bank failliet, dan krijg je je tegoed tot € 100.000 per persoon per bank terug. Dat geld komt uit een fonds waar alle banken aan meebetalen. Wie dat weet, heeft geen reden om als eerste te willen zijn.</p>
+  <p>Zo’n garantie werkt beter als ze al bestaat voordat er paniek is. Daarom is er in Nederland het <span class="mark">depositogarantiestelsel</span>. Gaat een bank failliet, dan krijg je je tegoed tot € 100.000 per persoon per bank terug. Dat geld komt uit een fonds waar alle banken aan meebetalen. Wie dat weet, heeft geen reden om als eerste te willen zijn.</p>
 
   <details class="diep"><summary>Het model van Diamond en Dybvig</summary><div class="diep-in">
     <p>Banken doen iets nuttigs: ze zetten langlopende leningen om in tegoeden die elk moment opvraagbaar zijn. Douglas Diamond en Philip Dybvig lieten in 1983 zien dat precies die dienst een run mogelijk maakt. Een bank heeft een deel <i>c</i> direct beschikbaar en verkoopt de rest bij haast voor een fractie <i>f</i> van de waarde.</p>
@@ -116,7 +116,7 @@
   </div></details>
 
   <details class="diep"><summary>Silicon Valley Bank in cijfers</summary><div class="diep-in">
-    <p>Silicon Valley Bank had veel geld belegd in langlopende obligaties. Toen de rente steeg, daalde de waarde daarvan. Op 8 maart 2023 maakte de bank bekend dat ze voor 21 miljard dollar aan effecten had verkocht, met een verlies van 1,8 miljard na belasting.</p>
+    <p>Silicon Valley Bank had veel geld belegd in langlopende obligaties: leningen, vooral aan of met garantie van de Amerikaanse overheid, die je kunt doorverkopen. Toen de rente steeg, daalde de waarde daarvan, omdat nieuwe obligaties meer rente gaven. Op 8 maart 2023 maakte de bank bekend dat ze voor 21 miljard dollar aan obligaties had verkocht, met een verlies van 1,8 miljard na belasting.</p>
     <p>Op 9 maart haalden klanten ruim 40 miljard dollar weg, en voor de dag erna werd nog eens 100 miljard verwacht. Samen was dat ongeveer 85 procent van alle tegoeden. Bij Washington Mutual, de grootste bankrun van 2008, ging het om 19 miljard in 16 dagen.</p>
     <p>Het grootste deel van de tegoeden lag boven de garantiegrens, bij een kleine groep bedrijven die elkaar kende. In termen van het model: de grens <math display="inline"><mrow><msup><mi>w</mi><mo>&#x0002A;</mo></msup></mrow></math> was door het verlies gedaald, en de afstemming tussen klanten ging sneller dan ooit. Bron: <a href="https://www.federalreserve.gov/publications/2023-april-svb-executive-summary.htm" target="_blank" rel="noopener">onderzoek van de Federal Reserve, april 2023</a>.</p>
   </div></details>
