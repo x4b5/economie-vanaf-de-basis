@@ -102,10 +102,10 @@
 
   /* ------- opbouw ------- */
   const DELEN = {
-    1: ['Op het plein', 'Geld, prijzen, rente en banken. Alles wat er om je kraam heen gebeurt.'],
-    2: ['Je fabriek op de beurs', 'Aandelen, risico en geduld. Wat er gebeurt als anderen meedoen, en als jij ergens in meedoet.'],
-    3: ['De klant met bitcoin', 'Kan geld zonder bank? Hoe dat werkt, en wat er mis kan gaan.'],
-    4: ['Je eigen geld', 'Sparen of beleggen, box 3, een huis en je pensioen. Zo is het in Nederland geregeld.']
+    1: ['Geld en economie', 'Wat geld is, hoe prijzen ontstaan, en wat rente, banken en crises met je geld doen.'],
+    2: ['Aandelen en beleggen', 'Hoe bedrijven geld ophalen met aandelen, en wat risico, spreiden, tijd en kosten betekenen voor wie belegt.'],
+    3: ['Crypto en blockchain', 'Kan geld bestaan zonder bank? Hoe bitcoin werkt, en wat er mis kan gaan.'],
+    4: ['De Nederlandse praktijk', 'Sparen of beleggen, belasting over je vermogen, je pensioen en een hypotheek, met de regels die in Nederland gelden.']
   };
   let hoofdstukken = [];
   let views = {};
@@ -269,7 +269,7 @@
   const OPLOSSING = {
     'geld': 'Geld: één ding dat iedereen aanneemt, zodat je niet meer hoeft te zoeken naar iemand die precies ruilt wat jij zoekt.',
     'prijzen': 'Vraag en aanbod: de prijs schuift tot er evenveel gekocht als verkocht wordt.',
-    'inflatie': 'Meet de stijging met een vaste boodschappenmand. Alleen wat harder groeit dan de inflatie, houdt zijn koopkracht.',
+    'inflatie': 'Prijzen stijgen als er meer geld wordt uitgegeven dan er aan spullen te koop is, of als maken duurder wordt. Hoe hard, meet je met een vaste boodschappenmand.',
     'rente': 'De centrale bank stuurt met de rente: hoger remt lenen en uitgeven af, lager zet het aan.',
     'banken': 'Banken scheppen geld door leningen te geven; buffers, toezicht en het depositogarantiestelsel houden dat veilig.',
     'crises': 'Minder geleend geld en grotere buffers: dan wordt een prijsdaling geen kettingreactie.',
@@ -278,22 +278,22 @@
     'risico': 'Een hoger verwacht rendement is de beloning voor risico: een grotere kans op een slechte uitkomst.',
     'rente-op-rente': 'Rente-op-rente: rendement over eerder rendement. De duur weegt daardoor zwaarder dan het startbedrag.',
     'spreiden': 'Spreiden: verdeel je geld over heel veel bedrijven, bijvoorbeeld met een indexfonds, zodat één tegenvaller weinig uitmaakt.',
-    'gedrag': 'Houd de kosten laag en blijf zitten: kosten en paniekverkopen kosten op lange termijn het meest.',
+    'gedrag': 'Houd de kosten laag en verkoop niet uit paniek als de koersen dalen. Hoge kosten en verkopen op een slecht moment kosten op lange termijn het meest.',
     'digitaal-geld': 'Eén kasboek dat bijhoudt wie wat heeft. Zonder bank moet iedereen dat kasboek samen bijhouden.',
     'blockchain': 'Een blockchain: bladzijden van het kasboek, aan elkaar geketend met hashes, zodat elke vervalsing opvalt.',
-    'mining': 'Proof of work: wie aantoonbaar rekenwerk verricht, mag het volgende blok toevoegen.',
-    'crypto-risico': 'Een munt die je zelf met een geheime sleutel beheert. De koers schommelt hard en er is geen vangnet.',
-    'sparen-beleggen': 'Eerst een buffer op de spaarrekening. Geld dat je jarenlang niet nodig hebt, kan beleggen: de horizon beslist.',
-    'box3': 'Box 3 belast een vast verondersteld rendement op je vermogen boven een vrijstelling. Een stelsel met het werkelijke rendement is in de maak.',
+    'mining': 'Proof of work: wie als eerste de oplossing van een zware rekenpuzzel vindt, mag het volgende blok toevoegen.',
+    'crypto-risico': 'Je kunt je geheime sleutel kwijtraken of worden opgelicht, en de koers kan hard dalen. Er is geen bank of garantie die je geld teruggeeft.',
+    'sparen-beleggen': 'Eerst een buffer op de spaarrekening. Geld dat je tien jaar of langer niet nodig hebt, zou je kunnen beleggen, omdat je dan een daling kunt afwachten.',
+    'box3': 'In box 3 betaal je 36 procent over een aangenomen rendement op je vermogen boven een vrijstelling. Vanaf 2029 moet je echte rendement tellen.',
     'pensioen': 'Drie pijlers: AOW van de overheid, pensioen via je werk en wat je zelf opzij zet.',
     'lenen': 'Lenen: nu kopen en in termijnen terugbetalen, met rente als prijs. Bij een hypotheek is het huis het onderpand.'
   };
   const KORT = {
-    'geld': 'Geld als ruilmiddel', 'prijzen': 'Vraag en aanbod', 'inflatie': 'Een vaste boodschappenmand', 'rente': 'Rente als thermostaat',
+    'geld': 'Geld als ruilmiddel', 'prijzen': 'Vraag en aanbod', 'inflatie': 'Meer geld voor evenveel spullen, of hogere kosten', 'rente': 'Rente als thermostaat',
     'banken': 'Geld scheppen met leningen', 'crises': 'Minder hefboom, meer buffer', 'aandeel': 'Een stukje bedrijf', 'koers': 'Het orderboek',
-    'risico': 'Rendement als beloning voor risico', 'rente-op-rente': 'Rente-op-rente', 'spreiden': 'Spreiden en indexfondsen', 'gedrag': 'Lage kosten, blijven zitten',
-    'digitaal-geld': 'Eén gedeeld kasboek', 'blockchain': 'Een keten van hashes', 'mining': 'Proof of work', 'crypto-risico': 'Een munt met een eigen sleutel',
-    'sparen-beleggen': 'Eerst een buffer, dan de horizon', 'box3': 'Belasting op een verondersteld rendement', 'pensioen': 'Drie pijlers', 'lenen': 'Lenen met rente en onderpand'
+    'risico': 'Rendement als beloning voor risico', 'rente-op-rente': 'Rente-op-rente', 'spreiden': 'Spreiden en indexfondsen', 'gedrag': 'Lage kosten, niet verkopen uit paniek',
+    'digitaal-geld': 'Eén gedeeld kasboek', 'blockchain': 'Een keten van hashes', 'mining': 'Proof of work', 'crypto-risico': 'Sleutel kwijt, oplichting of een koersval',
+    'sparen-beleggen': 'Eerst een buffer, daarna kijken wanneer je het nodig hebt', 'box3': 'Belasting op een verondersteld rendement', 'pensioen': 'Drie pijlers', 'lenen': 'Lenen met rente en onderpand'
   };
   // het beeld bij elk hoofdstuk, kort, als geheugensteun in het spiekbriefje
   const BEELD = {
@@ -305,17 +305,17 @@
     'crises': 'een hefboom: een kleine duw geeft een grote beweging, beide kanten op',
     'aandeel': 'een deelneming in een schip: delen in de opbrengst, en niet meer verliezen dan de inleg',
     'koers': 'een doorlopende veiling met biedingen aan twee kanten',
-    'risico': 'een vaste baan of een eigen zaak: gemiddeld meer, maar soms veel minder',
+    'risico': 'een eigen zaak in plaats van een vaste baan: je verdient gemiddeld meer, maar soms ook veel minder',
     'rente-op-rente': 'een kromme die pas in de laatste jaren steil wordt',
-    'spreiden': 'de schommeling daalt met het aantal aandelen, tot aan de bodem van de markt',
-    'gedrag': '1,5 procent per jaar kost over dertig jaar een kwart van het eindbedrag',
+    'spreiden': 'een mand met heel veel aandelen: pech bij één bedrijf valt nauwelijks op, maar een daling van de hele beurs voel je wel',
+    'gedrag': 'wie dertig jaar lang elke maand inlegt en 1,5 procent kosten per jaar betaalt, raakt een kwart van het eindbedrag kwijt',
     'digitaal-geld': 'een foto doorsturen: daarna heb jij hem nog steeds',
     'blockchain': 'een kasboek waarin elk blok de vingerafdruk van het vorige bevat',
     'mining': 'een loterij waarin je meer loten krijgt naarmate je meer rekenkracht inzet',
     'crypto-risico': 'contant geld in een kluis waarvan alleen jij de code kent',
     'sparen-beleggen': 'een buffer voor onverwachte uitgaven en een lange horizon voor de rest',
     'box3': 'belasting over een aangenomen opbrengst, niet over de werkelijke',
-    'pensioen': 'drie lagen: omslag, kapitaaldekking en eigen spaargeld',
+    'pensioen': 'een gebouw op drie zuilen: de AOW, het pensioen via je werk en wat je zelf spaart',
     'lenen': 'inkomen van later nu gebruiken, met rente als prijs'
   };
 
@@ -371,7 +371,7 @@
       const lijst = h('ol', { class: 'koppel-lijst' });
       const selects = keuze.map((c, i) => {
         const id = 'koppel-' + i;
-        const sel = h('select', { id }, [h('option', { value: '', text: 'Kies de oplossing…' })].concat(opties.map(o => h('option', { value: o.id, text: KORT[o.id] }))));
+        const sel = h('select', { id }, [h('option', { value: '', text: 'Kies het antwoord…' })].concat(opties.map(o => h('option', { value: o.id, text: KORT[o.id] }))));
         const fb = h('p', { class: 'koppel-fb', 'aria-live': 'polite' });
         lijst.appendChild(h('li', null, [h('label', { for: id, text: c.vraag }), sel, fb]));
         sel.addEventListener('change', () => { fb.textContent = ''; fb.className = 'koppel-fb'; sel.classList.remove('goed', 'fout'); });
@@ -391,7 +391,7 @@
           fb.appendChild(h('span', { text: (ok ? 'Goed. ' : (sel.value ? 'Niet deze. ' : 'Nog niet gekozen. ')) + OPLOSSING[c.id] + ' ' }));
           if (!ok) fb.appendChild(h('a', { href: '#' + c.id, text: 'Lees hoofdstuk ' + c.nr + ' terug' }));
         });
-        uitslag.textContent = goed + ' van de 5 goed.' + (goed === 5 ? '' : ' Kies een nieuwe ronde voor andere problemen.');
+        uitslag.textContent = goed + ' van de 5 goed.' + (goed === 5 ? '' : ' Kies een nieuwe ronde voor vijf andere vragen.');
       });
       nieuw.addEventListener('click', () => { ronde(); const s = $('select', box); if (s) s.focus(); });
       box.appendChild(lijst);
@@ -539,10 +539,10 @@
   const TERMEN = [
     [/\b(ruilmiddel)\b/i, 0], [/\b(evenwichtsprijs)\b/i, 1], [/\b(inflatie|koopkracht)\b/i, 2], [/\b(centrale banken|centrale bank)\b/i, 3], [/\b(ECB)\b/, 3],
     [/\b(depositogarantiestelsel|depositogarantie)\b/i, 4], [/\b(bankrun)\b/i, 5], [/\b(hefboom)\b/i, 6], [/\b(dividend)\b/i, 7], [/\b(orderboek)\b/i, 8],
-    [/\b(obligaties|obligatie)\b/i, 9], [/\b(risicopremie)\b/i, 10], [/\b(rente-op-rente)\b/i, 11], [/\b(spreiden|spreiding)\b/i, 12], [/\b(marktrisico|bedrijfsrisico)\b/i, 13],
+    [/\b(obligaties|obligatie)\b/i, 9], [/\b(risicopremie)\b/i, 10], [/\b(rente-op-rente)\b/i, 11], [/\b(spreiden)\b/i, 12], [/\b(marktrisico|bedrijfsrisico)\b/i, 13],
     [/\b(indexfondsen|indexfonds)\b/i, 14], [/\b(ETF's|ETF)\b/, 14], [/\b(lopende kosten)\b/i, 15], [/\b(dubbel uitgeven)\b/i, 16], [/\b(cryptomunten|cryptomunt)\b/i, 17],
     [/\b(hashes|hash)\b/i, 18], [/\b(blockchain)\b/i, 19], [/\b(proof of work|mining|nonce)\b/i, 20], [/\b(proof of stake)\b/i, 21], [/\b(51%-aanval)/i, 22],
-    [/\b(privésleutel|herstelzin|wallet)\b/i, 23], [/\b(stablecoins|stablecoin)\b/i, 24], [/\b(MiCA)\b/, 25], [/\b(buffer)\b/i, 26], [/\b(beleggingshorizon|horizon)\b/i, 27],
+    [/\b(privésleutel|herstelzin|wallet)\b/i, 23], [/\b(stablecoins|stablecoin)\b/i, 24], [/\b(MiCA)\b/, 25], [/\b(buffer)\b/i, 26, ['banken', 'crises']], [/\b(beleggingshorizon|horizon)\b/i, 27],
     [/\b(box 3)\b/i, 28], [/\b(forfaitair rendement|fictief rendement)\b/i, 29], [/\b(tegenbewijsregeling)\b/i, 30], [/\b(AOW)\b/, 31], [/\b(omslagstelsel)\b/i, 31],
     [/\b(kapitaaldekking)\b/i, 32], [/\b(hypotheek)\b/i, 33], [/\b(NHG)\b/, 34], [/\b(BKR)\b/, 35]
   ];
@@ -593,7 +593,7 @@
           let rest = node;
           for (let k = 0; k < TERMEN.length && rest; k++) {
             const re = TERMEN[k][0], i = TERMEN[k][1], w = woorden[i];
-            if (!w || gehad.has(i) || w.thuis === c.id) continue;
+            if (!w || gehad.has(i) || w.thuis === c.id || (TERMEN[k][2] || []).includes(c.id)) continue;
             const m = re.exec(rest.nodeValue);
             if (!m) continue;
             gehad.add(i);
@@ -729,7 +729,7 @@
       const kop = $('.ch-head', c.el), bij = window.KRAAM.bij(c.id);
       if (!$('.plaatplek', c.el)) { kop.setAttribute('data-toneel', c.id); kop.appendChild(h('div', { class: 'toneel-vak' })); }
       const vorige = hoofdstukken[i - 1], volgende = hoofdstukken[i + 1];
-      const terug = h('a', { class: 'btn', href: '#start', text: 'Terug naar je kraam' });
+      const terug = h('a', { class: 'btn', href: '#start', text: 'Naar het verhaal van de marktkraam' });
       terug.addEventListener('click', () => window.KRAAM.ga(bij));
       if (volgende) c.el.appendChild(h('aside', { class: 'vooruit', 'data-toneel': volgende.id }, [
         h('div', { class: 'toneel-vak' }),

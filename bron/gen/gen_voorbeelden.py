@@ -379,17 +379,17 @@ svg('rente', 'De renteverhoging van 2022 en 2023 in vier stappen. De ECB-rente g
 
 # 5 · banken maken geld: de balans voor en na Noors hypotheek
 svg('bank', 'De balans van een kleine bank voor en na een hypotheek van 200.000 euro. Voor: bezittingen 1 miljoen euro, '
-    'waarvan 900.000 aan leningen; tegenover 920.000 euro op rekeningen van klanten en 80.000 eigen vermogen. '
+    'waarvan 900.000 aan leningen; tegenover 900.000 euro op rekeningen van klanten en 100.000 eigen vermogen. '
     'Na: aan beide kanten staat er 200.000 euro bij. Links Noors lening, rechts het tegoed van verkoper Henk. '
     'Er is nergens geld weggehaald.',
     met_legenda([('a', 'leningen en reserves', 'licht'), ('muted', 'tegoeden van klanten', 'licht'), ('good', 'eigen vermogen', 'vol'), ('marker', 'nieuw: € 200.000', 'vol')],
                 [lambda W, smal, mk, y: staven([
                     dict(titel='Vóór de hypotheek', rijen=[
                         dict(label='Wat de bank bezit', segs=[(1000, 'a', 'licht')], tekst=euro(1_000_000)),
-                        dict(label='Wat de bank schuldig is', segs=[(920, 'muted', 'licht'), (80, 'good')], tekst=euro(1_000_000))]),
+                        dict(label='Van wie dat geld is', segs=[(900, 'muted', 'licht'), (100, 'good')], tekst=euro(1_000_000))]),
                     dict(titel='Na de hypotheek van Noor', rijen=[
                         dict(label='Wat de bank bezit', sub='+ Noors lening', segs=[(1000, 'a', 'licht'), (200, 'marker')], tekst=euro(1_200_000)),
-                        dict(label='Wat de bank schuldig is', sub='+ tegoed van Henk', segs=[(920, 'muted', 'licht'), (200, 'marker'), (80, 'good')], tekst=euro(1_200_000))]),
+                        dict(label='Van wie dat geld is', sub='+ tegoed van Henk', segs=[(900, 'muted', 'licht'), (200, 'marker'), (100, 'good')], tekst=euro(1_200_000))]),
                 ], W, smal, y)]))
 
 # 6 · crises: de hefboom op een huis
@@ -441,7 +441,7 @@ def _risico(W, smal, mk, y):
     return kolommen(g, W, smal, y, -15, 24, 180, nul_label='0%')
 svg('risico', 'Vijf verzonnen jaren, rendement in procenten. Spaarrekening: 1, 1, 2, 2 en 2 procent. Aandelen: plus 18, '
     'min 12, plus 20, plus 7 en min 3 procent. Wie 1000 euro spaarde, had na vijf jaar 1083 euro. '
-    'Wie 1000 euro belegde, had 1293 euro, maar zat na het tweede jaar even op een verlies van 12 procent.',
+    'Wie 1000 euro belegde, had 1293 euro, maar verloor in het tweede jaar 12 procent.',
     met_legenda([('a', 'spaarrekening: na 5 jaar € 1.083', 'vol'), ('b', 'aandelen: na 5 jaar € 1.293', 'vol'), ('loss', 'jaar met verlies', 'vol')], [_risico]))
 
 # 10 · rente-op-rente: € 1.000 tegen 7%

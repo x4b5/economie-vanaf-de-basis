@@ -56,7 +56,7 @@
     kapitaal: {
       schuiven: [['Deel gefinancierd met schuld', 0, 80, 1, 40, pt(0)], ['Winstbelasting', 0, 35, 0.1, 0, pt(1)]],
       plaat: ([d, t]) => { const w = x => 8 * (1 - t / 100 * x / 100), e = x => (w(x) - x / 100 * 4 * (1 - t / 100)) / (1 - x / 100); return { x: [0, 80], y: [0, 26], xt: [0, 20, 40, 60, 80], yt: [0, 5, 10, 15, 20, 25], fx: v => v + '%', fy: v => v + '%', xl: 'deel schuld', yl: 'vereist rendement', lijnen: [[e, 'b', 'aandeelhouders'], [w, 'a', 'gemiddeld'], [() => 4, 'good', 'schuld']], punt: [d, w(d)] }; },
-      uit: ([d, t]) => { const w = 8 * (1 - t * d / 1e4), e = (w - d / 100 * 4 * (1 - t / 100)) / (1 - d / 100); return `Aandeelhouders eisen <b>${pc(e)}</b>, het gemiddelde blijft ${t ? 'niet gelijk maar zakt naar' : 'precies'} <b>${pc(w, 2)}</b>. ${t ? 'Het verschil met 8 procent komt helemaal van de aftrekbare rente.' : 'Goedkope schuld maakt het eigen vermogen precies zoveel duurder dat er niets verandert.'}`; }
+      uit: ([d, t]) => { const w = 8 * (1 - t * d / 1e4), e = (w - d / 100 * 4 * (1 - t / 100)) / (1 - d / 100); return `Aandeelhouders eisen <b>${pc(e)}</b>, het gemiddelde blijft ${t && d ? 'niet gelijk maar zakt naar' : 'precies'} <b>${pc(w, 2)}</b>. ${t && d ? 'Het verschil met 8 procent komt helemaal van de aftrekbare rente.' : 'Goedkope schuld maakt het eigen vermogen precies zoveel duurder dat er niets verandert.'}`; }
     },
     gordon: {
       schuiven: [['Vereist rendement', 5, 12, 0.1, 7, pt(1)], ['Groei van het dividend', 0, 4.5, 0.1, 2, pt(1)]],
@@ -102,23 +102,23 @@
       schuiven: [['Onbekende woorden', 1, 12, 1, 12, x => x], ['Pogingen per seconde', 6, 24, 1, 15, x => '10^' + x]],
       reken: (k, r) => k * Math.log10(2048) - Math.log10(16) - Math.log10(2) - r - Math.log10(31557600),
       plaat([k, r]) { return { x: [1, 12], y: [-20, 20], xt: [1, 4, 8, 12], yt: [-20, -10, 0, 10, 20], fy: v => '10^' + String(v).replace('-', '−'), xl: 'onbekende woorden', yl: 'jaren zoeken', lijnen: [[x => Math.max(-20, Math.min(20, this.reken(x, r))), 'a'], [() => 10.14, 'loss', 'leeftijd heelal']], punt: [k, Math.max(-20, Math.min(20, this.reken(k, r)))] }; },
-      uit([k, r]) { const l = this.reken(k, r); return `Gemiddeld duurt het raden <b>${sup(jaren(l))}</b>. ${l > 10.14 ? 'Dat is langer dan het heelal bestaat.' : l < 0 ? 'De zin is dan niet meer veilig: een half bekende zin is een bekende zin.' : ''}`; }
+      uit([k, r]) { const l = this.reken(k, r); return `Gemiddeld duurt het raden <b>${sup(jaren(l))}</b>. ${l > 10.14 ? 'Dat is langer dan het heelal bestaat.' : l < 0 ? 'Wie de andere woorden al kent, kan de rest dus raden. De zin is dan niet meer veilig.' : ''}`; }
     },
     merton: {
-      schuiven: [['Verwachte premie boven sparen', 0, 8, 0.25, 4, pt(2)], ['Risicoaversie, γ', 1, 10, 0.5, 4, x => nl(x, 1)]],
+      schuiven: [['Verwachte premie boven sparen', 0, 8, 0.25, 4, pt(2)], ['Hoe sterk je risico vermijdt (risicoaversie, γ)', 1, 10, 0.5, 4, x => nl(x, 1)]],
       plaat: ([m, g]) => ({ x: [1, 10], y: [0, 150], xt: [1, 4, 7, 10], yt: [0, 50, 100, 150], fy: v => v + '%', xl: 'risicoaversie', yl: 'deel in aandelen', lijnen: [[x => Math.min(150, 100 * m / 100 / (x * 0.0289)), 'a']], punt: [g, Math.min(150, m / (g * 0.0289))] }),
       uit: ([m, g]) => `Het model kiest <b>${pc(m / (g * 0.0289), 0)}</b> aandelen, bij een schommeling van 17 procent per jaar. Er staat geen tijd in de formule: over één jaar en over dertig jaar is het antwoord hetzelfde.${m / (g * 0.0289) > 100 ? ' Boven 100 procent beleg je met geleend geld.' : ''}`
     },
     box3: {
       schuiven: [['Werkelijk rendement', -10, 12, 0.5, 5, pt(1)], ['Inflatie', 0, 8, 0.5, 2.5, pt(1)]],
       reken: r => Math.min(box3(200000), 0.36 * Math.max(0, r / 100 * 200000)),
-      plaat([r]) { return { x: [-10, 12], y: [0, 4000], xt: [-10, -5, 0, 5, 10], yt: [0, 1000, 2000, 3000, 4000], fx: v => pc(v, 0), fy: v => nl(v, 0), xl: 'werkelijk rendement', yl: 'belasting in euro', lijnen: [[() => box3(200000), 'b', 'forfait'], [x => this.reken(x), 'a', 'met tegenbewijs']], punt: [r, this.reken(r)] }; },
+      plaat([r]) { return { x: [-10, 12], y: [0, 4000], xt: [-10, -5, 0, 5, 10], yt: [0, 1000, 2000, 3000, 4000], fx: v => pc(v, 0), fy: v => nl(v, 0), xl: 'werkelijk rendement', yl: 'belasting in euro', lijnen: [[() => box3(200000), 'b', 'volgens de vaste aanname'], [x => this.reken(x), 'a', 'als je je echte rendement aantoont']], punt: [r, this.reken(r)] }; },
       uit([r, i]) { const t = this.reken(r), reel = (r - i) * 2000; return `Met € 200.000 aan beleggingen betaal je <b>${euro(t)}</b>. ${r <= 0 ? 'Wie verlies aantoont, betaalt niets, maar krijgt ook niets terug.' : `Dat is ${pc(t / (r * 2000) * 100, 0)} van het werkelijke rendement. Na inflatie blijft er ${euro(reel)} rendement over, ${reel <= 0 ? 'en toch betaal je belasting.' : `en daarvan is de belasting ${pc(t / reel * 100, 0)}.`}`}`; }
     },
     omslag: {
       schuiven: [['Groei van het aantal werkenden', -1, 2, 0.1, 0.2, pt(1)], ['Groei van het loon', 0, 3, 0.1, 1, pt(1)], ['Reëel rendement op beleggingen', 0, 6, 0.1, 3, pt(1)]],
       plaat: ([n, g, r]) => ({ x: [0, 40], y: [0, 6], xt: [0, 10, 20, 30, 40], yt: [0, 1, 2, 3, 4, 5, 6], fy: v => v + '×', xl: 'jaren tussen premie en uitkering', yl: 'waarde van de inleg', lijnen: [[x => Math.min(6, Math.pow((1 + n / 100) * (1 + g / 100), x)), 'a', 'omslag'], [x => Math.min(6, Math.pow(1 + r / 100, x)), 'b', 'kapitaaldekking']] }),
-      uit: ([n, g, r]) => { const i = ((1 + n / 100) * (1 + g / 100) - 1) * 100; return `Een omslagstelsel levert hier <b>${pc(i, 2)}</b> per jaar op, kapitaaldekking ${pc(r)}. Een euro premie wordt in dertig jaar ${nl(Math.pow(1 + i / 100, 30), 2)} tegenover ${nl(Math.pow(1 + r / 100, 30), 2)} euro. ${i > r ? 'Groeit de economie harder dan het rendement, dan wint omslag.' : 'Daar staat tegenover dat het rendement onzeker is, en de loonsom veel minder.'}`; }
+      uit: ([n, g, r]) => { const i = ((1 + n / 100) * (1 + g / 100) - 1) * 100; return `Een omslagstelsel levert hier <b>${pc(i, 2)}</b> per jaar op, kapitaaldekking ${pc(r)}. Een ingelegde euro is na dertig jaar bij omslag ${nl(Math.pow(1 + i / 100, 30), 2)} euro waard, en bij kapitaaldekking ${nl(Math.pow(1 + r / 100, 30), 2)} euro. ${i > r ? 'Omslag levert hier dus meer op, omdat de lonen samen harder groeien dan de beleggingen.' : 'Kapitaaldekking levert hier dus meer op, maar beleggingen schommelen veel sterker dan alle lonen samen.'}`; }
     },
     ruimte: {
       schuiven: [['Maandlast', 500, 2500, 50, 1450, euro], ['Hypotheekrente', 0.5, 8, 0.1, 4, pt(1)]],
@@ -162,7 +162,7 @@
       const alle = $$('.view.chapter details.diep');
       alle.forEach(d => { d.addEventListener('toggle', () => { if (d.open) maak(d); }); });
       const knoppen = $$('.view.chapter').filter(v => $('details.diep', v)).map(v => {
-        const b = h('button', { type: 'button', class: 'btn diep-knop' }); $('.ch-head', v).append(h('div', { class: 'leeswijzer' }, [h('p', { text: 'De hoofdlijn leest zonder voorkennis. Formules, meetgegevens en vakliteratuur staan ingeklapt.' }), b]));
+        const b = h('button', { type: 'button', class: 'btn diep-knop' }); $('.ch-head', v).append(h('div', { class: 'leeswijzer' }, [h('p', { text: 'De gewone tekst kun je volgen zonder voorkennis. Formules, meetgegevens en vakliteratuur staan in blokken die je zelf openklapt.' }), b]));
         b.addEventListener('click', () => { open = !open; bewaar(open); zet(); }); return b;
       });
       const zet = () => { alle.forEach(d => { d.open = open; }); knoppen.forEach(b => { b.textContent = open ? 'Klap alle verdieping dicht' : 'Klap alle verdieping open'; b.setAttribute('aria-pressed', open ? 'true' : 'false'); }); };

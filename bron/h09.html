@@ -1,11 +1,11 @@
 <!-- ======================= 9 ======================= -->
 <section class="view chapter" data-view="risico" data-part="2" data-title="Rendement en risico" data-vraag="Waarom levert het ene meer op dan het andere?" hidden>
   <header class="ch-head"><p class="kicker"></p><h1>Rendement en risico</h1>
-    <p class="lede">Op een spaarrekening krijg je rente, de laatste jaren vaak rond een procent, zonder koersrisico. Aandelen leveren op lange termijn gemiddeld meer op, maar in sommige jaren verlies je een derde. Die twee hangen samen: een hoger verwacht rendement is een vergoeding voor risico.</p></header>
+    <p class="lede">Op een spaarrekening krijg je weinig rente, maar je weet vooraf hoeveel. Aandelen leveren op lange termijn gemiddeld meer op, maar er zijn jaren waarin ze een derde van hun waarde verliezen. Dit hoofdstuk legt uit waarom een hogere opbrengst en meer risico bij elkaar horen, en waarom je moet oppassen als iemand je veel winst zonder risico belooft.</p></header>
 
-  <p class="opening">Een aanbieder belooft 15 procent rendement per jaar zonder risico. Om te beoordelen of dat kan, helpt het om eerst te zien hoe rendementen van jaar tot jaar verdeeld zijn.</p>
+  <p class="opening">Stel dat iemand je elk jaar 15 procent rendement belooft, zonder risico. Rendement is wat je geld in een jaar oplevert, in procenten. Of zo’n belofte kan kloppen, zie je pas als je weet hoeveel gewone beleggingen opleveren en hoe sterk dat per jaar verschilt.</p>
 
-  <p class="kijkwijzer">Drie manieren om geld weg te zetten, onder elkaar. Elk getrokken jaar komt op zijn plek: links van de stippellijn is verlies, rechts winst. Let op hoe breed elke rij wordt.</p>
+  <p class="kijkwijzer">Je ziet drie manieren om geld weg te zetten. Obligaties zijn leningen aan een overheid of bedrijf, tegen een vaste rente. Met de knoppen loot de computer verzonnen jaren, en elk jaar komt op zijn plek in de grafiek: links van de stippellijn is verlies, rechts winst. Let op hoe breed elke rij wordt.</p>
   <figure class="lab">
     <div class="lab-head"><h2>Verdeling van jaarrendementen</h2></div>
     <div class="lab-body">
@@ -13,14 +13,14 @@
       <div class="row"><button class="btn primair" type="button" id="rr-trek">Trek 1.000 jaren</button><button class="btn" type="button" id="rr-een">Trek één jaar</button></div>
       <div class="melding" id="rr-msg" aria-live="polite"></div>
     </div>
-    <p class="opdracht"><b>Om te proberen.</b> Trek een paar losse jaren: wat levert elke keuze op? Trek daarna 1.000 jaren. Hoe vaak verlies je geld met aandelen? En hoe ziet het slechtste jaar op de twintig eruit?</p>
+    <p class="opdracht"><b>Om te proberen.</b> Trek een paar losse jaren: wat levert elke keuze op? Trek daarna 1.000 jaren. Hoe vaak verlies je geld met aandelen? Kijk ook naar het slechtste jaar op 20: dat is de grens waar gemiddeld één op de twintig jaren onder blijft.</p>
     <details class="antwoord"><summary>Uitkomst en verklaring</summary><p>De spaarrekening geeft elk jaar hetzelfde: één smalle streep. Obligaties liggen in een smalle verdeling rond 3 procent; in ongeveer een op de vier jaren verlies je een beetje. Aandelen leveren gemiddeld het meest op, ongeveer 7 procent, maar de verdeling is breed: in ongeveer een derde van de jaren verlies je geld, en eens in de twintig jaar meer dan 20 procent.</p></details>
     <figcaption>Verzonnen jaren, getrokken uit een eenvoudig model met gemiddelden en schommelingen die lijken op die van de afgelopen decennia. Geen voorspelling: de toekomst kan beter of slechter uitvallen.</figcaption>
   </figure>
 
-  <p><b>Rendement</b> is wat een belegging in een jaar oplevert, als percentage van wat je erin stak. Bij een aandeel is dat de koersstijging plus het dividend. Gaat de koers van € 100 naar € 104 en krijg je € 2 dividend, dan is je rendement 6 procent. Daalt de koers, dan is het rendement negatief.</p>
+  <p>Bij een aandeel bestaat het <b>rendement</b> uit twee delen: de stijging van de koers, dus van de prijs van het aandeel, en het dividend, het deel van de winst dat het bedrijf uitkeert. Gaat de koers van € 100 naar € 104 en krijg je € 2 dividend, dan is je rendement 6 procent. Daalt de koers, dan is het rendement negatief.</p>
 
-  <p><b>Risico</b> betekent bij beleggen: hoe ver de uitkomst kan afwijken van wat je verwachtte. Een spaarrekening heeft bijna geen risico: je weet vooraf wat je krijgt. Een aandeel kan in een goed jaar 30 procent stijgen en in een slecht jaar 30 procent dalen. In 2008 verloor de Amsterdamse AEX-index meer dan de helft van zijn waarde.</p>
+  <p><b>Risico</b> betekent bij beleggen: hoe ver de uitkomst kan afwijken van wat je verwachtte. Een spaarrekening heeft bijna geen risico: je weet vooraf wat je krijgt. Een aandeel kan in een goed jaar 30 procent stijgen en in een slecht jaar 30 procent dalen. In 2008 verloor de AEX, de index van de grootste bedrijven op de Amsterdamse beurs, meer dan de helft van zijn waarde.</p>
 
   <details class="diep"><summary>Gemiddeld rendement is niet wat je overhoudt</summary><div class="diep-in">
     <div class="formule"><math display="block"><mrow><mi>R</mi><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>P</mi><mn>1</mn></msub><mo>&#x02212;</mo><msub><mi>P</mi><mn>0</mn></msub><mo>&#x0002B;</mo><mi>D</mi></mrow><mrow><msub><mi>P</mi><mn>0</mn></msub></mrow></mfrac></mrow></math><math display="block"><mrow><mi>&#x003C3;</mi><mo>&#x0003D;</mo><msqrt><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi><mo>&#x02212;</mo><mn>1</mn></mrow></mfrac><msub><mo>&#x02211;</mo><mi>t</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>R</mi><mi>t</mi></msub><mo>&#x02212;</mo><mover><mi>R</mi><mo stretchy="true">&#x000AF;</mo></mover><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></msqrt></mrow></math><p><i>R</i> is het rendement over een jaar: koersverandering plus dividend <i>D</i>, gedeeld door de beginkoers. <math display="inline"><mrow><mi>&#x003C3;</mi></mrow></math> is de standaarddeviatie, de gebruikelijke maat voor schommeling. In het proefje is die 17 procentpunt voor aandelen.</p></div>
@@ -28,7 +28,7 @@
     <div class="formule"><math display="block"><mrow><mi>g</mi><mo>&#x02248;</mo><mi>&#x003BC;</mi><mo>&#x02212;</mo><mfrac><mrow><msup><mi>&#x003C3;</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math><p><i>g</i> is de typische groei per jaar, <math display="inline"><mrow><mi>&#x003BC;</mi></mrow></math> het gemiddelde jaarrendement. De benadering is goed bij rendementen die niet te ver uitschieten.</p></div>
     <p class="kijkwijzer">Naar rechts schommelt een belegging meer, naar boven groeit ze per jaar harder. De rechte lijn is het gemiddelde, de gebogen lijn wat er in het typische geval van overblijft.</p>
     <div class="model" data-model="meetkundig"></div>
-    <p>Het verschil verklaart waarom het gemiddelde over alle beleggers hoger ligt dan wat de middelste belegger krijgt: een paar zeer goede uitkomsten trekken het omhoog. Echte rendementen kennen bovendien meer extreme jaren dan de normale verdeling in het proefje voorspelt. Mandelbrot liet dat in 1963 zien.</p>
+    <p>Het verschil verklaart waarom het gemiddelde over alle beleggers hoger ligt dan wat de middelste belegger krijgt: een paar zeer goede uitkomsten trekken het omhoog. Echte rendementen kennen bovendien meer extreme jaren dan de normale verdeling in het proefje voorspelt. De wiskundige Benoit Mandelbrot liet in 1963 al zien dat prijzen zulke uitschieters hebben.</p>
   </div></details>
 
   <section class="block voorbeeld" aria-labelledby="vb-risico">
@@ -38,7 +38,7 @@
     <div class="vb-tekening">
       <!-- DIAGRAM-vb-risico -->
     </div>
-    <p class="vb-les"><b>Wat je hier ziet.</b> Na vijf jaar heeft Sem € 1.293 en Noor € 1.083: beleggen leverde meer op. Maar in het tweede jaar zag Sem € 142 verdwijnen, en had hij het geld toen nodig gehad, dan had hij met verlies moeten verkopen. Noor wist elk jaar wat ze kreeg. Dat verschil in zekerheid is het risico; het extra rendement is de beloning ervoor.</p>
+    <p class="vb-les"><b>Wat je hier ziet.</b> Na vijf jaar heeft Sem € 1.293 en Noor € 1.083: beleggen leverde meer op. Maar in het tweede jaar zag Sem € 142 verdwijnen. Was dat zijn eerste jaar geweest en had hij het geld toen nodig gehad, dan had hij minder teruggekregen dan hij had ingelegd. Noor zag haar geld elk jaar groeien. Sem liep dus meer risico. Daar staat gemiddeld een hoger rendement tegenover, maar in vijf andere jaren had hij ook minder kunnen overhouden dan Noor.</p>
   </section>
 
   <h2>De risicopremie</h2>
@@ -48,14 +48,14 @@
   <details class="diep"><summary>Hoe groot de risicopremie is geweest</summary><div class="diep-in">
     <p>Over de periode 1900 tot en met 2025 was het reële rendement in de Verenigde Staten, dus na inflatie, gemiddeld 6,6 procent per jaar op aandelen, 1,6 procent op langlopende staatsobligaties en 0,5 procent op kortlopend staatspapier (UBS Yearbook 2026). Aandelen en obligaties verloren in die tijd beide meerdere keren meer dan 70 procent van hun reële waarde.</p>
     <div class="formule"><math display="block"><mrow><mi>S</mi><mo>&#x0003D;</mo><mfrac><mrow><mover><mi>R</mi><mo stretchy="true">&#x000AF;</mo></mover><mo>&#x02212;</mo><msub><mi>r</mi><mi>f</mi></msub></mrow><mrow><mi>&#x003C3;</mi></mrow></mfrac></mrow></math><p>De Sharperatio <i>S</i> is het extra rendement boven de risicovrije rente <math display="inline"><mrow><msub><mi>r</mi><mi>f</mi></msub></mrow></math>, per eenheid schommeling. Zo zijn beleggingen met verschillend risico te vergelijken. Voor aandelen als geheel ligt die historisch rond 0,3 tot 0,4.</p></div>
-    <p>Rajnish Mehra en Edward Prescott rekenden in 1985 uit dat zo’n hoge premie niet past bij gangbare modellen. Mensen zouden er onwaarschijnlijk afkerig van risico voor moeten zijn. Deze puzzel is veertig jaar later niet opgelost. Verklaringen zijn zeldzame rampen, verliesaversie en gewoontevorming.</p>
+    <p>De economen Rajnish Mehra en Edward Prescott rekenden in 1985 uit dat zo’n hoge premie niet past bij gangbare modellen. Mensen zouden dan onwaarschijnlijk bang voor risico moeten zijn. Ruim veertig jaar later is er nog geen verklaring waar iedereen het over eens is. Voorgesteld zijn onder meer de angst voor zeldzame rampen, de neiging om verlies zwaarder te wegen dan winst, en gewenning aan een bepaald leven.</p>
     <p>Een andere mogelijkheid is dat de cijfers vertekend zijn. De Verenigde Staten zijn een winnaar; markten in Rusland en China verdwenen in de twintigste eeuw volledig. Een gemiddelde over landen valt daarom lager uit dan het Amerikaanse. Bron: <a href="https://www.ubs.com/content/dam/assets/wm/static/cio/documents/giry2026-summary-public.pdf" target="_blank" rel="noopener">samenvatting van het UBS-jaarboek 2026</a>.</p>
   </div></details>
 
   <aside class="block geschiedenis gs-portret" aria-labelledby="gs-risico">
     <div class="gs-kop"><p class="gs-jaar">1738</p><h2 id="gs-risico">Bernoulli en de Sint-Petersburgparadox</h2></div>
     <figure class="gs-foto"><img src="foto/risico.jpg" width="613" height="1000" alt="Prent van een man met een lange pruik." loading="lazy"><figcaption>Daniel Bernoulli. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Daniel_Bernoulli_001.jpg" target="_blank" rel="noopener">Johann Jakob Haid</a>, publiek domein, bewerkt.</figcaption></figure>
-    <p>Een vraagstuk uit 1713: je gooit een munt tot hij op kop valt. Kop bij de eerste worp levert € 2 op, bij de tweede € 4, bij de derde € 8, en zo steeds het dubbele. Gemiddeld levert dit spel oneindig veel op, want elke volgende worp telt even zwaar mee. Toch wil bijna niemand er meer dan een paar euro voor betalen. Waarom niet?</p>
+    <p>Een vraagstuk uit 1713: je gooit een munt tot hij op kop valt. Kop bij de eerste worp levert € 2 op, bij de tweede € 4, bij de derde € 8, en zo steeds het dubbele. De kans dat je zo ver komt, halveert bij elke worp, maar het bedrag verdubbelt. Daardoor voegt elke mogelijke worp gemiddeld € 1 toe, en omdat er geen laatste worp is, is de gemiddelde opbrengst oneindig groot. Toch wil bijna niemand meer dan een paar euro betalen om mee te doen. Waarom niet?</p>
     <p>De Zwitserse wiskundige Daniel Bernoulli, geboren in Groningen, gaf in 1738 een antwoord, in een artikel voor de Academie van Sint-Petersburg. Daarom heet het vraagstuk de Sint-Petersburgparadox. Zijn idee: elke extra euro is je iets minder waard dan de vorige. Duizend euro erbij betekent veel voor wie niets heeft, en weinig voor een miljonair. Daarom kies je liever zeker € 50 dan een gok op € 0 of € 100.</p>
     <p class="gs-brug">Wie onzekerheid draagt, wil daar iets voor terug. Die beloning heet de risicopremie.</p>
   </aside>
@@ -67,10 +67,10 @@
     <p>Voor het spel met de munt geeft logaritmisch nut inderdaad een beperkte prijs. Volledig oplossen doet het de paradox niet: met sneller oplopende prijzen keert de oneindigheid terug, tenzij het nut een bovengrens heeft.</p>
   </div></details>
 
-  <p>Daartussenin zitten <b>obligaties</b>: leningen aan een overheid of bedrijf, met een vaste rente. Ze schommelen minder dan aandelen, en leveren gemiddeld ook minder op.</p>
+  <p>Tussen een spaarrekening en aandelen in zitten <b>obligaties</b>: leningen aan een overheid of bedrijf, met een vaste rente. Ze schommelen minder dan aandelen, en leveren gemiddeld ook minder op.</p>
 
   <aside class="weetje"><div>
-    <p>Harry Markowitz kreeg in 1990 de Nobelprijs voor zijn wiskunde om rendement en risico zo goed mogelijk af te wegen. Voor zijn eigen pensioenpot koos hij in het begin gewoon de helft aandelen en de helft obligaties. Volgens zijn eigen formules had hij het moeten uitrekenen, zei hij in 1997. Maar hij stelde zich voor hoe rot hij zich zou voelen als aandelen flink stegen en hij er geen had, of als ze instortten en hij alles erin had. <a href="https://jasonzweig.com/what-harry-markowitz-meant/" target="_blank" rel="noopener">Zijn uitleg</a>: ‘Ik wilde mijn spijt later zo klein mogelijk houden.’</p>
+    <p>De Amerikaanse econoom Harry Markowitz kreeg in 1990 de Nobelprijs voor een rekenmethode om rendement en risico zo goed mogelijk af te wegen. Voor zijn eigen pensioenpot gebruikte hij die methode in het begin niet: hij koos gewoon de helft aandelen en de helft obligaties. Eigenlijk had hij de beste verdeling moeten uitrekenen, zei hij in 1997. Maar hij stelde zich voor hoe rot hij zich zou voelen als aandelen flink stegen en hij er geen had, of als ze instortten en hij alles erin had. <a href="https://jasonzweig.com/what-harry-markowitz-meant/" target="_blank" rel="noopener">Zijn uitleg</a>: ‘Ik wilde mijn spijt later zo klein mogelijk houden.’</p>
   </div></aside>
 
   <h2>Hoog rendement zonder risico</h2>

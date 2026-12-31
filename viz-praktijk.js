@@ -76,8 +76,8 @@
       $('#b3-uit').textContent = euro(belasting) + ' belasting';
       $('#b3-uit2').textContent = G <= HV * partners ? 'Je vermogen blijft onder het heffingsvrij vermogen van ' + euro(HV * partners) + '.' : 'Fictief rendement ' + nl(perc * 100, 2) + '% over ' + euro(grond) + ' boven het heffingsvrij vermogen, daarvan 36%.';
       if (belasting < 1) { msg.className = 'melding'; msg.textContent = 'Geen box 3-belasting in deze situatie.'; }
-      else if (echt <= 0) { msg.className = 'melding fout'; msg.textContent = 'Je verloor dit jaar ' + euro(-echt) + ', maar betaalt toch ' + euro(belasting) + ' belasting over een rendement dat je niet had. Met de tegenbewijsregeling kun je aantonen dat je werkelijke rendement lager was.'; }
-      else if (echt < fictief) { msg.className = 'melding'; msg.textContent = 'Je echte rendement is lager dan het fictieve. De belasting is ' + Math.round(belasting / echt * 100) + '% van wat je echt verdiende. Met de tegenbewijsregeling zou je over je echte rendement kunnen betalen.'; }
+      else if (echt <= 0) { msg.className = 'melding fout'; msg.textContent = (echt < 0 ? 'Je verloor dit jaar ' + euro(-echt) + ', maar betaalt toch ' : 'Je verdiende dit jaar niets, maar betaalt toch ') + euro(belasting) + ' belasting over een rendement dat je niet had. Met de tegenbewijsregeling kun je aantonen dat je geen winst had, en dan betaal je niets.'; }
+      else if (echt < fictief) { msg.className = 'melding'; msg.textContent = 'Je echte rendement is lager dan het fictieve. De belasting is ' + Math.round(belasting / echt * 100) + '% van wat je echt verdiende. ' + (TARIEF * echt < belasting ? 'Als je dat aantoont met de tegenbewijsregeling, betaal je ' + euro(TARIEF * echt) + '.' : 'Aantonen helpt hier niet: over je echte rendement geldt geen vrijstelling, en dan zou je ' + euro(TARIEF * echt) + ' betalen.'); }
       else { msg.className = 'melding'; msg.textContent = 'Je echte rendement is hoger dan het fictieve. De belasting is maar ' + Math.round(belasting / echt * 100) + '% van wat je echt verdiende.'; }
     }
     [ss, sb, srs, srb].forEach(x => x.addEventListener('input', teken));
@@ -152,7 +152,7 @@
       svg('path', { d: anderPts.map((p, k) => (k ? 'L' : 'M') + P.sx(p[0]).toFixed(1) + ' ' + P.sy(p[1]).toFixed(1)).join(' '), class: 's-ink f-none', 'stroke-width': 2, 'stroke-dasharray': '5 4' }, P.s);
       const totRente = d => d.reduce((a, x) => a + x[0], 0);
       const naam = v => v === 'lineair' ? 'lineair' : 'annuïteit';
-      $('#hy-uit').textContent = euro(dit[0][0] + dit[0][1]) + ' eerste maand';
+      $('#hy-uit').textContent = euro(dit[0][0] + dit[0][1]) + ' in de eerste maand';
       $('#hy-uit2').textContent = 'Bij ' + naam(vorm) + (vorm === 'lineair' ? ' daalt de maandlast tot ' + euro(dit[N - 1][0] + dit[N - 1][1]) + ' in de laatste maand.' : ' blijft de maandlast gelijk.') + ' Totaal aan rente: ' + euro(totRente(dit)) + ', tegen ' + euro(totRente(ander)) + ' bij ' + naam(vorm === 'lineair' ? 'annuiteit' : 'lineair') + '.';
     }
     sr.addEventListener('input', teken);

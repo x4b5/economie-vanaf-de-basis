@@ -69,7 +69,7 @@
     const $$kinderen = el => Array.prototype.slice.call(el.childNodes);
     function klaar() {
       const n = teken(), m = $('#ruil-msg');
-      if (n === N) { m.className = 'melding goed'; m.textContent = 'Iedereen tevreden na ' + teller + ' ontmoetingen.' + (modus === 'geld' ? ' Niemand hoefde te wachten op iemand die precies zijn product wilde.' : ''); }
+      if (n === N) { m.className = 'melding goed'; m.textContent = 'Iedereen tevreden na ' + teller + ' ontmoetingen.' + (modus === 'geld' ? ' Een verkoper hoefde het product van de koper niet te willen, want hij kreeg geld.' : ''); }
       else { m.className = 'melding fout'; m.textContent = 'Na ' + teller + ' ontmoetingen zijn er ' + n + ' van de ' + N + ' tevreden. De rest zit vast: er is geen enkel paar meer dat elkaars spullen wil, hoe lang je ook wacht.'; }
       $('#ruil-start').disabled = false;
     }
@@ -308,13 +308,13 @@
     }
     $('#bal-leen').addEventListener('click', () => {
       const na = { lening: b.lening + HYP, kas: b.kas, tegoed: b.tegoed + HYP, eigen: b.eigen };
-      if (buffer(na) < MIN) { teken('Geweigerd: met deze lening erbij zakt de buffer naar ' + nl(buffer(na) * 100, 1) + '%, onder de 8% die de toezichthouder eist. De bank moet eerst meer eigen vermogen ophalen of minder lenen.', 'fout'); return; }
+      if (buffer(na) < MIN) { teken('Geweigerd: met deze lening erbij zakt de buffer naar ' + nl(buffer(na) * 100, 1) + '%, onder de 8% die de toezichthouder eist. De bank moet eerst meer eigen vermogen ophalen, of wachten tot er leningen zijn afgelost.', 'fout'); return; }
       b = na; teken('Er staat € 200.000 nieuw geld op een rekening. Links staat er een lening van dezelfde grootte tegenover.', 'goed');
     });
     $('#bal-los').addEventListener('click', () => { b.lening -= HYP; b.tegoed -= HYP; teken('De klant betaalt met geld van zijn rekening. Lening en tegoed verdwijnen allebei: er is € 200.000 minder geld.', 'goed'); });
     $('#bal-verlies').addEventListener('click', () => {
       b.lening -= 100; b.eigen -= 100;
-      if (b.eigen <= 0) teken('Het eigen vermogen is op. De bank kan haar klanten niet meer volledig terugbetalen: ze is failliet. Nu moet het depositogarantiestelsel bijspringen.', 'fout');
+      if (b.eigen <= 0) teken('Het eigen vermogen is op. De bank kan haar klanten niet meer volledig terugbetalen: ze is failliet. Klanten krijgen hun geld dan tot € 100.000 per persoon terug uit een fonds van alle banken: het depositogarantiestelsel.', 'fout');
       else teken('Een lening van € 100.000 wordt niet terugbetaald. De tegoeden van klanten blijven staan, dus het verlies gaat van het eigen vermogen af.', 'fout');
     });
     const knop = h('button', { class: 'btn', type: 'button', text: 'Begin opnieuw' });
@@ -363,8 +363,8 @@
           return r() < p;
         });
         const n = teken(dag), m = $('#run-msg');
-        if (n > KAS) { stop(); m.className = 'melding fout'; m.textContent = 'Dag ' + dag + ': ' + n + ' klanten willen hun geld, maar de bank heeft er maar genoeg voor ' + KAS + '. Ze moet leningen met verlies verkopen en valt om, alleen door angst.'; return true; }
-        if (dag >= 10) { stop(); m.className = 'melding goed'; m.textContent = 'Na tien dagen is het gerucht uitgedoofd. ' + n + ' klanten haalden hun geld weg; de bank kon ze allemaal betalen.' + (garantie ? ' De gewone spaarders hadden geen reden om te rennen.' : ''); return true; }
+        if (n > KAS) { stop(); m.className = 'melding fout'; m.textContent = 'Dag ' + dag + ': ' + n + ' klanten willen hun geld, maar de bank heeft er maar genoeg voor ' + KAS + '. Ze moet leningen met verlies verkopen en gaat failliet, terwijl die leningen gezond waren.'; return true; }
+        if (dag >= 10) { stop(); m.className = 'melding goed'; m.textContent = 'Na tien dagen is het gerucht uitgedoofd. ' + (n === 0 ? 'Niemand haalde zijn geld weg.' : n === 1 ? 'Eén klant haalde zijn geld weg, en de bank kon dat gewoon betalen.' : n + ' klanten haalden hun geld weg, en de bank kon ze allemaal betalen.') + (garantie ? ' De gewone spaarders wisten dat hun geld veilig was en lieten het staan.' : ''); return true; }
         return false;
       };
       if (reduced()) { while (!stap()) { /* doorrekenen */ } return; }
@@ -413,7 +413,7 @@
       staaf(xs[1], waarde, eigen1, 'na de verandering');
       const r = (eigen1 - eigen0) / eigen0;
       $('#hef-uit').textContent = plusmin(r * 100) + '%';
-      $('#hef-uit2').textContent = 'op je eigen geld: van ' + euro(eigen0) + ' naar ' + euro(eigen1) + '. De huizenprijs veranderde ' + plusmin(p * 100) + '%: de hefboom is ' + nl(1 / e, e < 0.1 ? 0 : 1).replace(',0', '') + '.';
+      $('#hef-uit2').textContent = 'op je eigen geld: van ' + euro(eigen0) + ' naar ' + euro(eigen1) + '. De huizenprijs veranderde ' + plusmin(p * 100) + '%. Je eigen geld verandert ' + nl(1 / e, e < 0.1 ? 0 : 1).replace(',0', '') + ' keer zo sterk als de huizenprijs. Dat getal heet de hefboom.';
     }
     se.addEventListener('input', teken); sp.addEventListener('input', teken);
     teken();

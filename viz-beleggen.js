@@ -33,7 +33,7 @@
         svg('text', { x: v >= 0 ? nul + w + 6 : nul + 6, y: y + 22, text: euro(v) }, s);
       });
       $('#aa-uit').textContent = euro(bakker);
-      $('#aa-uit2').textContent = 'voor de bakker dit jaar, ' + (fin === 'lening' ? 'na € 12.000 rente aan de bank.' : 'na de helft van de winst voor de nieuwe aandeelhouders.');
+      $('#aa-uit2').textContent = 'voor de bakker dit jaar, ' + (fin === 'lening' ? 'na € 12.000 rente aan de bank.' : 'nadat de winst of het verlies eerlijk is gedeeld met de nieuwe aandeelhouders, die de helft bezitten.');
     }
     seg($('#aa-fin'), v => { fin = v; teken(); });
     seg($('#aa-jaar'), v => { winst = +v; teken(); });
@@ -58,7 +58,7 @@
       while (biedingen.length < 5) { const p = rond((biedingen.length ? biedingen[biedingen.length - 1].p : Math.min(koers, laten[0].p) - 0.1) - 0.3); biedingen.push({ p, n: 400 + 100 * (biedingen.length % 4) }); }
     }
     // voer een order uit tegen het boek; wat met een limiet overblijft, komt in het boek
-    function order(k, n, lim) {
+    function order(k, n, lim, nieuws) {
       const tegen = k === 'koop' ? laten : biedingen, eigen = k === 'koop' ? biedingen : laten;
       const past = p => lim == null || (k === 'koop' ? p <= lim + 1e-9 : p >= lim - 1e-9);
       const stukken = [];
@@ -71,7 +71,7 @@
       if (n > 0 && lim != null) {
         const pr = rond(lim);
         const hier = eigen.find(o => Math.abs(o.p - pr) < 1e-9);
-        if (hier) { hier.n += n; hier.eigen = true; } else eigen.push({ p: pr, n, eigen: true });
+        if (hier) { hier.n += n; hier.eigen = hier.eigen || !nieuws; } else eigen.push({ p: pr, n, eigen: !nieuws });
         eigen.sort((a, b) => k === 'koop' ? b.p - a.p : a.p - b.p);
         nieuweP = pr; rest = n;
       } else nieuweP = null;
@@ -129,14 +129,14 @@
       teken(); melding(verslag(kant, r), r.stukken.length ? 'goed' : '');
     });
     $('#ob-goed').addEventListener('click', () => {
-      order('koop', 900, rond(koers + 0.6)); order('koop', 600, rond(koers + 0.4));
+      const op = Math.max(koers, laten.length ? laten[0].p : koers); order('koop', 900, rond(op + 0.6), true); order('koop', 600, rond(op + 0.4), true);
       herbouw(); nieuweP = null; teken();
-      melding('Het bedrijf verwacht meer winst. Kopers bieden ineens meer en nemen de goedkope laten weg; verkopers vragen meer. De koers is nu ' + geld(koers) + '.', 'goed');
+      melding('Het bedrijf verwacht meer winst. Kopers bieden ineens meer en kopen de goedkoopste aandelen op, en de overige verkopers vragen een hogere prijs. De koers is nu ' + geld(koers) + '.', 'goed');
     });
     $('#ob-slecht').addEventListener('click', () => {
-      order('verkoop', 900, rond(koers - 0.6)); order('verkoop', 600, rond(koers - 0.4));
+      const op = Math.min(koers, biedingen.length ? biedingen[0].p : koers); order('verkoop', 900, rond(op - 0.6), true); order('verkoop', 600, rond(op - 0.4), true);
       herbouw(); nieuweP = null; teken();
-      melding('Een grote klant stapt over naar een concurrent. Verkopers nemen genoegen met minder en kopers bieden lager. De koers is nu ' + geld(koers) + '.', 'fout');
+      melding('Het bedrijf verliest een grote klant en gaat waarschijnlijk minder winst maken. Verkopers nemen genoegen met een lagere prijs en kopers bieden minder. De koers is nu ' + geld(koers) + '.', 'fout');
     });
     $('#ob-reset').addEventListener('click', reset);
     reset();
@@ -314,7 +314,7 @@
     $('#sp-markt').addEventListener('click', () => {
       histSeed++; pickSeed++; geschiedenis(); kies(); teken();
       const g = Math.pow(markt, 1 / JAREN) - 1;
-      $('#sp-msg').className = 'melding'; $('#sp-msg').textContent = 'Een andere twintig jaar. De hele markt groeide gemiddeld ' + (g < 0 ? '−' : '') + nl(Math.abs(g * 100), 1) + '% per jaar en eindigt op ' + kortEuro(markt * INLEG) + '. Alle rijen schuiven mee: dat is marktrisico.';
+      $('#sp-msg').className = 'melding'; $('#sp-msg').textContent = 'Een andere twintig jaar. De hele markt groeide gemiddeld ' + (g < 0 ? '−' : '') + nl(Math.abs(g * 100), 1) + '% per jaar en eindigt op ' + kortEuro(markt * INLEG) + '. Alle drie de rijen veranderen mee, want deze winsten en verliezen raken alle bedrijven tegelijk. Dat heet marktrisico.';
     });
     geschiedenis(); kies(); teken();
     return { redraw: teken };
@@ -377,7 +377,7 @@
       const daling = 1 - koers[t] / top;
       if (stukken > 0 && daling >= 0.1 * (drempel + 1) && drempel < 4) {
         drempel = Math.floor(daling * 10);
-        zeg('De koers staat ' + Math.round(daling * 100) + '% onder de top. Je € 10.000 is nu ' + euro(jij[t]) + ' waard.' + (drempel >= 3 ? ' Het nieuws is somber.' : ''), drempel >= 3 ? 'fout' : '');
+        zeg('De koers staat ' + Math.round(daling * 100) + '% onder de hoogste stand tot nu toe. Je € 10.000 is nu ' + euro(jij[t]) + ' waard.' + (drempel >= 3 ? ' Het nieuws is somber.' : ''), drempel >= 3 ? 'fout' : '');
       }
       tekenPaniek();
     }
@@ -385,7 +385,7 @@
       clearInterval(timer); timer = null; knop.disabled = true;
       startKnop.textContent = 'Opnieuw'; startKnop.disabled = false;
       const a = jij[N], b = vastHouden[N], verschil = a - b;
-      zeg('Klaar. Jij: ' + euro(a) + '. Blijven zitten: ' + euro(b) + '. ' + (events.length === 0 ? 'Je bleef zelf ook zitten.' : verschil >= 0 ? 'Je hield ' + euro(verschil) + ' meer over. Dat vraagt geluk met het moment: bijna niemand verkoopt vlak bij de top en koopt vlak bij de bodem.' : 'Je hield ' + euro(-verschil) + ' minder over. Je nam het verlies, maar miste een deel van het herstel.'), events.length && verschil < 0 ? 'fout' : 'goed');
+      zeg('Klaar. Jij: ' + euro(a) + '. Blijven zitten: ' + euro(b) + '. ' + (events.length === 0 ? 'Je bleef zelf ook zitten.' : verschil >= 0 ? 'Je hield ' + euro(verschil) + ' meer over. Dat vraagt geluk met het moment: bijna niemand verkoopt vlak bij de top en koopt vlak bij de bodem.' : 'Je hield ' + euro(-verschil) + ' minder over. Terwijl je geld stilstond, is de koers per saldo gestegen, en die stijging heb je gemist.'), events.length && verschil < 0 ? 'fout' : 'goed');
       tekenPaniek();
     }
     function reset() { t = 0; stukken = INLEG / koers[0]; kas = 0; events = []; jij = [INLEG]; drempel = 0; top = koers[0]; knop.textContent = 'Verkoop alles'; }

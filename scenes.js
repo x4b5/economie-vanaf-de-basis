@@ -76,7 +76,7 @@
       knop: { proef: ['Laat de kring draaien met minder dan twintig munten.', /^(Eén|1?\d) munt/, 'De ruil gaat gewoon door. Een munt raakt niet op: wie hem krijgt, betaalt er de volgende mee.'],
         l: 'Munten in omloop', v: 0.6, lees: v => aantal(v) === 1 ? 'Eén munt gaat de kring rond' : aantal(v) + ' munten gaan de kring rond' },
       kijk: 'Drie winkels boven de grond, met daaronder het geld dat tussen hen rondgaat. Verander met de schuif het aantal munten en kijk of de kring blijft draaien. Klik op een cijfer voor uitleg.',
-      delen: [['de bakker', 'De bakker heeft brood en wil een knipbeurt. De kapper hoeft geen brood te willen, want de bakker betaalt met geld.'], ['de kapper', 'De kapper neemt het geld aan, omdat de visser het straks ook aanneemt.'], ['de visser', 'De visser verkoopt vis en koopt met dat geld brood. Zo is de kring rond.'], ['het geld', 'De munten gaan steeds door dezelfde kring. Er raakt er geen een op.']],
+      delen: [['de bakker', 'De bakker heeft brood en wil een knipbeurt. De kapper hoeft geen brood te willen, want de bakker betaalt met geld.'], ['de kapper', 'De kapper neemt het geld aan, omdat de visser het straks ook aanneemt.'], ['de visser', 'De visser verkoopt vis en koopt met dat geld brood. Zo is de kring rond.'], ['het geld', 'De munten gaan steeds door dezelfde kring. Door ermee te betalen raken ze niet op.']],
       loopt: true,
       kort: ['Bakker', 'Kapper', 'Visser', 'Geld'],
       teken(v, t) { const n = aantal(v); return vast + buis + kokers + reeks(n, i => { const u = i / n + t * 0.035, [x, y] = lus(u); return munt(x, y, 12, Math.abs(Math.cos(t * 1.3 + i))); }); },
@@ -99,7 +99,7 @@
       knop: { proef: ['Zet de prijs zo dat er te weinig is.', /^Te laag/, 'Meer mensen willen kopen dan er te koop is. Verkopers merken dat en verhogen de prijs.'],
         l: 'Prijs', v: 0.5, lees: v => kopers(v) === ijs(v) ? 'In evenwicht: evenveel vraag als aanbod' : ijs(v) > kopers(v) ? 'Te hoog: er blijft over' : 'Te laag: er is te weinig' },
       kijk: 'Een ijskar op het strand. Verschuif de prijs op het bord en vergelijk twee dingen: hoeveel mensen er staan en hoeveel ijsjes er te koop zijn.',
-      delen: [['de prijs', 'De prijs is het enige wat je hier verandert. Vraag en aanbod reageren er allebei op.'], ['de rij kopers', 'Hoe lager de prijs, hoe meer mensen een ijsje willen. Dat is de vraag.'], ['het ijs dat te koop is', 'Hoe hoger de prijs, hoe meer ijs de verkoper wil maken. Dat is het aanbod.'], ['het verschil', 'Een koper zonder ijsje is een tekort. Een ijsje zonder koper is een overschot. Alleen bij de evenwichtsprijs is er geen verschil.']],
+      delen: [['de prijs', 'De prijs is het enige wat je hier verandert. Vraag en aanbod reageren er allebei op.'], ['de rij kopers', 'Hoe lager de prijs, hoe meer mensen een ijsje willen. Dat is de vraag.'], ['het ijs dat te koop is', 'Hoe hoger de prijs, hoe meer ijs de verkoper wil maken. Dat is het aanbod.'], ['het verschil', 'Zijn er kopers zonder ijsje, dan is er een tekort. Blijven er ijsjes over, dan is er een overschot. Alleen bij de evenwichtsprijs is er geen verschil.']],
       kort: ['Prijs', 'Kopers', 'IJs te koop', 'Verschil'],
       teken(v) {
         const k = kopers(v), n = ijs(v), over = Math.abs(k - n);
@@ -153,8 +153,8 @@
       alt: 'Doorsnede van een waterleiding. Een vat loopt via een klep leeg in een bak. Het handwiel op de klep is de rente: hoe hoger, hoe verder de klep dicht gaat en hoe lager de bak staat.',
       knop: { proef: ['De prijzen stijgen te hard en jij bent de centrale bank. Wat doe je?', /^Hoog/, 'Lenen wordt duurder, mensen geven minder uit en dat remt de prijzen.'],
         l: 'Rente', v: 0.45, lees: v => v < 0.33 ? 'Laag: lenen is goedkoop, mensen geven meer uit' : v > 0.67 ? 'Hoog: lenen is duur, mensen geven minder uit' : 'Ertussenin' },
-      kijk: 'Het linkervat is geld dat uitgeleend kan worden, de bak rechts is wat mensen uitgeven. Het rode wiel is de rente. Draai eraan met de schuif en kijk hoeveel er nog door de buis stroomt.',
-      delen: [['het handwiel: de rente', 'De centrale bank draait alleen aan dit wiel. De rest volgt vanzelf, maar wel met vertraging.'], ['de klep: hoe duur lenen is', 'Bij een hoge rente gaat de klep dicht. Lenen kost dan veel, dus er wordt minder geleend.'], ['geleend geld', 'Wat er door de buis stroomt, is geld dat mensen en bedrijven lenen om uit te geven.'], ['de bestedingen', 'Staat de bak hoog, dan wordt er veel gekocht en stijgen de prijzen sneller. Zakt hij, dan koelt het af.']],
+      kijk: 'Het linkervat staat voor alle leningen die mensen en bedrijven zouden willen, de bak rechts voor wat ze uitgeven. Het rode wiel is de rente. Draai eraan met de schuif en kijk hoeveel er nog door de buis stroomt.',
+      delen: [['het handwiel: de rente', 'De centrale bank draait alleen aan dit wiel. De rest volgt vanzelf, maar wel met vertraging.'], ['de klep: hoe duur lenen is', 'Bij een hoge rente gaat de klep dicht. Lenen kost dan veel, dus er wordt minder geleend.'], ['geleend geld', 'Wat er door de buis stroomt, is geld dat mensen en bedrijven lenen om uit te geven.'], ['de bestedingen', 'Staat de bak hoog, dan wordt er veel gekocht en stijgen de prijzen sneller. Zakt hij, dan wordt er minder gekocht en stijgen de prijzen minder snel.']],
       loopt: true,
       kort: ['Rente', 'Klep', 'Geleend geld', 'Bestedingen'],
       teken(v, t) {
@@ -214,10 +214,10 @@
     return {
       alt: 'Negen banken als dominostenen op een tafel. Valt de eerste, dan leunt die op de volgende, en zo verder.',
       begin: 0, rust: 2.2,
-      knop: { proef: ['Stop als er precies drie geraakt zijn.', /^3 van/, 'Eén bank in de problemen raakt de volgende. Wie vroeg ingrijpt, houdt de rest overeind.'],
+      knop: { proef: ['Zet de schuif zo dat er precies drie banken geraakt zijn.', /^3 van/, 'Eén bank in de problemen raakt de volgende. Grijpt een overheid of centrale bank op tijd in, bijvoorbeeld door banken geld te lenen, dan blijft de rest overeind.'],
         l: 'Geef de eerste een duwtje', tijd: [0.9, 4.06], per: 7, lees: (v, t) => { const om = geraakt(t); return om ? om + ' van de 9 geraakt' : 'Alles staat nog'; } },
       kijk: 'Elke steen is een bank. Ze leenden elkaar geld en staan daarom dicht op elkaar. Rood is een bank die omvalt. Geef met de schuif de eerste een duwtje en kijk hoe ver het doorloopt.',
-      delen: [['de eerste bank', 'Deze bank gaf leningen die niet worden terugbetaald. Ze kan haar eigen schulden niet meer betalen.'], ['de volgende bank', 'Die had geld uitgeleend aan de eerste bank en krijgt het niet terug. Nu wankelt zij ook.'], ['de laatste bank', 'Die deed zelf niets verkeerd. Toch valt ze mee, als niemand de rij onderbreekt.']],
+      delen: [['de eerste bank', 'Deze bank gaf leningen die niet worden terugbetaald. Ze kan haar eigen schulden niet meer betalen.'], ['de volgende bank', 'Die had geld uitgeleend aan de eerste bank en krijgt het niet terug. Nu wankelt zij ook.'], ['de laatste bank', 'Die deed zelf niets verkeerd. Toch valt ze ook om, als niemand op tijd ingrijpt.']],
       kort: ['Eerste bank', 'Volgende bank', 'Laatste bank'],
       teken(v, t) {
         reken(t);
@@ -271,7 +271,7 @@
     return {
       alt: 'Een wip met een pen. Rechts hangt een bak met kopers, links een bak met verkopers. De pen aan het uiteinde tekent de koers op een bord.',
       knop: { proef: ['Laat de koers zakken.', /zakt/, 'Als veel mensen tegelijk willen verkopen, moeten ze genoegen nemen met minder.'],
-        l: 'Wie dringt er harder aan?', v: 0.5, lees: v => v < 0.4 ? 'Meer verkopers: de koers zakt' : v > 0.6 ? 'Meer kopers: de koers stijgt' : 'Kopers en verkopers houden elkaar in evenwicht' },
+        l: 'Zijn er meer verkopers of meer kopers?', v: 0.5, lees: v => v < 0.4 ? 'Meer verkopers: de koers zakt' : v > 0.6 ? 'Meer kopers: de koers stijgt' : 'Kopers en verkopers houden elkaar in evenwicht' },
       kijk: 'Een weegschaal met verkopers in de rode bak en kopers in de groene. De arm houdt een pen vast die de koers op het bord tekent. Maak met de schuif een van de twee groepen groter en volg de pen.',
       delen: [['het bord: koersen van eerder', 'De lijn laat zien voor welke prijs er eerder is gehandeld. Hij zegt niets over morgen.'], ['de pen: de koers nu', 'De koers is de prijs van de laatste koop. Niemand stelt hem vast, hij volgt uit wat kopers en verkopers doen.'], ['de verkopers', 'Willen er veel mensen tegelijk verkopen, dan wordt deze bak zwaarder en zakt de pen.'], ['de kopers', 'Willen er veel mensen kopen, dan trekt deze bak harder en gaat de pen omhoog.']],
       loopt: true,
@@ -297,10 +297,10 @@
       vlak('M236 30H404L342 96V122H298V96Z', BLAUW) + vlak('M250 40H390L332 98H308Z', '#1d4696');
     return {
       alt: 'Doorsnede van een bord met pinnen. Munten vallen door een trechter, stuiteren langs de pinnen en stapelen zich op in dertien vakken: links verlies, rechts winst.',
-      knop: { proef: ['Maak de uitkomst zo voorspelbaar mogelijk.', /^Laag/, 'Het grote verlies is weg, en de grote winst ook. Ze horen bij dezelfde berg.'],
+      knop: { proef: ['Maak de uitkomst zo voorspelbaar mogelijk.', /^Laag/, 'Bij weinig risico verlies je bijna nooit veel, maar je maakt ook bijna nooit veel winst.'],
         l: 'Risico', v: 1, lees: v => v < 0.35 ? 'Laag: de uitkomsten liggen dicht bij elkaar' : v < 0.75 ? 'Hoger: de uitkomsten lopen uiteen' : 'Hoog: veel winst kan, veel verlies ook' },
       kijk: 'Bovenin vallen munten naar beneden en elke pin duwt ze toevallig naar links of rechts. Links is verlies, rechts winst. Verander met de schuif het risico en kijk hoe breed de stapels uitwaaieren.',
-      delen: [['de inleg', 'Elke munt is één belegger met dezelfde inleg. Ze beginnen allemaal op dezelfde plek.'], ['de pinnen: toeval', 'Bij elke pin gaat het een beetje mee of een beetje tegen. Niemand weet vooraf waar hij uitkomt.'], ['verlies', 'De munten links leverden minder op dan er is ingelegd.'], ['het midden', 'De meeste munten belanden hier. Dat is de uitkomst die je mag verwachten, niet de uitkomst die je krijgt.'], ['winst', 'De munten rechts leverden veel op. Zonder kans op verlies links heb je die kans rechts ook niet.']],
+      delen: [['de inleg', 'Elke munt is één belegger met dezelfde inleg. Ze beginnen allemaal op dezelfde plek.'], ['de pinnen: toeval', 'Bij elke pin heeft de munt een beetje geluk of een beetje pech. Niemand weet vooraf in welk vak een munt terechtkomt.'], ['verlies', 'De munten links leverden minder op dan er is ingelegd.'], ['het midden', 'De meeste munten belanden hier. Dat is de meest waarschijnlijke uitkomst, maar die van jou kan er ver naast liggen.'], ['winst', 'De munten rechts leverden veel op. Wie die kans op veel winst wil, moet ook de kans op verlies accepteren.']],
       loopt: true,
       kort: ['Inleg', 'Toeval', 'Verlies', 'Midden', 'Winst'],
       teken(v, t) {
@@ -375,7 +375,7 @@
       alt: 'Doorsnede van een houten vat met geld erin. Onderaan lekt het via een kraantje in een emmer. Hoe hoger de kosten per jaar, hoe lager het vat na dertig jaar staat.',
       knop: { proef: ['Laat er in dertig jaar minder dan 10% weglekken.', /is \d% weg/, 'Eén procent kosten per jaar lijkt weinig, maar kost je in dertig jaar ruim een kwart.'],
         l: 'Kosten per jaar', v: 0.5, lees: v => (v * 2).toFixed(1).replace('.', ',') + '%: na dertig jaar is ' + Math.round((1 - over(v)) * 100) + '% weggelekt' },
-      kijk: 'Het vat is je belegging na dertig jaar. Uit het kraantje lekken elk jaar kosten weg. De rode streep geeft aan hoe vol het vat zonder kosten was geweest. Verschuif de kosten en kijk naar het lege deel.',
+      kijk: 'Het vat is één bedrag dat je dertig jaar geleden in een keer hebt belegd. Uit het kraantje lekken elk jaar kosten weg. Het deel dat weglekt is hier groter dan in het proefje met een maandelijkse inleg, omdat daar een deel van het geld korter is belegd. De rode streep geeft aan hoe vol het vat zonder kosten was geweest. Verschuif de kosten en kijk naar het lege deel.',
       delen: [['wat je overhoudt', 'Zo vol is het vat na dertig jaar, vergeleken met een vat zonder lek.'], ['wat er ontbreekt', 'Dit deel was van jou geweest als er geen kosten waren.'], ['het kraantje: kosten', 'Het druppelt elk jaar een beetje, ook in jaren dat je belegging daalt.'], ['de emmer van de aanbieder', 'Hier komen de kosten terecht. Lage kosten zijn een van de weinige dingen die je zelf kunt kiezen.']],
       loopt: true,
       kort: ['Houd je over', 'Ontbreekt', 'Kosten', 'Aanbieder'],
@@ -399,9 +399,9 @@
     return {
       alt: 'Doorsnede van een kopieerapparaat. Links ligt een digitale munt van nullen en enen. Rechts schuift er een tweede uit die precies hetzelfde is.',
       begin: 0.9, rust: 2.4,
-      knop: { proef: ['Maak een volledige kopie.', /^Twee/, 'Een digitale munt is een bestand. Zonder iemand die bijhoudt wie wat heeft, geef je hem twee keer uit.'],
+      knop: { proef: ['Maak een volledige kopie.', /^Twee/, 'Deze digitale munt is een gewoon bestand. Als niemand bijhoudt wie wat heeft, kun je hem dus twee keer uitgeven.'],
         l: 'Kopieer de munt', tijd: [0.9, 2.7], per: 6, lees: v => v < 0.1 ? 'Eén digitale munt' : v < 0.8 ? 'De munt wordt gekopieerd' : 'Twee munten, en je ziet geen verschil' },
-      kijk: 'Links een digitale munt, een rijtje nullen en enen. In het midden een kopieerapparaat. Kijk wat er rechts uitkomt en probeer verschil te vinden.',
+      kijk: 'Links ligt een digitale munt: een bestand van nullen en enen. In het midden staat een kopieerapparaat, dat hier een computer voorstelt. Kijk wat er rechts uitkomt en zoek een verschil met het origineel.',
       delen: [['het origineel', 'De munt is een rijtje nullen en enen. Hij blijft gewoon liggen terwijl je hem kopieert.'], ['het kopieerapparaat', 'Elke computer kan een bestand kopiëren. Dat kost bijna niets en laat geen spoor na.'], ['de kopie', 'De kopie bestaat uit precies dezelfde nullen en enen. Wie hem krijgt, kan niet zien dat hij al is uitgegeven.']],
       kort: ['Origineel', 'Kopieerapparaat', 'Kopie'],
       teken(v) {
@@ -422,21 +422,21 @@
     const WAGON = [[BLAUW, BLAUW2], ['#1fa7a0', '#14807a'], ['#8b5fd0', '#6c43ae'], ['#ff8f4d', '#dd6d2b']];
     const baan = lucht() + zon(622, 34, 20) + wolk(392, 40, 0.7) + vlak('M0 356V250q100 -60 220 -20t230 -10t190 10V356Z', GRAS) + vak(0, 346, 640, 94, '#d9b98a') + reeks(17, i => vak(i * 40 - 8, 354, 20, 12, HOUT2, 2)) + vak(0, 346, 640, 8, STAAL2);
     return {
-      alt: 'Een trein met vier opengewerkte wagons. In elke wagon zit een bladzijde met betalingen en een code. Vervals je er een, dan breken de koppelingen daarna.',
-      knop: { proef: ['Vervals bladzijde 2.', /^Bladzijde 2/, 'Bladzijde 3 en 4 kloppen nu ook niet meer. Wie wil knoeien, moet alles erna opnieuw maken.'],
-        l: 'Vervals een bladzijde', v: 0, lees: v => { const n = nep(v); return n ? 'Bladzijde ' + (5 - n) + ' vervalst: ' + (n === 1 ? 'die klopt niet meer' : 'alles vanaf daar klopt niet meer') : 'Niets vervalst: de ketting klopt'; } },
-      kijk: 'Vier wagons, elk een bladzijde uit een kasboek. Bovenaan staat de code van de vorige wagon, onderaan de eigen code. Vervals met de schuif een bladzijde en kijk welke wagons daarna niet meer kloppen.',
+      alt: 'Een trein met vier opengewerkte wagons. In elke wagon zit een bladzijde met betalingen en een code. Vervals je er een, dan breekt de koppeling met de wagon erachter, en zijn alle wagons daarna ook niet meer te vertrouwen.',
+      knop: { proef: ['Vervals bladzijde 2.', /^Bladzijde 2/, 'Bladzijde 3 en 4 kloppen nu ook niet meer, omdat ze voortbouwen op de code van bladzijde 2. Wie wil knoeien, moet dus ook alle bladzijden erna opnieuw maken.'],
+        l: 'Vervals een bladzijde', v: 0, lees: v => { const n = nep(v); return n ? 'Bladzijde ' + (5 - n) + ' vervalst: ' + (n === 1 ? 'dat valt niet op, want er komt geen bladzijde na' : 'alles vanaf daar klopt niet meer') : 'Niets vervalst: de ketting klopt'; } },
+      kijk: 'Deze trein stelt een blockchain voor. Elke wagon is een blok: een bladzijde uit een kasboek. Bovenaan staat de code van de vorige wagon, onderaan de eigen code. Vervals met de schuif een bladzijde en kijk welke wagons daarna niet meer kloppen.',
       delen: [['de betalingen', 'Elke bladzijde is een lijstje van wie wat aan wie betaalde.'], ['de code van de vorige', 'Elke bladzijde neemt de code van de vorige over. Zo zit hij eraan vast.'], ['de eigen code', 'Deze code wordt berekend uit alles op de bladzijde. Verander je één teken, dan komt er een heel andere code uit.'], ['de schakel', 'De schakel houdt alleen als de twee codes gelijk zijn. Na een vervalsing breekt hij.']],
       kort: ['Betalingen', 'Vorige code', 'Eigen code', 'Schakel'],
       teken(v) {
-        const e = eerste(v), n = nep(v), code = k => n && k >= e ? FOUT[k] : CODE[k];
+        const e = eerste(v), n = nep(v), code = k => n && k === e ? FOUT[k] : CODE[k];
         return baan + X.map((x, k) => {
-          const mis = n && k >= e, dit = n && k === e, [w, w2] = mis ? [ROOD, ROOD2] : WAGON[k];
+          const mis = n > 1 && k >= e, dit = n && k === e, [w, w2] = mis ? [ROOD, ROOD2] : WAGON[k];
           return vak(x + 4, Y + H - 4, B - 8, 14, INKT, 4) + [30, B - 30].map(d => rond(x + d, Y + H + 26, 17, INKT) + rond(x + d, Y + H + 26, 8, STAAL)).join('') + vak(x, Y, B, H, w, 10) + vak(x, Y + H - 14, B, 14, w2, 7) + vak(x - 4, Y - 8, B + 8, 15, w2, 7) + vak(x + 10, Y + 16, B - 20, H - 40, WIT, 5) +
-            schrift(x + B / 2, Y - 18, k + 1, 26) + vak(x + 18, Y + 23, B - 36, 26, k && n && k > e ? '#ffd5cd' : LICHT, 5) + schrift(x + B / 2, Y + 42, k ? CODE[k - 1] : '0000', 18) +
+            schrift(x + B / 2, Y - 18, k + 1, 26) + vak(x + 18, Y + 23, B - 36, 26, n && k === e + 1 ? '#ffd5cd' : LICHT, 5) + schrift(x + B / 2, Y + 42, k ? CODE[k - 1] : '0000', 18) +
             lijn(reeks(4, i => `M${x + 22} ${Y + 64 + i * 15}h${[70, 56, 78, 62][i]}`), dit ? '#f2a99d' : '#b9c8d6', 5) + (dit ? lijn(`M${x + 20} ${Y + 112}l${B - 42} -50M${x + 20} ${Y + 62}l${B - 42} 50`, ROOD, 7) : '') +
             vak(x + 18, Y + 126, B - 36, 34, w2, 17) + schrift(x + B / 2, Y + 150, code(k), 21, mis || k !== 3 ? WIT : INKT);
-        }).join('') + [0, 1, 2].map(k => { const x = X[k] + B, heel = !(n && k >= e), y = Y + H - 26; // koppeling tussen twee wagons
+        }).join('') + [0, 1, 2].map(k => { const x = X[k] + B, heel = !(n && k === e), y = Y + H - 26; // koppeling tussen twee wagons
           return heel ? vak(x - 8, y - 9, 36, 18, INKT, 9) + vak(x - 2, y - 3.5, 24, 7, GOUD, 3.5) : groep(x + 1, y + 4, vak(-10, -8, 18, 16, INKT, 7), 24) + groep(x + 19, y + 4, vak(-8, -8, 18, 16, INKT, 7), -24) + lijn(`M${x + 3} ${y - 18}l4 8M${x + 10} ${y - 22}v11M${x + 17} ${y - 18}l-4 8`, ROOD, 4); }).join('');
       },
       plek: v => [[34, 26, 48, Y + 78], [174, 26, 200, Y + 34], [340, 416, 398, Y + 158], [606, 416, 476, Y + 172]]
@@ -454,8 +454,8 @@
       begin: 0, rust: 6.9,
       knop: { proef: ['Blijf raden tot het raak is.', /: raak/, 'Er is geen slimme route: het blijft raden. Controleren of het klopt, kan wel in één keer.'],
         l: 'Pogingen', tijd: [0, 6.9], per: 9, lees: (v, t) => { const n = poging(t); return !n ? 'Nog geen poging' : n > RAAK ? 'Poging ' + n + ': raak' : 'Poging ' + n + ': mis'; } },
-      kijk: 'Een slot met vier schijven die bij elke poging willekeurig draaien. Het gaat pas open als alle vier de inkepingen boven staan. Onderaan telt de teller de pogingen.',
-      delen: [['een schijf', 'Bij elke poging springen alle schijven op een willekeurige stand. Een vorige poging helpt je niet bij de volgende.'], ['de inkeping', 'Alleen als alle vier de inkepingen boven staan, klopt de combinatie.'], ['de stang', 'De stang past maar in één combinatie. Aan de stang zie je in één oogopslag of het raak is.'], ['de teller', 'Alle moeite zit in het aantal pogingen. Bij een echte blockchain zijn dat er ontelbaar veel.']],
+      kijk: 'Dit slot laat zien hoe het rekenwerk van bitcoin gaat. Bij elke poging draaien de vier schijven naar een willekeurige stand. Het slot gaat pas open als alle vier de inkepingen boven staan. De teller onderaan telt de pogingen.',
+      delen: [['een schijf', 'Bij elke poging springen alle schijven op een willekeurige stand. Een vorige poging helpt je niet bij de volgende.'], ['de inkeping', 'Alleen als alle vier de inkepingen boven staan, klopt de combinatie.'], ['de stang', 'De stang past maar in één combinatie. Aan de stang zie je in één oogopslag of het raak is.'], ['de teller', 'Alle moeite zit in het aantal pogingen. Bij bitcoin zijn dat er gemiddeld zo’n biljoen keer een biljoen per blok.']],
       kort: ['Schijf', 'Inkeping', 'Stang', 'Teller'],
       teken(v, t) {
         const n = poging(t), raak = n > RAAK, h = hoeken(n), y = raak ? 164 : 126;
@@ -474,9 +474,9 @@
     const vast = lucht('#ffd7c4') + rond(360, 210, 260, '#ffe2d4') + vak(186, 34, 344, 348, ZEE, 18) + vak(496, 34, 34, 348, ZEE2, 14) + vak(530, 14, 18, 394, STAAL) + vak(548, 0, 92, 306, '#1fa7a0') + vak(548, 364, 92, 76, '#1fa7a0') + vak(548, 0, 14, 306, '#14807a') + vak(548, 364, 14, 76, '#14807a') + vak(562, 306, 78, 58, '#0f625d') + vak(186, 184, 292, 120, STAAL2, 10) + vak(186, 208, 276, 72, LICHT, 4);
     return {
       alt: 'Doorsnede van een slot met de sleutel erin. Vijf pinnen met veertjes rusten op de tanden van de sleutel. Draai je de sleutel, dan schuift de grendel open.',
-      knop: { proef: ['Draai de sleutel helemaal om.', /^Open/, 'De sleutel is het bezit. Raak je hem kwijt, dan is er geen helpdesk die hem teruggeeft.'],
+      knop: { proef: ['Draai de sleutel helemaal om.', /^Open/, 'Bij crypto kan iedereen met de goede sleutel bij het geld. Raak je de sleutel kwijt, dan is er geen helpdesk die je een nieuwe geeft.'],
         l: 'Draai de sleutel om', v: 0, lees: v => v < 0.85 ? 'Op slot' : 'Open, voor iedereen die deze sleutel heeft' },
-      kijk: 'Een slot, opengewerkt. De sleutel duwt vijf pinnen op hun plaats, en dan pas kan het slot draaien. Draai de sleutel om met de schuif en let op de grendel rechts.',
+      kijk: 'Dit opengewerkte slot stelt je crypto voor, en de sleutel je geheime code. De sleutel duwt vijf pinnen op hun plaats, en dan pas kan het slot draaien. Draai de sleutel om met de schuif en let op de grendel rechts.',
       delen: [['de sleutel', 'Bij crypto is dit een lang geheim getal. Wie het kent, kan bij het geld. Het slot vraagt niet wie je bent.'], ['de pinnen', 'Ze passen maar op één sleutel. Raden heeft geen zin, er zijn te veel mogelijke sleutels.'], ['de cilinder', 'Alleen met de goede sleutel draait hij mee. Een reservesleutel bij de bank bestaat hier niet.'], ['de grendel', 'Is die eenmaal open, dan is het geld weg te halen. Een betaling kun je niet terugdraaien.']],
       kort: ['Sleutel', 'Pinnen', 'Cilinder', 'Grendel'],
       teken(v) {
@@ -503,7 +503,7 @@
     return {
       alt: 'Doorsnede van een landschap. Een vlakke weg loopt rustig omhoog: sparen. Een bergpad gaat steil op en neer en komt aan het eind het hoogst uit: beleggen.',
       begin: 0, rust: 8.5,
-      knop: { proef: ['Zoek een moment waarop je beter had kunnen sparen.', /onder/, 'Zulke momenten horen erbij. Moet je juist dan verkopen, dan is het verlies echt.'],
+      knop: { proef: ['Zoek een moment waarop je beter had kunnen sparen.', /onder/, 'Zulke momenten komen bij beleggen vaker voor. Als je kunt wachten, kan de koers nog herstellen. Heb je het geld juist dan nodig, dan moet je tegen die lage koers verkopen.'],
         l: 'Hoe lang kun je wachten?', tijd: [0, 8.5], per: 10.5, lees: v => v < 0.02 ? 'Hier begin je' : hoogte(2 + v * 96) < spaar(v) ? 'Hier staat beleggen boven sparen' : 'Hier staat beleggen onder sparen' },
       kijk: 'Naar rechts gaat de tijd vooruit, en hoger is meer geld. Het bergpad is beleggen, de vlakke weg is sparen. Zoek met de schuif momenten waarop het bergpad onder de weg ligt.',
       delen: [['het bergpad: beleggen', 'Het gaat op en neer. Over lange tijd komt het vaak hoger uit, maar dat is niet zeker.'], ['de vlakke weg: sparen', 'Je komt rustig vooruit en je valt niet. Veel hoger kom je ook niet.'], ['het dal', 'Wie hier zijn geld nodig heeft, moet met verlies verkopen. Daarom telt hoe lang je kunt wachten.']],
@@ -527,8 +527,8 @@
       alt: 'Drie opengewerkte kisten. In box 1 zitten een huis en een werktas, in box 2 een eigen bedrijf, in box 3 spaargeld en beleggingen. Een streep in box 3 geeft de vrijstelling aan.',
       knop: { proef: ['Zoek een vermogen waarover je in box 3 niets betaalt.', /^Onder/, 'Onder de vrijstelling betaal je niets. Daarboven telt alleen het deel dat erbovenuit steekt.'],
         l: 'Je vermogen', v: 0.85, lees: v => v < V ? 'Onder de vrijstelling: geen belasting in box 3' : 'Boven de vrijstelling: over het rode deel betaal je' },
-      kijk: 'Drie kasten, voor de drie boxen van de inkomstenbelasting. In de derde ligt je vermogen. Onder de stippellijn is het geel en onbelast, erboven rood. Verander met de schuif hoeveel je hebt.',
-      delen: [['box 1: werk en eigen huis', 'Hier vallen je loon, je uitkering of pensioen en het huis waarin je woont.'], ['box 2: eigen bedrijf', 'Deze box is voor wie minstens 5% van een bv bezit.'], ['box 3: sparen en beleggen', 'Hier telt wat je op 1 januari aan spaargeld en beleggingen hebt.'], ['de vrijstelling', 'Tot deze streep betaal je niets, hoe het geld ook is belegd.'], ['het belaste deel', 'Alleen dit deel boven de streep telt mee voor de belasting.']],
+      kijk: 'Drie open kisten, een voor elke box van de inkomstenbelasting. In de derde ligt je vermogen. Het gele deel onder de stippellijn is onbelast, over het rode deel erboven betaal je belasting. Verander met de schuif hoeveel je hebt.',
+      delen: [['box 1: werk en eigen huis', 'Hier vallen je loon, je uitkering of pensioen en het huis waarin je woont.'], ['box 2: eigen bedrijf', 'Deze box is voor wie minstens 5% van de aandelen in een bedrijf bezit, zoals een ondernemer met een eigen bv.'], ['box 3: sparen en beleggen', 'Hier telt wat je op 1 januari aan spaargeld en beleggingen hebt.'], ['de vrijstelling', 'Tot deze streep betaal je niets, hoe het geld ook is belegd.'], ['het belaste deel', 'Alleen dit deel boven de streep telt mee voor de belasting.']],
       kort: ['Werk en huis', 'Eigen bedrijf', 'Vermogen', 'Vrijstelling', 'Belast'],
       teken(v) {
         const laag = (a, b, k, k2) => vak(347, y(b), 244, y(a) - y(b), k) + reeks(Math.max(0, Math.floor(b * 10) - Math.ceil(a * 10)), i => vak(347, y((Math.ceil(a * 10) + i + 1) / 10) - 1, 244, 2, k2));
