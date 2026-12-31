@@ -11,7 +11,7 @@ De startpagina volgt één onderneming, van marktkraam tot pensioen. In zeventie
 Je kiest steeds zelf, ziet wat ervan komt en kunt terug om het anders te doen. Wie meer wil weten, klikt bij een moment door naar het hoofdstuk erachter.
 
 De hoofdstukken hebben geen vaste opbouw. Elk hoofdstuk begint met wat bij het onderwerp past: een proefje, een brief van de belastingdienst, een schip naar Azië of de beurskrach van 1929. Ook de koppen verschillen.
-Een hoofdstuk telt als gelezen zodra je onderaan bent. Er zijn geen toetsen per hoofdstuk; wie zichzelf wil testen, vindt in het slothoofdstuk een vrijwillige herhaaltoets.
+Een hoofdstuk telt als gelezen zodra je onderaan bent. Onder aan elk hoofdstuk, behalve het laatste, staat een korte toets. Wat daar fout gaat, komt in de vrijwillige herhaaltoets van het slothoofdstuk vaker terug.
 
 ## Hoofdlijn en verdieping
 
@@ -85,7 +85,8 @@ GitHub de bestanden ongewijzigd.
 | `stijl/` | De gedeelde stijl: kleuren, letters, bladspiegel en genummerde labels |
 | `toneel.js` | De platen op hun plek zetten: schuif, opdracht, uitleg bij de cijfers en meebewegen met het scrollen |
 | `scenes.js` | De platen zelf, één per hoofdstuk |
-| `quiz.js` | De vragen van de herhaaltoets |
+| `quiz.js` | De vragen van de toets onder elk hoofdstuk en van de herhaaltoets: `q` vraag, `naar` de kop waar het antwoord staat, `a` drie antwoorden, `c` het goede, `why` de uitleg, `w` per fout antwoord waarom het niet klopt |
+| `eindtoets.js`, `stijl/eindtoets.css` | Het onderdeel dat de toets toont, naar het voorbeeld van `stijl/eindtoets` in vanaf-de-basis |
 | `kraam.js` | De route van marktkraam tot pensioen op de startpagina, met per moment een verdieping (`DIEP`) |
 | `verdieping.js` | De knop voor alle verdieping en de twintig rekenmodellen in de uitklapblokken |
 | `viz-geld.js`, `viz-beleggen.js`, `viz-crypto.js`, `viz-praktijk.js` | De labs van deel 1 tot en met 4 |
