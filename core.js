@@ -92,7 +92,7 @@
     a.textContent = open.length ? n + ' van ' + alle.length + ' opdrachten gelukt, naar de volgende' : 'Alle ' + alle.length + ' opdrachten gelukt';
     if (open.length) a.href = '#' + open[0]; else a.removeAttribute('href');
   }
-  // afgerond: het hoofdstuk uitgelezen, of alle vragen goed uit de tijd dat elk hoofdstuk nog een toets had
+  // afgerond: het hoofdstuk uitgelezen, of alle vragen van de toets goed
   const klaar = v => { if ((state.gelezen || {})[v]) return true; const qs = (window.QUIZ || {})[v] || []; return qs.length > 0 && qs.every((q, i) => state.quiz[v + ':' + i]); };
 
   /* ------- labs ------- */
@@ -224,6 +224,45 @@
     kopjes.forEach(d => { if (d === actief) d.knop.setAttribute('aria-current', 'location'); else d.knop.removeAttribute('aria-current'); });
   }
   const huidige = () => { const v = location.hash.slice(1); return views[v] ? v : 'start'; };
+
+  /* ------- de toets onder aan elk hoofdstuk, behalve het laatste: dat heeft de herhaaltoets ------- */
+  function eindtoetsen() {
+    hoofdstukken.forEach(c => {
+      const v = c.id, qs = (window.QUIZ || {})[v] || [], slot = $('.raakt', c.el);
+      if (v === 'overzicht' || !qs.length || !slot) return;
+      let vak = $('.eindtoets', c.el);
+      if (!vak) { vak = h('section', { class: 'eindtoets', 'aria-label': 'Toets bij dit hoofdstuk' }); c.el.insertBefore(h('h2', { text: 'Wat weet je nog?' }), slot); c.el.insertBefore(vak, slot); }
+      vak.textContent = '';
+      window.EINDTOETS(vak, {
+        pagina: 'economie/' + v,
+        vragen: qs.map(q => ({ vraag: q.q, naar: q.naar, goed: [q.a[q.c], q.why], fout: q.a.map((a, j) => [a, q.w[j]]).filter((a, j) => j !== q.c) })),
+        ga: naar => {
+          const kop = $$('h2', c.el).find(k => k.textContent.replace(/\u00a0/g, ' ') === naar);
+          if (!kop) return;
+          // de kop kan in een dichtgeklapt blok staan
+          for (let d = kop.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
+          kop.style.scrollMarginTop = '16px';
+          kop.scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' }); kop.setAttribute('tabindex', '-1'); kop.focus({ preventScroll: true });
+        },
+        // wat hier fout gaat, komt in de herhaaltoets vaker terug
+        na: (i, raak, eerste, knop) => {
+          const k = v + ':' + i, zwak = state.zwak = state.zwak || {};
+          if (!raak) zwak[k] = Math.min(3, (zwak[k] || 0) + 1);
+          else if (eerste && zwak[k]) { zwak[k]--; if (!zwak[k]) delete zwak[k]; }
+          if (raak) state.quiz[k] = true;
+          save(); bouwNav();
+        }
+      });
+    });
+  }
+  // de uitslagen van deze site wissen, die van de andere onderwerpen blijven staan
+  function wisToetsen() {
+    try {
+      const alles = Object.entries(JSON.parse(localStorage.getItem('toetsen-vanaf-de-basis-v1')) || {});
+      localStorage.setItem('toetsen-vanaf-de-basis-v1', JSON.stringify(Object.fromEntries(alles.filter(([k]) => !k.startsWith('economie/')))));
+    } catch (e) { /* geen opslag beschikbaar */ }
+    eindtoetsen();
+  }
 
   /* ------- herhaaltoets: tien willekeurige vragen uit alle hoofdstukken ------- */
   /* De rode draad: per hoofdstuk het probleem (data-vraag) en de oplossing in één zin. */
@@ -384,7 +423,7 @@
     const plat = t => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
     const blokken = [];
     hoofdstukken.forEach(c => $$('p, li, dd, dt, h1, h2, figcaption', c.el).forEach(el => {
-      if (el.closest('.lab-body, .pager, .vooruit, .herhaal, .koppel, .spiek, .kern')) return;
+      if (el.closest('.lab-body, .eindtoets, .pager, .vooruit, .herhaal, .koppel, .spiek, .kern')) return;
       const t = el.textContent.replace(/\s+/g, ' ').trim();
       if (t) blokken.push({ c, el, t, p: plat(t) });
     }));
@@ -464,8 +503,8 @@
           if (j === q.c) { state.zwak[k] = Math.max(0, (state.zwak[k] || 0) - 1); if (!state.zwak[k]) delete state.zwak[k]; }
           else state.zwak[k] = Math.min(3, (state.zwak[k] || 0) + 1);
           save(); toonZwak();
-          if (j === q.c) { goed++; fb.className = 'q-fb goed'; fb.textContent = q.why; }
-          else { b.classList.add('fout'); fouten.push(c); fb.className = 'q-fb fout'; fb.textContent = 'Niet goed; het juiste antwoord is groen. ' + q.why.replace(/^(Ja|Precies|Klopt|Juist|Goed|Inderdaad|Exact|Correct|Mooi|Zeker)[.!,:]?\s+/, ''); }
+          if (j === q.c) { goed++; fb.className = 'q-fb goed'; fb.textContent = 'Goed. ' + q.why; }
+          else { b.classList.add('fout'); fouten.push(c); fb.className = 'q-fb fout'; fb.textContent = 'Dat klopt niet. ' + q.w[j] + ' Het goede antwoord is groen. ' + q.why; }
           verder.hidden = false; verder.focus();
         });
         opts.appendChild(b); return b;
@@ -545,7 +584,7 @@
       if (c.id === 'overzicht') return;
       const gehad = new Set();
       $$('p, li', c.el).forEach(blok => {
-        if (blok.closest('.lab, .kern, .raakt, .citaat, .wj-foto, .ch-head, .pager, .vooruit, dl, table, figcaption, .route')) return;
+        if (blok.closest('.lab, .eindtoets, .kern, .raakt, .citaat, .wj-foto, .ch-head, .pager, .vooruit, dl, table, figcaption, .route')) return;
         const loper = document.createTreeWalker(blok, NodeFilter.SHOW_TEXT, {
           acceptNode: n => n.parentElement.closest('a, b, strong, button, code, .term') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
         });
@@ -705,6 +744,7 @@
         state.gelezen = state.gelezen || {}; state.gelezen[c.id] = true; save(); bouwNav();
       }).observe(pager);
     });
+    eindtoetsen();
     spiekbriefje();
     termen();
     herhaaltoets();
@@ -737,7 +777,7 @@
       if (!window.confirm('Je kraam, alle opdrachten, antwoorden en afgeronde hoofdstukken wissen?')) return;
       state = { quiz: {} }; save(); window.TONEEL.ververs();
       Object.keys(eigenInSpiek).forEach(vulEigenInSpiek);
-      window.KRAAM.wis(); bouwNav();
+      window.KRAAM.wis(); wisToetsen(); bouwNav();
     });
     // bladeren met de pijltjestoetsen, behalve in invoervelden, schuiven en knoppengroepen
     // «/» springt naar het zoekveld, zoals op veel sites
