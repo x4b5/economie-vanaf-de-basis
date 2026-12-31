@@ -1009,3 +1009,11 @@ math { font-family: "STIX Two Math", "Cambria Math", math; font-size: 1.08em; }
 @media print { .leeswijzer, .model .ctls { display: none; } details.diep { background: none; border: 1px solid #999; } }
 /* de kijkwijzer: eerst uitleg, dan de tekening (regels in stijl/helder.css) */
 .ch-head > .kijkwijzer { grid-column: 1 / -1; margin-top: 14px; } .plaatplek > .kijkwijzer, .kraam > .plaat > .kijkwijzer { margin: 0 0 14px; }
+/* citaten, verwante onderwerpen en een foto bij een weetje */
+.citaat { margin: 6px 0; padding: 2px 0 2px 18px; border-left: 6px solid var(--fel); max-width: 680px; }
+.citaat p, .geschiedenis .citaat p { margin: 0; font: 600 1.25rem/1.35 var(--titel); } .citaat footer { display: block; margin: 8px 0 0; padding: 0; border: 0; font-size: .875rem; line-height: 1.5; color: var(--muted); }
+.raakt { margin-top: 24px; } .raakt-kop { font: 700 1.25rem/1.3 var(--titel); margin: 0; }
+.raakt ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; max-width: 680px; }
+.raakt li { margin: 0; } .raakt a { display: grid; align-content: start; gap: 4px; height: 100%; padding: 16px 18px; border: 2px solid var(--line); border-radius: 14px; color: inherit; text-decoration: none; } .raakt a:hover { border-color: currentColor; } .raakt b { font: 600 1.125rem/1.3 var(--titel); } .raakt span { font-size: 1rem; line-height: 1.45; }
+.wj-foto { margin: 0 0 6px; } .wj-foto img { display: block; width: 100%; height: auto; max-height: 340px; object-fit: contain; object-position: left; border-radius: 10px; } .wj-foto figcaption { margin-top: 6px; font-size: .9375rem; line-height: 1.45; color: var(--muted); } .wj-foto figcaption a { color: inherit; }
+@media (min-width: 640px) { .gs-portret > .gs-foto ~ .citaat { align-self: start; } }

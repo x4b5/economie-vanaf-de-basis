@@ -545,7 +545,7 @@
       if (c.id === 'overzicht') return;
       const gehad = new Set();
       $$('p, li', c.el).forEach(blok => {
-        if (blok.closest('.lab, .kern, .ch-head, .pager, .vooruit, dl, table, figcaption, .route')) return;
+        if (blok.closest('.lab, .kern, .raakt, .citaat, .wj-foto, .ch-head, .pager, .vooruit, dl, table, figcaption, .route')) return;
         const loper = document.createTreeWalker(blok, NodeFilter.SHOW_TEXT, {
           acceptNode: n => n.parentElement.closest('a, b, strong, button, code, .term') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
         });
