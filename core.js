@@ -746,7 +746,7 @@
     });
     // leestijd boven de startpagina; datum.js zet de datum eronder
     const sh = $('[data-view="start"] h1');
-    if (sh) sh.before(h('p', { class: 'kicker', text: hoofdstukken.length + ' hoofdstukken · samen ' + duur(hoofdstukken.reduce((t, c) => t + (c.min || 0), 0)) + ' lezen en proberen' }));
+    if (sh) sh.before(h('p', { class: 'kicker', style: 'color: inherit', text: hoofdstukken.length + ' hoofdstukken · samen ' + duur(hoofdstukken.reduce((t, c) => t + (c.min || 0), 0)) + ' lezen en proberen' }));
     eindtoetsen();
     spiekbriefje();
     termen();
