@@ -722,7 +722,7 @@
       const min = Math.max(5, Math.round(aantal / 180 + $$('.opdracht', c.el).length * 3));
       c.min = min;
       const kicker = $('.kicker', c.el);
-      kicker.textContent = 'Hoofdstuk ' + c.nr + '\u00a0· ± ' + min + '\u00a0minuten';
+      kicker.textContent = 'Hoofdstuk ' + c.nr + '\u00a0· ±\u00a0' + min + '\u00a0minuten lezen en proberen';
       const ik = icoon(c.id);
       if (ik) { ik.className = 'kicker-icoon'; kicker.insertBefore(ik, kicker.firstChild); }
       // de plaat staat in de kop, tenzij het hoofdstuk hem zelf ergens neerzet (.plaatplek)
@@ -744,6 +744,9 @@
         state.gelezen = state.gelezen || {}; state.gelezen[c.id] = true; save(); bouwNav();
       }).observe(pager);
     });
+    // leestijd boven de startpagina; datum.js zet de datum eronder
+    const sh = $('[data-view="start"] h1');
+    if (sh) sh.before(h('p', { class: 'kicker', text: hoofdstukken.length + ' hoofdstukken · samen ' + duur(hoofdstukken.reduce((t, c) => t + (c.min || 0), 0)) + ' lezen en proberen' }));
     eindtoetsen();
     spiekbriefje();
     termen();
